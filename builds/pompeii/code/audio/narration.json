@@ -1,0 +1,15 @@
+{
+  "voice": "George (ElevenLabs premade stock voice)",
+  "model_id": "eleven_multilingual_v2",
+  "voice_settings": {"stability": 0.48, "similarity_boost": 0.8, "style": 0.18, "use_speaker_boost": true, "speed": 0.96},
+  "lines": [
+    {"id": "n1", "text": "Pompeii. The roofs are giving way."},
+    {"id": "n2", "text": "Hours earlier, this was an ordinary street. The ground had trembled for days. People were used to it."},
+    {"id": "n3", "text": "In one house, halfway through redecorating, eight jars stood against the kitchen wall."},
+    {"id": "n4", "text": "Around one o'clock, Vesuvius erupted. Across the bay, Pliny saw a cloud shaped like a pine tree."},
+    {"id": "n5", "text": "Then the pumice fell, hour after hour. Across the city, roofs broke under the weight."},
+    {"id": "n6", "text": "One wall away, two people lasted the night. In the morning, the earth shook."},
+    {"id": "n7", "text": "Then came avalanches of scorching ash and gas."},
+    {"id": "n8", "text": "Nearly two thousand years later, all eight jars were still standing."}
+  ]
+}

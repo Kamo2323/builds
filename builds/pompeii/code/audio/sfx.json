@@ -1,0 +1,14 @@
+[
+  {"id": "rumble", "seconds": 12, "text": "Deep continuous volcanic eruption rumble, very low frequency roar, distant, steady, no music, no voices"},
+  {"id": "pumice_rain", "seconds": 10, "text": "Dense fall of small lightweight stones and gravel pattering onto a stone street and clay roof tiles, continuous, close, dry, no rain water, no voices, no music"},
+  {"id": "roof_crack", "seconds": 3.5, "text": "Old heavy timber beam groaning under load then cracking and splintering violently, close up, dry, no music"},
+  {"id": "roof_collapse", "seconds": 7, "text": "A tiled roof collapses: heavy wooden beams crash down, hundreds of terracotta clay tiles cascade and shatter on stone, rubble and gravel pour, debris settles, huge and weighty, no voices, no music"},
+  {"id": "thunder", "seconds": 6, "text": "Sharp volcanic lightning crack followed by a long rolling distant thunder boom, no rain, no music"},
+  {"id": "morning_street", "seconds": 8, "text": "Quiet ancient Mediterranean town street on a sunny morning: songbirds, a stone fountain trickling, faint distant unintelligible chatter, footsteps on stone, no traffic, no engines, no music"},
+  {"id": "tremor", "seconds": 5, "text": "Indoor earthquake tremor: low ground rumble, ceramic jars rattling against each other, dust trickling from wooden beams, no voices, no music"},
+  {"id": "blast", "seconds": 9, "text": "Colossal volcanic eruption explosion heard from ten kilometres away: a delayed deep shockwave boom and a huge rising roar with long tail, no music, no voices"},
+  {"id": "pumice_pour", "seconds": 7, "text": "Stream of small dry pebbles and gravel pouring and sliding into a stone room, heaping up, occasional stones clicking against pottery jars, close, no voices, no music"},
+  {"id": "wall_break", "seconds": 4, "text": "Stone masonry wall cracking, then a heavy block of rubble and plaster breaking and crashing down indoors, short, weighty, no voices, no music"},
+  {"id": "surge", "seconds": 8, "text": "Enormous avalanche of hot ash and violent wind approaching fast, growing from distant roar to overwhelming hissing rushing wall of sound that engulfs everything, no voices, no music"},
+  {"id": "excavation", "seconds": 8, "text": "Quiet outdoor archaeological site: a soft brush sweeping fine gravel, a few small pebbles rolling, gentle breeze, distant cicadas and one bird, no voices, no music"}
+]
