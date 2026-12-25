@@ -1,0 +1,75 @@
+// Shots, splashes, light flashes and the falling column of the anchor round.
+import * as THREE from 'three/webgpu';
+import { Fn, vec2, vec3, vec4, float, uniform, attribute, varying, texture, mix, smoothstep, positionGeometry, positionLocal, positionWorld, normalLocal, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, uv, exp, sin, bool, max, step, normalView, positionViewDirection, positionPrevious } from 'three/tsl';
+import { T, U, W, SUN, seaAt } from '../core/env.js';
+import { haze, noiseCut, tornNormal, camAxes } from '../world/water.js';
+import { LeafMaterial } from '../world/flora.js';
+import { ring, shock } from '../world/sea.js';
+import { floorAt } from './player.js';
+const quad = n => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = n; return g; };
+// bolts: pressurised water that glows while it flies
+class Bolts {
+  constructor(N = 48) {
+    this.N = N; this.i = 0; const mk = () => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * 4).fill(-99), 4); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.a = mk(); this.b = mk(); this.c = mk(); const A = attribute('bA', 'vec4'), B = attribute('bB', 'vec4'), C = attribute('bC', 'vec4'), Q = varying(vec2(0), 'vBoltQ'), P = varying(vec3(0), 'vBoltP'), K = varying(vec4(0), 'vBoltK');
+    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'bolt'; // flat things: without forceSinglePass three draws them twice, first their backs and then their fronts
+    m.vertexNode = Fn(() => { const age = T.sub(A.w).toVar(), head = age.mul(C.x).min(B.w).toVar(), tail = age.mul(C.x).sub(C.y).max(0).min(B.w), p = A.xyz.add(B.xyz.mul(mix(tail, head, positionGeometry.y))).toVar(), v = p.sub(cameraPosition).toVar(), s = B.xyz.cross(v).normalize(), w = C.z.add(v.length().mul(.0011)), life = smoothstep(0, .001, age).mul(smoothstep(B.w.add(C.y).div(C.x).add(.02), B.w.div(C.x), age)); Q.assign(positionGeometry.xy); P.assign(p); K.assign(vec4(life, C.w, 0, 0)); return cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(p.add(s.mul(positionGeometry.x.mul(w).mul(life))), 1)); })();
+    m.outputNode = Fn(() => { const x = Q.x.abs(), core = smoothstep(.34, .0, x), a = smoothstep(1, .2, x).mul(smoothstep(0, .35, Q.y)).mul(smoothstep(1, .97, Q.y).mul(.6).add(.4)); return vec4(haze(mix(vec3(.05, .75, 1.0).mul(2.2), vec3(.85, 1, 1).mul(7), core), P), a.mul(K.x)); })();
+    this.o = new THREE.Mesh(quad(N), m); this.o.frustumCulled = false; this.o.matrixAutoUpdate = false; this.o.name = 'bolts'; const g = this.o.geometry; g.setAttribute('bA', this.a); g.setAttribute('bB', this.b); g.setAttribute('bC', this.c);
+  }
+  add(p, d, len, { speed = 240, tail = 11, w = .012, hue = 0 } = {}) { const i = this.i; this.a.array.set([p.x, p.y, p.z, T.value], i * 4); this.b.array.set([d.x, d.y, d.z, len], i * 4); this.c.array.set([speed, tail, w, hue], i * 4); for (const a of [this.a, this.b, this.c]) a.needsUpdate = true; this.i = (i + 1) % this.N; }
+}
+// flat rings of light and foam on the ground
+class Rings {
+  constructor(N = 16) { this.N = N; this.i = 0; const mk = () => new THREE.InstancedBufferAttribute(new Float32Array(N * 4).fill(-99), 4); this.a = mk(); this.b = mk(); const A = attribute('rA', 'vec4'), B = attribute('rB', 'vec4'), Q = varying(vec2(0), 'vRingQ'), K = varying(vec2(0), 'vRingK'), P = varying(vec3(0), 'vRingP'); const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'ring';
+    m.vertexNode = Fn(() => { const k = T.sub(A.w).div(B.y).toVar(), r = B.x.mul(k.min(1).oneMinus().pow(2.2).oneMinus()), q = vec2(positionGeometry.x, positionGeometry.y.mul(2).sub(1)), p = A.xyz.add(vec3(q.x, 0, q.y).mul(r.mul(1.1))).toVar(); Q.assign(q.mul(1.1)); K.assign(vec2(k, B.z)); P.assign(p); return cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(p, 1)).mul(vec4(1, 1, .9995, 1)).mul(step(0, k).mul(step(k, 1)).mul(vec4(1)).add(0)); })();
+    m.outputNode = Fn(() => { const r = Q.length(), n = texture(W.caus, Q.mul(.8).add(K.y)).b, w = mix(.10, .34, K.x), a = smoothstep(.22, .62, texture(W.caus, Q.mul(.33).add(K.y.mul(5))).b).mul(.8).add(.2).mul(.75).mul( smoothstep(1, float(1).sub(w.mul(.3)), r).mul(smoothstep(float(1).sub(w.mul(1.6)), 1, r.add(n.sub(.5).mul(.2)))).mul(K.x.oneMinus().pow(1.4))); return vec4(haze(vec3(.55, 1.0, 1.0).mul(U.ambTop.g.mul(2.2).add(.14)), P), a); })();
+    this.o = new THREE.Mesh(quad(N), m); this.o.frustumCulled = false; this.o.matrixAutoUpdate = false; this.o.name = 'rings'; this.o.geometry.setAttribute('rA', this.a); this.o.geometry.setAttribute('rB', this.b); }
+  add(p, r, life = .6, seed = Math.random()) { const i = this.i; this.a.array.set([p.x, p.y + .06, p.z, T.value], i * 4); this.b.array.set([r, life, seed, 0], i * 4); this.a.needsUpdate = this.b.needsUpdate = true; this.i = (i + 1) % this.N; }
+}
+// soft clouds of spray and dust that swell and thin out
+class Puffs {
+  constructor(N = 160) {
+    this.N = N; this.i = 0; const mk = () => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * 4).fill(-99), 4); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.a = mk(); this.b = mk(); this.c = mk(); const A = attribute('pA', 'vec4'), B = attribute('pB', 'vec4'), C = attribute('pC', 'vec4'), Q = varying(vec2(0), 'vPufQ'), K = varying(vec4(0), 'vPufK'), P = varying(vec3(0), 'vPufP'); // a: place, birth. b: speed, life. c: size, density, dust 0 or water 1, seed
+    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'puff';
+    m.vertexNode = Fn(() => { const age = T.sub(A.w).toVar(), k = age.div(B.w).toVar(), drag = float(1).sub(exp(age.mul(-2.6))).div(2.6), on = step(0, k).mul(step(k, 1)), p = A.xyz.add(B.xyz.mul(drag)).add(vec3(0, age.mul(age).mul(C.z.mul(.35).add(.05)), 0)).toVar(), s = C.x.mul(k.min(1).max(0).pow(.45).mul(1.5).add(.25)).mul(on), q = vec2(positionGeometry.x, positionGeometry.y.mul(2).sub(1)).toVar(), an = C.w.mul(6.28).add(age.mul(C.w.sub(.5)).mul(.9)), r = vec2(q.x.mul(an.cos()).sub(q.y.mul(an.sin())), q.x.mul(an.sin()).add(q.y.mul(an.cos()))), [R, Up] = camAxes(); const near = smoothstep(.6, 2.4, p.sub(cameraPosition).length()); Q.assign(q); K.assign(vec4(k, C.y.mul(near), C.z, C.w)); P.assign(p); return cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(p.add(R.mul(r.x.mul(s))).add(Up.mul(r.y.mul(s))), 1)); })();
+    m.outputNode = Fn(() => { const n = texture(W.waves, Q.mul(.23).add(K.w.mul(7))).a.mul(.62).add(texture(W.waves, Q.mul(.61).add(K.w.mul(3)).add(K.x.mul(.06))).a.mul(.38)), r = Q.length(), a = smoothstep(1, .15, r).mul(smoothstep(.30, .72, n.add(r.oneMinus().mul(.30)).sub(K.x.mul(.22)))).mul(K.x.oneMinus().max(0).pow(1.5)).mul(smoothstep(0, .05, K.x)).mul(K.y); const sun = U.sun.mul(U.sunI).mul(.036).mul(n.mul(1.3).add(.35)), amb = U.ambSide.mul(.30).add(U.ambTop.mul(.22)); const c = sun.add(amb).mul(mix(vec3(.62, .40, .36), vec3(.86, 1.02, 1.04), K.z)); return vec4(haze(c, P), a); })();
+    this.o = new THREE.Mesh(quad(N), m); this.o.frustumCulled = false; this.o.matrixAutoUpdate = false; this.o.name = 'puffs'; const g = this.o.geometry; g.setAttribute('pA', this.a); g.setAttribute('pB', this.b); g.setAttribute('pC', this.c);
+  }
+  add(x, y, z, vx, vy, vz, { life = 1.2, size = .8, den = .5, water = 0, seed = 0 } = {}) { const i = this.i; this.a.array.set([x, y, z, T.value], i * 4); this.b.array.set([vx, vy, vz, life], i * 4); this.c.array.set([size, den, water, seed], i * 4); for (const a of [this.a, this.b, this.c]) a.needsUpdate = true; this.i = (i + 1) % this.N; }
+}
+// the column of sea that the anchor round pulls down: three torn layers like the waterfalls, moving the other way
+class Column {
+  constructor() {
+    const g = new THREE.CylinderGeometry(1, 1, 1, 72, 110, true).translate(0, .5, 0); this.y0 = uniform(0); this.y1 = uniform(100); this.r = uniform(5); this.k = uniform(0); this.off = uniform(0); this.dOff = uniform(0); this.tail = uniform(0); this.G = new THREE.Group(); this.G.visible = false; this.o = [];
+    for (const [k, s] of [.70, 1, 1.36].entries()) { const m = new LeafMaterial({ side: THREE.DoubleSide }); m.name = 'column'; const c = uv(), H = this.y1.sub(this.y0), y = c.y.mul(H).toVar(), girth = 5 * s * 6.28, rep = w => Math.max(1, Math.round(girth / w)), run = y.sub(this.off), sp = [1, .93, .8][k];
+      const t = (w, h, o) => texture(W.fall, vec2(c.x.mul(rep(w)).add(o + k * .23), y.sub(this.off.mul(sp)).div(h).add(o * 3 + k * .41))).rgb, a = t(13, 74, 0).toVar(), b = t(6, 38, .37).toVar(), d = t(2.3, 17, .71).toVar(), slow = texture(W.caus, vec2(c.x.mul(2), run.div(52))).level(5.6).b;
+      const foam0 = a.r.mul(.42).add(b.r.mul(.44)).add(d.r.mul(.36)), cov = a.g.mul(.58).add(b.g.mul(.44)).add(d.g.mul(.16)), sl = a.b.add(b.b.mul(1.2)).add(d.b.mul(1.0)).sub(1.6), foot = exp(y.div(-3.2)).toVar(), head = exp(H.sub(y).div(-12)).toVar(), tl = exp(y.div(-20)).mul(this.tail).toVar(), th = [.04, .33, .66][k];
+      const rr = this.r.mul(s).mul(foot.mul(1.0).mul(this.tail.oneMinus()).sub(tl.mul(.62)).add(head.mul(1.8)).add(1)).add(slow.sub(.5).mul(this.r).mul(1.5)).add(b.r.sub(.4).mul(.7)).max(.05);
+      const cut = smoothstep(th, th + [.10, .16, .22][k], cov.add(foot.mul(.10)).sub(head.mul(k * .3)).sub(this.k.oneMinus().mul(.8)).sub(tl.mul(.95))), foam = smoothstep(.54, 1.14, foam0.mul(1.12).add(foot.mul(.38)).add(head.mul(.35)).add(k * .10)).toVar();
+      m.positionNode = Fn(builder => { const q = vec3(positionGeometry.x.mul(rr), y.add(this.y0), positionGeometry.z.mul(rr)).toVar(); if (builder.needsPreviousData()) positionPrevious.assign(q.sub(vec3(0, this.dOff, 0))); return q; })(); m.maskNode = noiseCut(cut.mul(1.02)); m.maskShadowNode = bool(true); m.normalNode = tornNormal(sl, 1.6); const thin = normalView.dot(positionViewDirection).abs().oneMinus().pow(1.6);
+      m.colorNode = vec4(mix(vec3(.010, .13, .17), vec3(.50, .68, .73), foam), 1); m.roughnessNode = mix(.08, .65, foam); m.through = mix(vec3(.02, .40, .46), vec3(.42, .74, .80), foam.mul(.7).add(thin.mul(.5)).min(1)).mul(thin.mul(.9).add(.55)); m.aoNode = foam.mul(.6).add(.4); m.wet = .5; const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.castShadow = k === 1; o.receiveShadow = true; this.G.add(o); this.o.push(o); }
+  }
+}
+export class FX {
+  constructor(G) {
+    this.G = G; this.bolts = new Bolts(); this.rings = new Rings(); this.col = new Column(); this.puffs = new Puffs(); G.s.add(this.puffs.o); [this.light, this.light2] = G.lamps; G.s.add(this.bolts.o, this.rings.o, this.col.G); this.slams = []; this.seaRing = 0; this.l1 = 0; this.l2 = 0;
+  }
+  flash(p, i = 14) { this.light.position.copy(p); this.light.updateMatrixWorld(); this.l1 = i; }
+  boom(p, i = 90) { this.light2.position.copy(p); this.light2.updateMatrixWorld(); this.l2 = i; }
+  splash(h, k = 1) { // a shot hits something solid
+    const R = this.G.rand, n = h.n, D = this.G.drops; D.burst(h.p, Math.round(16 * k), 3.2, { life: 1.1, size: .016, lift: 5, glow: .9, hue: 0, spread: .05 }, [n.x, n.y, n.z], R); D.burst(h.p, 5, 1.0, { life: 1.8, size: .035, lift: 3.4, glow: .35, hue: 0, spread: .12 }, [n.x, n.y, n.z], R); this.flash(new THREE.Vector3().copy(h.p).addScaledVector(n, .25), 5 * k); if (n.y > .6) this.rings.add(h.p, .7, .35, R()); this.G.sound?.impact(h.p, h.what);
+  }
+  hitSea(x, z, k = 1) { const r = ring[this.seaRing = (this.seaRing + 1) % 6]; r.value.set(x, z, 0, k); }
+  // shoot the sky: the sea bulges, then a column falls. cb(p) runs when it lands
+  slam(x, z, cb, delay = .02) { this.slams.push({ x, z, t: -delay, cb, y0: floorAt(this.G, x, z), y1: seaAt(x, z), s: 0 }); }
+  update(dt) {
+    this.l1 *= Math.exp(-dt * 22); this.l2 *= Math.exp(-dt * 6); this.light.intensity = this.l1 < .02 ? 0 : this.l1; this.light2.intensity = this.l2 < .05 ? 0 : this.l2; for (const r of ring) { r.value.z += dt; r.value.w *= Math.exp(-dt * .9); }
+    const C = this.col, G = this.G; const s = this.slams[0]; if (!s) return; s.t += dt; const t = s.t; if (t < 0) return; if (!s.s) { s.s = 1; this.hitSea(s.x, s.z, 1.7); G.sound?.seaHit(s); G.levi?.lure?.(s.x, s.z); shock.value.set(s.x, s.z, 0, 1); }
+    shock.value.z = 1 + 74 * (1 - Math.exp(-t * 1.35)); shock.value.w = Math.max(0, 1 - t / 2.6) ** 1.3;
+    // 0..0.75 the bulge swells, 0.72..1.24 it falls, holds, 1.9..4 it climbs back
+    const sw = Math.min(1, t / .75), fall = Math.min(1, Math.max(0, (t - .72) / .52)), back = Math.min(1, Math.max(0, (t - 1.75) / 1.9)); U.bulge.value.set(s.x, s.z, (sw * sw * (3 - 2 * sw)) * 17 * (1 - fall * .35) * (1 - back) + (t < .72 ? Math.sin(t * 38) * .5 * sw : 0), 13 + 3 * sw);
+    C.G.visible = t > .70 && back < 1; if (C.G.visible) { C.G.position.set(s.x, 0, s.z); C.G.updateMatrixWorld(true); const top = s.y1 - 10 + 6 * back; { const v = back > 0 ? 17 * Math.min(1, back * 6) - 60 * Math.max(0, 1 - back * 6) : -60; C.dOff.value = v * dt; C.off.value += v * dt; } C.y1.value = top + 6; C.y0.value = back > 0 ? s.y0 - 1 + (top - s.y0) * back * back : top - (top - s.y0 + 1) * fall * fall; C.r.value = 3.4 + 1.6 * Math.min(1, (t - .7) * 3) - 2.2 * back; C.k.value = Math.min(1, (t - .7) * 12) * (1 - back * .75); C.tail.value = Math.max(Math.min(1, back * 9), Math.min(1, (1 - fall) * 2.2)); if (fall > 0 && fall < 1) for (let i = 0; i < 26; i++) { const R = G.rand, a = R() * 6.283, q = R() * 5; G.drops.add(s.x + Math.cos(a) * q, C.y0.value + 4 - R() * 7, s.z + Math.sin(a) * q, Math.cos(a) * 5, -30 - 60 * fall * R(), Math.sin(a) * 5, { life: .8 + R(), size: .03 + R() ** 3 * .22, lift: 4, glow: .1, hue: 0 }); } }
+    if (fall >= 1 && s.s < 2) { s.s = 2; const p = new THREE.Vector3(s.x, s.y0, s.z), R = G.rand; this.boom(p.clone().add(new THREE.Vector3(0, 4, 0)), 110); for (let i = 0; i < 3; i++) this.rings.add(p, 13 + i * 5, .9 + i * .25, i); for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283 + R() * .3, v = 9 + R() * 20, q = 3.5 + R() * 2; this.puffs.add(p.x + Math.cos(a) * q, p.y + .5 + R() * 2.2, p.z + Math.sin(a) * q, Math.cos(a) * v, 2 + R() * 9, Math.sin(a) * v, { life: 1.1 + R() * 1.3, size: 1.8 + R() * 2.4, den: .55, water: 1, seed: R() }); } for (let i = 0; i < 1500; i++) { const a = R() * 6.283, q = 3 + R() * 3, v = 5 + R() * 19; G.drops.add(p.x + Math.cos(a) * q, p.y + R() * 2, p.z + Math.sin(a) * q, Math.cos(a) * v, 3 + R() * 13, Math.sin(a) * v, { life: 1.6 + R() * 3.4, size: .012 + R() ** 3 * .10, lift: 2.6 + R() * 2, glow: R() < .2 ? .8 : .05, hue: 0 }); } const d = G.player.p.distanceTo(p); G.player.shake = Math.min(2.6, G.player.shake + 30 / (d + 8)); G.sound?.slam(p); s.cb?.(p); }
+    if (back >= 1) { U.bulge.value.z = 0; this.slams.shift(); this.hitSea(s.x, s.z, .8); }
+  }
+}

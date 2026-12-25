@@ -1,0 +1,10 @@
+// node tools/play.mjs <prefix> <script.js> [--every=30] [--w --h] : plays the game by script with a fixed step and saves pictures
+import { open } from './browser.mjs'; import fs from 'node:fs'; import path from 'node:path';
+const a = process.argv.slice(2), opt = Object.fromEntries(a.filter(x => x.startsWith('--')).map(x => { const s = x.slice(2), i = s.indexOf('='); return i < 0 ? [s, '1'] : [s.slice(0, i), s.slice(i + 1)]; })), [pre, file] = a.filter(x => !x.startsWith('--')); const t0 = Date.now(), js = fs.readFileSync(file, 'utf8');
+const { page, close } = await open('?hold' + (opt.q ? '&' + opt.q : ''), { w: +(opt.w || 1920), h: +(opt.h || 1080) }); page.on('pageerror', e => console.log('PAGEERR', String(e.stack || e).slice(0, 700)));
+try {
+  await page.waitForFunction(() => window.G?.ready || window.G?.failed, null, { timeout: 120000 }); const f = await page.evaluate(() => G.failed); if (f) throw f; console.log('boot', Date.now() - t0, 'ms');
+  // the script returns { frames, at: [frame numbers], step(i) }
+  await page.evaluate(async js => { window.S = await (0, eval)(`(async()=>{${js}})()`); G.sh.force = true; }, js); const { frames, at } = await page.evaluate(() => ({ frames: S.frames, at: S.at })); let i = 0, n = 0; const ms = [];
+  for (const k of [...at, frames]) { if (k > i) { const r = await page.evaluate(async ([a, b]) => { const t = performance.now(); for (let i = a; i < b; i++) { S.step?.(i); G.step(1 / 60); if (i % 6 === 5) await G.r.backend.device.queue.onSubmittedWorkDone(); } await G.r.backend.device.queue.onSubmittedWorkDone(); return [(performance.now() - t) / (b - a), S.info?.() || '']; }, [i, k]); ms.push(+r[0].toFixed(1)); i = k; if (!at.length) console.log(r[1]); if (at.includes(k)) { const out = path.resolve(import.meta.dirname, '..', '..', 'temp', `${pre}_${n++}.jpg`); await page.screenshot({ path: out, type: 'jpeg', quality: 92 }); console.log(k, path.basename(out), r[0].toFixed(1) + 'ms', r[1]); } } }
+} catch (e) { console.log('FAIL', String(e.stack || e).slice(0, 1500)); } await close(); console.log('total', Date.now() - t0, 'ms'); process.exit(0);

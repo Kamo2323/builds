@@ -1,0 +1,264 @@
+{
+ "what": "A game that runs in the browser. On this planet the water falls up, so the ocean is the sky. You are the engineer who has to repair the machine that holds it there.",
+ "made": "Three.js, WebGPU, Blender, Rust, Python",
+ "run": [
+  "cd app",
+  "npm install",
+  "node get-assets.mjs",
+  "node serve.mjs 8137"
+ ],
+ "needs": "Node and a browser with WebGPU. Then open `http://127.0.0.1:8137`.",
+ "left": [
+  "The finished models and pictures. `get-assets.mjs` downloads all 102 MB of them from the live game.",
+  "The Blender Studio base mesh of the hands. You only need it to build the gloves again."
+ ],
+ "extra": "The game is in `code/app/src`. The scripts that made the creatures, the rifle, the plants and the water are in `code/tools` and `code/src-assets`. I have not tested a full rebuild of the models from this folder.",
+ "credits": [
+  [
+   "Anthurium botany 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/anthurium_botany_01"
+  ],
+  [
+   "Calathea orbifolia 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/calathea_orbifolia_01"
+  ],
+  [
+   "Fern 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/fern_02"
+  ],
+  [
+   "Nettle plant",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/nettle_plant"
+  ],
+  [
+   "Shrub 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/shrub_02"
+  ],
+  [
+   "Shrub 03",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/shrub_03"
+  ],
+  [
+   "Shrub 04",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/shrub_04"
+  ],
+  [
+   "Weed plant 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/weed_plant_02"
+  ],
+  [
+   "Shrub sorrel 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/shrub_sorrel_01"
+  ],
+  [
+   "Pachira aquatica 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/pachira_aquatica_01"
+  ],
+  [
+   "Periwinkle plant",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/periwinkle_plant"
+  ],
+  [
+   "Crystalline iceplant",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/crystalline_iceplant"
+  ],
+  [
+   "Cheiridopsis succulent",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/cheiridopsis_succulent"
+  ],
+  [
+   "Boulder 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/boulder_01"
+  ],
+  [
+   "Namaqualand boulder 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/namaqualand_boulder_02"
+  ],
+  [
+   "Namaqualand boulder 05",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/namaqualand_boulder_05"
+  ],
+  [
+   "Namaqualand cliff 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/namaqualand_cliff_01"
+  ],
+  [
+   "Namaqualand cliff 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/namaqualand_cliff_02"
+  ],
+  [
+   "Rock face 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_face_01"
+  ],
+  [
+   "Rock face 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_face_02"
+  ],
+  [
+   "Rock moss set 01",
+   "Kless Gyzen, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_moss_set_01"
+  ],
+  [
+   "Rock moss set 02",
+   "Kless Gyzen, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_moss_set_02"
+  ],
+  [
+   "Root cluster 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/root_cluster_01"
+  ],
+  [
+   "Root cluster 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/root_cluster_02"
+  ],
+  [
+   "Single root",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/single_root"
+  ],
+  [
+   "Dead tree trunk 02",
+   "Jenelle van Heerden and Rico Cilliers, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/dead_tree_trunk_02"
+  ],
+  [
+   "Lambis shell",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/lambis_shell"
+  ],
+  [
+   "Leaves forest ground",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/leaves_forest_ground"
+  ],
+  [
+   "Forest ground 04",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/forest_ground_04"
+  ],
+  [
+   "Coral mud 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/coral_mud_01"
+  ],
+  [
+   "Cliff side",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/cliff_side"
+  ],
+  [
+   "Coral gravel",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/coral_gravel"
+  ],
+  [
+   "Marble cliff 03",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/marble_cliff_03"
+  ],
+  [
+   "Japanese camphor bark",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/japanese_camphor_bark"
+  ],
+  [
+   "Leather white",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/leather_white"
+  ],
+  [
+   "Hand - Realistic, Human Base Meshes 1.4.1",
+   "Dan Ulrich, Blender Studio",
+   "CC0",
+   "https://www.blender.org/download/demo-files/"
+  ],
+  [
+   "three.js 0.188.0",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ],
+  [
+   "TAAUNode from three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ],
+  [
+   "meshoptimizer 1.3.0",
+   "Arseny Kapoulkine",
+   "MIT",
+   "https://github.com/zeux/meshoptimizer"
+  ],
+  [
+   "Krona One (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/kronaone"
+  ],
+  [
+   "Hanken Grotesk (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/hankengrotesk"
+  ]
+ ]
+}
