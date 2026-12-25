@@ -1,0 +1,10 @@
+{
+  "name": "canyon-paper-plane",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Procedural 20 s film: a paper plane through a red sandstone canyon. Pure code, WebGL2 ray marcher, deterministic offline capture.",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

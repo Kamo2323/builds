@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>canyon film</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="module">
+import * as R from '/src/renderer.js';
+window.__R = R;
+window.__film = { ready: null, error: null, info: null };
+window.__film.ready = (async () => {
+  try { window.__film.info = await R.init(); return true; }
+  catch (e) { window.__film.error = String(e && e.stack || e); return false; }
+})();
+</script>
+</body></html>

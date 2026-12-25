@@ -1,0 +1,39 @@
+{
+ "what": "A paper plane flies through a red sandstone canyon at sunrise. Two models got the same prompt.",
+ "made": "Slang and Vulkan ray tracing on one side, WebGL2 on the other",
+ "parts": [
+  [
+   "sonnet-next",
+   "Sonnet Next, unconfirmed",
+   [
+    "pip install -r requirements.txt",
+    "python src/render.py --stills 2,6,11,16,19 --ss 1 --spp 16 --dir out/preview",
+    "python src/render.py --frames 0:1200 --ss 2 --spp 32 --dir out/frames",
+    "python src/encode.py"
+   ],
+   "A path tracer in Python and Slang. It needs a graphics card with Vulkan ray tracing. The film was made on an RTX 3060 Ti."
+  ],
+  [
+   "sonnet-5.5",
+   "Sonnet 5.5",
+   [
+    "npm install",
+    "node scripts/render.mjs --angle vulkan --times 2,6,11,16,19 --out stills",
+    "node scripts/render.mjs --angle vulkan --range 0-1199 --out frames",
+    "node scripts/encode.mjs"
+   ],
+   "A ray marcher in WebGL2. On a Mac, use `--angle metal`."
+  ]
+ ],
+ "needs": "Node or Python 3.11, Google Chrome and FFmpeg.",
+ "left": [],
+ "credits": [
+  [
+   "AgX tone curve",
+   "Troy Sobotka, with the short version by Benjamin Wrensch",
+   "MIT",
+   "https://github.com/sobotka/AgX"
+  ]
+ ],
+ "extra": "The original folders were deleted. The code here was rebuilt from the logs of both sessions, and the line counts match the ones each model wrote down when it finished."
+}
