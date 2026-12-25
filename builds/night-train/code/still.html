@@ -1,0 +1,14 @@
+<!doctype html><link rel="icon" href="data:,"><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { Film } from './src/core/engine.js';
+const q = new URLSearchParams(location.search), w = +q.get('w') || 1920, h = +q.get('h') || 1080; const canvas = document.getElementById('c'); canvas.width = w; canvas.height = h;
+try {
+  const film = new Film(canvas, w, h); const t0 = performance.now(); const mod = await import(`./src/worlds/${q.get('world')}.js`); const world = await mod.default(film, q.get('shot') || ''); const built = performance.now() - t0;
+  if (q.get('look')) Object.assign(world.look ||= {}, JSON.parse(q.get('look'))); if (q.get('cam')) { const o = JSON.parse(q.get('cam')), f = world.camera; world.camera = t => { const c = f(t); for (const k in o) if (c[k]?.isVector3) c[k].set(...o[k]); else c[k] = o[k]; return c; }; }
+  const spp = +q.get('spp') || 32, gl = film.r.getContext(), px = new Uint8Array(4); const t = +(q.get('t') ?? world.t ?? 0); const tc = performance.now(); await film.warm(world, t); const compile = Math.round(performance.now() - tc); const t1 = performance.now();
+  for (let i = 0; i < spp; i += 4) { film.render(world, t, { shutter: q.get('shutter') ? +q.get('shutter') : undefined, spp, from: i, to: Math.min(spp, i + 4) }); film.r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (i === 0) film.first = performance.now() - t1; await new Promise(r => setTimeout(r, 0)); }
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info'); let tr = 0; world.scene.traverse(o => tr += o.userData.tris || 0);
+  window.done = { compile, built, first: Math.round(film.first), render: performance.now() - t1, gpu: gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL), tris: tr, err: gl.getError() };
+} catch (e) { console.error(e.stack || e); window.done = { error: String(e) }; }
+</script>

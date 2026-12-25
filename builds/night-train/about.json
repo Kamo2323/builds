@@ -1,0 +1,21 @@
+{
+ "what": "A 57 second flight through a night train where every carriage opens into another world. The camera never cuts.",
+ "made": "Three.js, Python, FFmpeg",
+ "run": [
+  "npm install",
+  "python audio/mix.py",
+  "node gpu.mjs film out/final 1920 48 lossless",
+  "./join.sh out/final night-train.mp4"
+ ],
+ "needs": "Node, Google Chrome, FFmpeg and Python with NumPy and SciPy. Set `CHROME` if Chrome is not in its usual place.",
+ "left": [],
+ "extra": "The picture and the soundtrack are all made in code. `node still.mjs` renders single frames, which is the fast way to look around.",
+ "credits": [
+  [
+   "three.js 0.188.0",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ]
+ ]
+}

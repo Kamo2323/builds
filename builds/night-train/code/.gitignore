@@ -1,0 +1,5 @@
+!out/
+out/*
+!out/final/
+out/final/*
+!out/final/list.txt
