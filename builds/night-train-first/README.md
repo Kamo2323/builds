@@ -6,7 +6,7 @@ The first Night Train film. The camera never cuts as it goes through a dining ca
 
 | | |
 | --- | --- |
-| Model | Fable Next, unconfirmed |
+| Model | Fable Next, routed |
 | Posted | 15 December 2026 |
 | Made with | Three.js, Python, Lyria 4, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2132954954642206954) |

@@ -6,7 +6,7 @@ A koi swims and leaps through a city at night, turns into a dragon and ends up a
 
 | | |
 | --- | --- |
-| Model | Fable 5.2 (routed), unconfirmed |
+| Model | Fable 5.2, routed |
 | Posted | 17 December 2026 |
 | Made with | Python, Skia, NumPy, SciPy, Pillow |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2133651253309948395) |

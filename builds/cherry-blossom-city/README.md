@@ -6,7 +6,7 @@ A flight over a Japanese city full of cherry trees, along the canal, through a t
 
 | | |
 | --- | --- |
-| Model | Sonnet Next, unconfirmed |
+| Model | Sonnet Next, routed |
 | Posted | 19 December 2026 |
 | Made with | Blender, Python, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2134376317298810890) |

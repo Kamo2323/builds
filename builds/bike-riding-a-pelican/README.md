@@ -6,7 +6,7 @@ A bicycle that rides a pelican, drawn as one animated SVG. The camera starts ins
 
 | | |
 | --- | --- |
-| Model | Fable 5.2 (routed), unconfirmed |
+| Model | Fable 5.2, routed |
 | Posted | 17 December 2026 |
 | Made with | SVG, JavaScript, Python, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2133340215221830013) |

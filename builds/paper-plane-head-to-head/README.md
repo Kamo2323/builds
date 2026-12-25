@@ -6,7 +6,7 @@ A paper plane flies through a red sandstone canyon at sunrise. Two models got th
 
 | | |
 | --- | --- |
-| Model | Sonnet Next, unconfirmed, vs Sonnet 5.5 |
+| Model | Sonnet Next, routed, vs Sonnet 5.5 |
 | Posted | 11 December 2026 |
 | Made with | Slang and Vulkan ray tracing on one side, WebGL2 on the other |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131359895786254661) |
@@ -17,7 +17,7 @@ The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is 
 
 You need Node or Python 3.11, Google Chrome and FFmpeg.
 
-### Sonnet Next, unconfirmed
+### Sonnet Next, routed
 
 The code is in [code/sonnet-next](code/sonnet-next). A path tracer in Python and Slang. It needs a graphics card with Vulkan ray tracing. The film was made on an RTX 3060 Ti.
 

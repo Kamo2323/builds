@@ -55,7 +55,7 @@ Opus 5.6, 22 December 2026
 
 A flight through a Japanese city full of cherry trees, made by two models from the same idea.
 
-Sonnet 5.5 (routed), unconfirmed, vs GPT-6.3 Astra, 21 December 2026
+Sonnet 5.5, routed, vs GPT-6.3 Astra, 21 December 2026
 
 [Code](builds/cherry-blossom-head-to-head/code) · [Prompt](builds/cherry-blossom-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2135027254694686813)
 
@@ -69,7 +69,7 @@ Sonnet 5.5 (routed), unconfirmed, vs GPT-6.3 Astra, 21 December 2026
 
 A flight over a Japanese city full of cherry trees, along the canal, through a tea house and up into a giant tree.
 
-Sonnet Next, unconfirmed, 19 December 2026
+Sonnet Next, routed, 19 December 2026
 
 [Code](builds/cherry-blossom-city/code) · [Prompt](builds/cherry-blossom-city/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2134376317298810890)
 
@@ -97,7 +97,7 @@ Gemini 4 Neon vs Gemini Helium, 18 December 2026
 
 One unbroken camera move through a night train. The left film is Night Train, first run. The right film is Vesper II, made for this comparison.
 
-Fable 5.2 (routed), unconfirmed, vs GPT-6.3 Astra, 18 December 2026
+Fable 5.2, routed, vs GPT-6.3 Astra, 18 December 2026
 
 [Code](builds/night-train-head-to-head/code) · [Prompt](builds/night-train-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2133938492904480860)
 
@@ -111,7 +111,7 @@ Fable 5.2 (routed), unconfirmed, vs GPT-6.3 Astra, 18 December 2026
 
 A koi swims and leaps through a city at night, turns into a dragon and ends up at a noodle stall. One take, drawn frame by frame in Python.
 
-Fable 5.2 (routed), unconfirmed, 17 December 2026
+Fable 5.2, routed, 17 December 2026
 
 [Code](builds/koi/code) · [Prompt](builds/koi/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2133651253309948395)
 
@@ -125,7 +125,7 @@ Fable 5.2 (routed), unconfirmed, 17 December 2026
 
 A bicycle that rides a pelican, drawn as one animated SVG. The camera starts inside the bird's eye and ends up back there, so it loops.
 
-Fable 5.2 (routed), unconfirmed, 17 December 2026
+Fable 5.2, routed, 17 December 2026
 
 [Code](builds/bike-riding-a-pelican/code) · [Prompt](builds/bike-riding-a-pelican/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2133340215221830013)
 
@@ -153,7 +153,7 @@ Kling 4.5, 16 December 2026
 
 The first Night Train film. The camera never cuts as it goes through a dining car, a greenhouse, an underwater tunnel, a library and an observatory.
 
-Fable Next, unconfirmed, 15 December 2026
+Fable Next, routed, 15 December 2026
 
 [Code](builds/night-train-first/code) · [Prompt](builds/night-train-first/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2132954954642206954)
 
@@ -181,7 +181,7 @@ GPT-6.3 Astra and Sonnet 5.5, 13 December 2026
 
 My film EYES DOWN as a place you can walk around in, made in Unreal Engine. A giant eye hangs over a flooded city street, and time stops when you look straight at it.
 
-Sonnet Next, unconfirmed, 13 December 2026
+Sonnet Next, routed, 13 December 2026
 
 [Code](builds/eyes-down-game/code) · [Prompt](builds/eyes-down-game/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2132126059902689391)
 
@@ -195,7 +195,7 @@ Sonnet Next, unconfirmed, 13 December 2026
 
 The launch film for Wren, my free dictation app. Purple sand moves to a voice and turns into words, a singing bird and the logo.
 
-Sonnet Next, unconfirmed, 13 December 2026
+Sonnet Next, routed, 13 December 2026
 
 [Code](builds/wren-launch-film/code) · [Prompt](builds/wren-launch-film/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2131909537657680370) · [Get Wren](https://github.com/Kamo2323/wren)
 
@@ -223,7 +223,7 @@ GPT-6.3 Astra, 12 December 2026
 
 A crowd in white ponchos stands in a flooded street and looks at the ground while a giant eye searches it with a light. Then one person looks up.
 
-Sonnet Next, unconfirmed, 12 December 2026
+Sonnet Next, routed, 12 December 2026
 
 [Code](builds/eyes-down/code) · [Prompt](builds/eyes-down/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2131735943812161911)
 
@@ -265,7 +265,7 @@ GPT-6.3 Astra, 11 December 2026
 
 A paper plane flies through a red sandstone canyon at sunrise. Two models got the same prompt.
 
-Sonnet Next, unconfirmed, vs Sonnet 5.5, 11 December 2026
+Sonnet Next, routed, vs Sonnet 5.5, 11 December 2026
 
 [Code](builds/paper-plane-head-to-head/code) · [Prompt](builds/paper-plane-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2131359895786254661)
 

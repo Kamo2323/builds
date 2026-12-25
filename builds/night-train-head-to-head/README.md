@@ -6,7 +6,7 @@ One unbroken camera move through a night train. The left film is Night Train, fi
 
 | | |
 | --- | --- |
-| Model | Fable 5.2 (routed), unconfirmed, vs GPT-6.3 Astra |
+| Model | Fable 5.2, routed, vs GPT-6.3 Astra |
 | Posted | 18 December 2026 |
 | Made with | Three.js, Python, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2133938492904480860) |

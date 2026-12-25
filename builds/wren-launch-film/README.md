@@ -6,7 +6,7 @@ The launch film for Wren, my free dictation app. Purple sand moves to a voice an
 
 | | |
 | --- | --- |
-| Model | Sonnet Next, unconfirmed |
+| Model | Sonnet Next, routed |
 | Posted | 13 December 2026 |
 | Made with | Python, OpenGL, ElevenLabs, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131909537657680370) |

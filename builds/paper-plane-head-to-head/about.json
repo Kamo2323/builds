@@ -4,7 +4,7 @@
  "parts": [
   [
    "sonnet-next",
-   "Sonnet Next, unconfirmed",
+   "Sonnet Next, routed",
    [
     "pip install -r requirements.txt",
     "python src/render.py --stills 2,6,11,16,19 --ss 1 --spp 16 --dir out/preview",

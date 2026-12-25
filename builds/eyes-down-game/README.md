@@ -6,7 +6,7 @@ My film EYES DOWN as a place you can walk around in, made in Unreal Engine. A gi
 
 | | |
 | --- | --- |
-| Model | Sonnet Next, unconfirmed |
+| Model | Sonnet Next, routed |
 | Posted | 13 December 2026 |
 | Made with | Unreal Engine 5.8, C++, Blender, Python |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2132126059902689391) |

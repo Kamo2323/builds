@@ -6,7 +6,7 @@ A flight through a Japanese city full of cherry trees, made by two models from t
 
 | | |
 | --- | --- |
-| Model | Sonnet 5.5 (routed), unconfirmed, vs GPT-6.3 Astra |
+| Model | Sonnet 5.5, routed, vs GPT-6.3 Astra |
 | Posted | 21 December 2026 |
 | Made with | Blender, Python, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2135027254694686813) |

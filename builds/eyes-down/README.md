@@ -6,7 +6,7 @@ A crowd in white ponchos stands in a flooded street and looks at the ground whil
 
 | | |
 | --- | --- |
-| Model | Sonnet Next, unconfirmed |
+| Model | Sonnet Next, routed |
 | Posted | 12 December 2026 |
 | Made with | Blender, Python, Nano Banana, Lyria 3, earshot, FFmpeg |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131735943812161911) |
