@@ -1,0 +1,31 @@
+{
+ "what": "A frozen lake during an eclipse, with a lit city under the ice. The ice breaks and a whale comes up with the city on its back.",
+ "made": "Blender, Python, earshot, FFmpeg",
+ "run": [
+  "mkdir work sfx out",
+  "python src/maps.py",
+  "python src/avenues.py",
+  "python src/cells.py",
+  "blender -b --factory-startup -P src/sim.py",
+  "blender -b --factory-startup -P src/runoff.py",
+  "blender -b --factory-startup -P src/hydraulics.py",
+  "python src/sheets.py",
+  "blender -b --factory-startup -P src/film.py -- 2560 112 pack",
+  "python src/foley.py",
+  "python src/mix.py",
+  "python src/driver.py"
+ ],
+ "needs": "A Windows computer with an NVIDIA card, Blender 5.3.1, earshot, FFmpeg and Python with NumPy, OpenCV, SciPy, scikit-image, soundfile, pyloudnorm and OpenEXR. Set `BLENDER` and `EARSHOT` if those two programs are not on your path.",
+ "left": [
+  "The packed Blender file, the textures and the sounds. The scripts make them."
+ ],
+ "extra": "The last line renders all 450 frames, then grades and encodes the film.",
+ "credits": [
+  [
+   "earshot",
+   "Leonxlnx",
+   "MIT",
+   "https://github.com/Leonxlnx/earshot"
+  ]
+ ]
+}
