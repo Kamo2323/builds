@@ -1,0 +1,2698 @@
+[
+ {
+  "file": "anim/f_gestic_laugh_low.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_gestic_laugh_low.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 2499584,
+  "md5": "d9c12750f3e01fadab1510c3b7f5c150"
+ },
+ {
+  "file": "anim/f_gestic_talk_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_gestic_talk_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 4761664,
+  "md5": "50ab6f50080b94f997369e483eadb90d"
+ },
+ {
+  "file": "anim/f_gestic_talk_relaxed_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_gestic_talk_relaxed_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 4802192,
+  "md5": "f6231a30031ad25c5f9b741922520502"
+ },
+ {
+  "file": "anim/f_idle_look_around_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1617760,
+  "md5": "b16710692cb71ab4bae47283ce86092c"
+ },
+ {
+  "file": "anim/f_idle_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 2959360,
+  "md5": "38393de3e509021d21dc7f2974cffd90"
+ },
+ {
+  "file": "anim/f_idle_neutral_03.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_03.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 3058816,
+  "md5": "94342a2d505c6ba4287359d7c3a810ba"
+ },
+ {
+  "file": "anim/f_run_slow_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_run_slow_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 895392,
+  "md5": "d84a5104ad1fc01e1c7d6fcb55d41387"
+ },
+ {
+  "file": "anim/f_sit_table_idle_look_around.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1735408,
+  "md5": "06f1243ba1f1af907e7959abdf642c9a"
+ },
+ {
+  "file": "anim/f_sit_table_idle_relaxed_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_relaxed_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 4759104,
+  "md5": "3ae9c9d96550ec774ff3434e493ffed9"
+ },
+ {
+  "file": "anim/f_walk_cool_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_cool_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1029584,
+  "md5": "4554b0645a3b419f48d9cb9b02f7185f"
+ },
+ {
+  "file": "anim/f_walk_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 993792,
+  "md5": "5925a18322450867d29412bad6b5fc67"
+ },
+ {
+  "file": "anim/f_walk_neutral_02.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_02.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1003600,
+  "md5": "30eb61cbe781bae2bb05eb31a8fe4138"
+ },
+ {
+  "file": "anim/f_walk_neutral_03.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_03.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1039536,
+  "md5": "5dcdd8a65eb04fdf8b7213ba23c0dd04"
+ },
+ {
+  "file": "anim/f_walk_self-assured.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_self-assured.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 994832,
+  "md5": "e4d3501a3b03d5ced38b248a49106d9c"
+ },
+ {
+  "file": "anim/f_walk_slow_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_slow_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1075504,
+  "md5": "1d838bd76c9423d1090c15b2bed6f44b"
+ },
+ {
+  "file": "anim/f_walk_stroll_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/f_walk_stroll_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1048576,
+  "md5": "bf30f64e9cc99479edb83d5881b4bf6f"
+ },
+ {
+  "file": "anim/m_gestic_talk_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 5977648,
+  "md5": "aac57105efaa2eb1b781ab3dfaa4a612"
+ },
+ {
+  "file": "anim/m_gestic_talk_relaxed_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_relaxed_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 5511856,
+  "md5": "fbaf68e813dcbcad6f18624345bf6ec9"
+ },
+ {
+  "file": "anim/m_idle_look_around_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1651456,
+  "md5": "31eec92c32b30b87f00fb8df89f38a80"
+ },
+ {
+  "file": "anim/m_idle_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 2418544,
+  "md5": "4e0735dec51c43548f659e4e20fb2889"
+ },
+ {
+  "file": "anim/m_idle_neutral_03.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_03.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 5466800,
+  "md5": "eb394388bece18f5141474ac90d02939"
+ },
+ {
+  "file": "anim/m_sit_table_gestic_thoughtful.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_sit_table_gestic_thoughtful.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 3168208,
+  "md5": "03e817cd1962583b399d4c5fa0f5620f"
+ },
+ {
+  "file": "anim/m_sit_table_idle_relaxed_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_relaxed_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 7158896,
+  "md5": "970971b1a33e608736718313ec94a0ae"
+ },
+ {
+  "file": "anim/m_walk_cool_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_cool_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1012368,
+  "md5": "06b7406084ab9ea82b6be6eb921f180f"
+ },
+ {
+  "file": "anim/m_walk_neutral_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 994336,
+  "md5": "eb5886275908152fbcdf0701a90a0404"
+ },
+ {
+  "file": "anim/m_walk_neutral_02.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_02.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 958640,
+  "md5": "e24bc03df5685111709fa414c1c76b82"
+ },
+ {
+  "file": "anim/m_walk_neutral_03.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_03.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 958528,
+  "md5": "171d3ba20ea1d787dffe85f2a39b8be2"
+ },
+ {
+  "file": "anim/m_walk_slow_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_slow_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1066224,
+  "md5": "737b5d8eb92224649d20ae4b93b59192"
+ },
+ {
+  "file": "anim/m_walk_stroll_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_stroll_01.max.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 1093264,
+  "md5": "c6e7c2cca6e91847a181875272574f79"
+ },
+ {
+  "file": "hdri/kloppenheim_06_puresky.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloppenheim_06_puresky_4k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "bytes": 17385661,
+  "md5": "63e9826c43b973f8b6ecb07cb6a89227"
+ },
+ {
+  "file": "hdri/kloppenheim_06_puresky_8k.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/kloppenheim_06_puresky_8k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "bytes": 66959416
+ },
+ {
+  "file": "hdri/light_kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "bytes": 74844926,
+  "md5": "28091ec4839b564f57f780c316d6e9fd"
+ },
+ {
+  "file": "hdri/syferfontein_18d_clear_puresky.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/syferfontein_18d_clear_puresky_4k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/syferfontein_18d_clear_puresky",
+  "bytes": 15874861,
+  "md5": "098673729bed2329d63eb9ad36ca5783"
+ },
+ {
+  "file": "hdri/syferfontein_18d_clear_puresky_4k.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/syferfontein_18d_clear_puresky_4k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/syferfontein_18d_clear_puresky",
+  "bytes": 15874861,
+  "md5": "098673729bed2329d63eb9ad36ca5783"
+ },
+ {
+  "file": "hdri/table_mountain_2_puresky.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/table_mountain_2_puresky_4k.hdr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/table_mountain_2_puresky",
+  "bytes": 19096506,
+  "md5": "a8159ca0e51b34606fff4fca703f8a21"
+ },
+ {
+  "file": "people/Business_Female_01/Business_Female_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Export/Business_Female_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 616576,
+  "md5": "4371dab10dfc02a667f2021673226e9a"
+ },
+ {
+  "file": "people/Business_Female_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Female_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Female_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Female_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Female_01/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Female_01/Textures/f014_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Male_01/Business_Male_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Export/Business_Male_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 520704,
+  "md5": "ad41992a578d68b637c6320a4e024a16"
+ },
+ {
+  "file": "people/Business_Male_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Textures/m005_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Male_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Textures/m005_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Male_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Textures/m005_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Male_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Textures/m005_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Business_Male_01/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_01/Textures/m005_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_01/Female_Adult_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 609152,
+  "md5": "edc5ad26bfec057fd0feb5d982b062de"
+ },
+ {
+  "file": "people/Female_Adult_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_01/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_01/Textures/f001_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_02/Female_Adult_02.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 580800,
+  "md5": "a6d8e5b2d396f82bd5e236147ec81b98"
+ },
+ {
+  "file": "people/Female_Adult_02/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Textures/f002_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_02/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Textures/f002_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_02/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Textures/f002_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_02/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Textures/f002_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_02/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_02/Textures/f002_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_03/Female_Adult_03.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 791312,
+  "md5": "9d8a1dc0f463f2048a22af12087cc8c0"
+ },
+ {
+  "file": "people/Female_Adult_03/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Textures/f003_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_03/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Textures/f003_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_03/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Textures/f003_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_03/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Textures/f003_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_03/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_03/Textures/f003_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_05/Female_Adult_05.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Export/Female_Adult_05.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 594160,
+  "md5": "8ca5bee4f71481c529ab966b13071bd8"
+ },
+ {
+  "file": "people/Female_Adult_05/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Textures/f005_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_05/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Textures/f005_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_05/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Textures/f005_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_05/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Textures/f005_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_05/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_05/Textures/f005_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_09/Female_Adult_09.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Export/Female_Adult_09.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 611632,
+  "md5": "62d532833d14f30f4858bbbb842a2415"
+ },
+ {
+  "file": "people/Female_Adult_09/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Textures/f009_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_09/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Textures/f009_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_09/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Textures/f009_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_09/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Textures/f009_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_09/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_09/Textures/f009_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_11/Female_Adult_11.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Export/Female_Adult_11.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 612192,
+  "md5": "8449927057f8ecab05b1d9a099ff58db"
+ },
+ {
+  "file": "people/Female_Adult_11/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Textures/f011_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_11/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Textures/f011_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_11/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Textures/f011_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_11/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Textures/f011_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_11/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_11/Textures/f011_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_17/Female_Adult_17.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Export/Female_Adult_17.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 593440,
+  "md5": "fe6f7607539931cdb90aad13c316de92"
+ },
+ {
+  "file": "people/Female_Adult_17/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Textures/f006_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_17/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Textures/f006_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_17/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Textures/f006_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_17/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Textures/f006_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Adult_17/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_17/Textures/f006_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Child_01/Female_Child_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Female_Child_01/Export/Female_Child_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 521968,
+  "md5": "a290c2763944665dbcb48d794bd3cf3c"
+ },
+ {
+  "file": "people/Female_Child_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Female_Child_01/Textures/cf001_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Child_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Female_Child_01/Textures/cf001_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Child_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Female_Child_01/Textures/cf001_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Child_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Female_Child_01/Textures/cf001_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Party_02/Female_Party_02.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Export/Female_Party_02.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 657232,
+  "md5": "d4c00a024abf58b8cb5b0825ab4e37c0"
+ },
+ {
+  "file": "people/Female_Party_02/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Textures/f022_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Party_02/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Textures/f022_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Party_02/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Textures/f022_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Party_02/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Textures/f022_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Female_Party_02/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Party_02/Textures/f022_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_02/Male_Adult_02.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 539920,
+  "md5": "2c23d7417d2b994c86800def22b5fe7a"
+ },
+ {
+  "file": "people/Male_Adult_02/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_02/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_02/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_02/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_02/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_04/Male_Adult_04.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 571296,
+  "md5": "a8995e687a2809d722fadcc0e792f357"
+ },
+ {
+  "file": "people/Male_Adult_04/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_04/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_04/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_04/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_04/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_05/Male_Adult_05.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Export/Male_Adult_05.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 536496,
+  "md5": "1bb4f562fd5e03dc4a23ab1c0d031652"
+ },
+ {
+  "file": "people/Male_Adult_05/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Textures/m009_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_05/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Textures/m009_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_05/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Textures/m009_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_05/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Textures/m009_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_05/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_05/Textures/m009_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_06/Male_Adult_06.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Export/Male_Adult_06.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 548576,
+  "md5": "fd9b94bb2287dcf0025e8cf66cad6103"
+ },
+ {
+  "file": "people/Male_Adult_06/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Textures/m011_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_06/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Textures/m011_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_06/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Textures/m011_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_06/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Textures/m011_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_06/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_06/Textures/m011_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_08/Male_Adult_08.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Export/Male_Adult_08.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 508784,
+  "md5": "1525afe16625634a4aa08930ed692e03"
+ },
+ {
+  "file": "people/Male_Adult_08/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Textures/m014_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_08/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Textures/m014_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_08/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Textures/m014_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_08/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Textures/m014_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_08/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_08/Textures/m014_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_12/Male_Adult_12.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_12/Export/Male_Adult_12.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 487776,
+  "md5": "d958fe653338034990916c99807a95f9"
+ },
+ {
+  "file": "people/Male_Adult_12/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_12/Textures/m007_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_12/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_12/Textures/m007_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_12/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_12/Textures/m007_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_12/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_12/Textures/m007_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_13/Male_Adult_13.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_13/Export/Male_Adult_13.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 494816,
+  "md5": "1289dd81896b3f09ac71180ed233adc9"
+ },
+ {
+  "file": "people/Male_Adult_13/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_13/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_13/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_13/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_15/Male_Adult_15.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_15/Export/Male_Adult_15.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 532528,
+  "md5": "e7b4ad8d021217502ae7af873008ed4c"
+ },
+ {
+  "file": "people/Male_Adult_15/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_15/Textures/m204_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_15/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_15/Textures/m204_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_15/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_15/Textures/m204_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_15/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_15/Textures/m204_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_21/Male_Adult_21.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_21/Export/Male_Adult_21.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 518928,
+  "md5": "c7d020f04d6082eba64fe018a2403a84"
+ },
+ {
+  "file": "people/Male_Adult_21/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_21/Textures/m251_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_21/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_21/Textures/m251_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_21/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_21/Textures/m251_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Adult_21/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_21/Textures/m251_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Child_01/Male_Child_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Male_Child_01/Export/Male_Child_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 506912,
+  "md5": "7e2c833d5834ac1aa4b51852dbeac152"
+ },
+ {
+  "file": "people/Male_Child_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Male_Child_01/Textures/cm001_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Child_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Male_Child_01/Textures/cm001_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Child_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Male_Child_01/Textures/cm001_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Male_Child_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Children/Male_Child_01/Textures/cm001_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Medical_Female_01/Medical_Female_01.fbx",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Export/Medical_Female_01.fbx",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "bytes": 583200,
+  "md5": "4e298882481904fc889a9fa67e8055c1"
+ },
+ {
+  "file": "people/Medical_Female_01/body_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Medical_Female_01/body_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Medical_Female_01/head_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Medical_Female_01/head_normal.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_normal.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "people/Medical_Female_01/opacity_color.png",
+  "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Medical_Female_01/Textures/f152_opacity_color.tga",
+  "licence": "MIT",
+  "page": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "note": "resized to 1024"
+ },
+ {
+  "file": "ph/anthurium_botany_01/anthurium_botany_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/anthurium_botany_01/anthurium_botany_01_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 200840,
+  "md5": "8605694a10485a9cae73f57e35345b3d"
+ },
+ {
+  "file": "ph/anthurium_botany_01/textures/anthurium_botany_01_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/anthurium_botany_01/anthurium_botany_01_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 95881,
+  "md5": "2a14dde9381b983427adcba195c7d6c6"
+ },
+ {
+  "file": "ph/anthurium_botany_01/textures/anthurium_botany_01_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/anthurium_botany_01/anthurium_botany_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 1565878,
+  "md5": "0fc12b2b2db969ff4f5cc783ffdb807c"
+ },
+ {
+  "file": "ph/anthurium_botany_01/textures/anthurium_botany_01_disp_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/anthurium_botany_01/anthurium_botany_01_disp_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 3081059,
+  "md5": "da8dce19fe6144cfa166f5a78970efd9"
+ },
+ {
+  "file": "ph/anthurium_botany_01/textures/anthurium_botany_01_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/anthurium_botany_01/anthurium_botany_01_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 4308519,
+  "md5": "e36c3d061cbf24d761fa0ba92fe71f28"
+ },
+ {
+  "file": "ph/anthurium_botany_01/textures/anthurium_botany_01_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/anthurium_botany_01/anthurium_botany_01_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/anthurium_botany_01",
+  "bytes": 3087710,
+  "md5": "67b2e9bfd7e907dc4007e12f6766c7d1"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/calathea_orbifolia_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/calathea_orbifolia_01/calathea_orbifolia_01_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 477692,
+  "md5": "9da7c90cad74b42bb1181834762a5f59"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/textures/calathea_orbifolia_01_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/calathea_orbifolia_01/calathea_orbifolia_01_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 126330,
+  "md5": "389226faf0cbd6f4be2064ce073b0e73"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/calathea_orbifolia_01/calathea_orbifolia_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 1584695,
+  "md5": "5b0decf990d22c320f0f605e95597716"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/textures/calathea_orbifolia_01_disp_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/calathea_orbifolia_01/calathea_orbifolia_01_disp_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 4459326,
+  "md5": "9cdf018d741c61a42b6feac71ab26616"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/calathea_orbifolia_01/calathea_orbifolia_01_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 5263966,
+  "md5": "d77d2675f84f01c774794782fd0af8a9"
+ },
+ {
+  "file": "ph/calathea_orbifolia_01/textures/calathea_orbifolia_01_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/calathea_orbifolia_01/calathea_orbifolia_01_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "bytes": 2764054,
+  "md5": "c9f617304617745311d3b49ac2d2a18e"
+ },
+ {
+  "file": "ph/fern_02/fern_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/fern_02/fern_02_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "bytes": 262018,
+  "md5": "fa04e3968d9dbfba0fac542b8381788c"
+ },
+ {
+  "file": "ph/fern_02/textures/fern_02_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fern_02/fern_02_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "bytes": 230089,
+  "md5": "ff18f7e8e869c58eac8f9c7d7c519f4a"
+ },
+ {
+  "file": "ph/fern_02/textures/fern_02_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "bytes": 993703,
+  "md5": "ba8bbb9dc9ff55bdc081565cd926d776"
+ },
+ {
+  "file": "ph/fern_02/textures/fern_02_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/fern_02/fern_02_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "bytes": 2895843,
+  "md5": "4e1fa9220f53965604b406ba28e223b3"
+ },
+ {
+  "file": "ph/fern_02/textures/fern_02_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/fern_02/fern_02_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/fern_02",
+  "bytes": 901394,
+  "md5": "beb315edeb84760a46dcc3d223b609fd"
+ },
+ {
+  "file": "ph/flower_gazania/flower_gazania.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/flower_gazania/flower_gazania_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 838903,
+  "md5": "b0585cdb57a9e6e0ff5c556938774dee"
+ },
+ {
+  "file": "ph/flower_gazania/textures/flower_gazania_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/flower_gazania/flower_gazania_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 110222,
+  "md5": "72a02f7f5a2c73e5d61e8f0b22fb3473"
+ },
+ {
+  "file": "ph/flower_gazania/textures/flower_gazania_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 435784,
+  "md5": "617b04076469b00d231225d565f520f4"
+ },
+ {
+  "file": "ph/flower_gazania/textures/flower_gazania_disp_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/flower_gazania/flower_gazania_disp_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 1395527,
+  "md5": "de650f8a08b11c58694145fde097c8a7"
+ },
+ {
+  "file": "ph/flower_gazania/textures/flower_gazania_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/flower_gazania/flower_gazania_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 1871003,
+  "md5": "aaab20832dfa65e357da6a4b8210f731"
+ },
+ {
+  "file": "ph/flower_gazania/textures/flower_gazania_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/flower_gazania/flower_gazania_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/flower_gazania",
+  "bytes": 499753,
+  "md5": "5476ea1b87959b5ea472a23eae9e475e"
+ },
+ {
+  "file": "ph/food_lime_01/food_lime_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/food_lime_01/food_lime_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_lime_01",
+  "bytes": 476848,
+  "md5": "1b74f59002a446b5c2a81245db60ab0f"
+ },
+ {
+  "file": "ph/food_lime_01/textures/food_lime_01_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_lime_01/food_lime_01_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_lime_01",
+  "bytes": 150868,
+  "md5": "c7499db31a1fec41e0378956dc2d65a2"
+ },
+ {
+  "file": "ph/food_lime_01/textures/food_lime_01_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/food_lime_01/food_lime_01_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_lime_01",
+  "bytes": 1061718,
+  "md5": "900def606006cab55a09509ec6efab95"
+ },
+ {
+  "file": "ph/food_lime_01/textures/food_lime_01_rough_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_lime_01/food_lime_01_rough_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_lime_01",
+  "bytes": 104346,
+  "md5": "35a46c889d58183885c945da9950d757"
+ },
+ {
+  "file": "ph/food_pears_asian_01/food_pears_asian_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/food_pears_asian_01/food_pears_asian_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pears_asian_01",
+  "bytes": 389935,
+  "md5": "e0c5f40d53afd3c68967391725f331cd"
+ },
+ {
+  "file": "ph/food_pears_asian_01/textures/food_pears_asian_01_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pears_asian_01/food_pears_asian_01_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pears_asian_01",
+  "bytes": 539427,
+  "md5": "aab0f3b8e260a7a17216fefad72cb0c1"
+ },
+ {
+  "file": "ph/food_pears_asian_01/textures/food_pears_asian_01_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/food_pears_asian_01/food_pears_asian_01_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pears_asian_01",
+  "bytes": 423312,
+  "md5": "f0be9d1287492263f3964c4092b16448"
+ },
+ {
+  "file": "ph/food_pears_asian_01/textures/food_pears_asian_01_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/food_pears_asian_01/food_pears_asian_01_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pears_asian_01",
+  "bytes": 1158986,
+  "md5": "aedbc39e7a5a9e92af4fe54c00fa1ce2"
+ },
+ {
+  "file": "ph/food_pomegranate_01/food_pomegranate_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/food_pomegranate_01/food_pomegranate_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pomegranate_01",
+  "bytes": 488231,
+  "md5": "ddd5e0bf845732c5146bd225a2190138"
+ },
+ {
+  "file": "ph/food_pomegranate_01/textures/food_pomegranate_01_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pomegranate_01/food_pomegranate_01_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pomegranate_01",
+  "bytes": 164205,
+  "md5": "a1775d44f6e38487fbe0c0ad89c6f766"
+ },
+ {
+  "file": "ph/food_pomegranate_01/textures/food_pomegranate_01_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/food_pomegranate_01/food_pomegranate_01_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pomegranate_01",
+  "bytes": 951170,
+  "md5": "3f2fb8b80c876d35bc43fb9ef959ec26"
+ },
+ {
+  "file": "ph/food_pomegranate_01/textures/food_pomegranate_01_rough_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pomegranate_01/food_pomegranate_01_rough_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/food_pomegranate_01",
+  "bytes": 154956,
+  "md5": "24b9aba6a3d4b8b262a4612937450529"
+ },
+ {
+  "file": "ph/grass_medium_01/grass_medium_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/grass_medium_01/grass_medium_01_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 1832480,
+  "md5": "f301cca3574d007b7b67c68476936c1c"
+ },
+ {
+  "file": "ph/grass_medium_01/textures/grass_medium_01_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 1580653,
+  "md5": "0810166131307c1094d37e73a8490542"
+ },
+ {
+  "file": "ph/grass_medium_01/textures/grass_medium_01_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_medium_01/grass_medium_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 1166527,
+  "md5": "000814eb2149add70695cf71bfb52c4b"
+ },
+ {
+  "file": "ph/grass_medium_01/textures/grass_medium_01_dry_diff_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_dry_diff_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 6652964,
+  "md5": "8ea1c1853688113b9e1e0b17c4efda5a"
+ },
+ {
+  "file": "ph/grass_medium_01/textures/grass_medium_01_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/grass_medium_01/grass_medium_01_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 7389519,
+  "md5": "4a1e50ca39ce25a4b33f9086f578a632"
+ },
+ {
+  "file": "ph/grass_medium_01/textures/grass_medium_01_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/grass_medium_01/grass_medium_01_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/grass_medium_01",
+  "bytes": 2627410,
+  "md5": "8133a6d2d2fd01f899f12c27b7d854b7"
+ },
+ {
+  "file": "ph/jacaranda_tree/jacaranda_tree.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/jacaranda_tree/jacaranda_tree_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 180228496,
+  "md5": "1b827c7c364c6ebb2cbbff0f02b52a15"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_branches_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_branches_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 5223386,
+  "md5": "ad4488598993a114236807d60136fc7b"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_branches_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_branches_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 5400459,
+  "md5": "df3d91a9c29266f44b0b17da135a2899"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_branches_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_branches_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 1625206,
+  "md5": "8bd9e066f93c242ef468c7c6ea6dc382"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_leaves_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_leaves_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 506043,
+  "md5": "740214de7b900e30737009ff4ee2c01a"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_leaves_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_leaves_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 2364526,
+  "md5": "879ef43acb3443e247a2d32713fec86c"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_leaves_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_leaves_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 4154090,
+  "md5": "c968c79960303470e124875a111bd5a4"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_leaves_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_leaves_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 992522,
+  "md5": "4cbffd1596f7ad63de8e170ac54fb907"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_trunk_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_trunk_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 5450061,
+  "md5": "eb97b09e36a6683ab5c15496d08a65b2"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_trunk_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_trunk_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 5486270,
+  "md5": "98bae75f6c5805b4fd22907d74c7d2c0"
+ },
+ {
+  "file": "ph/jacaranda_tree/textures/jacaranda_tree_trunk_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/jacaranda_tree/jacaranda_tree_trunk_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/jacaranda_tree",
+  "bytes": 1747236,
+  "md5": "d3682e710029d485344b9c2c5f819e37"
+ },
+ {
+  "file": "ph/othonna_cerarioides/othonna_cerarioides.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/othonna_cerarioides/othonna_cerarioides_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/othonna_cerarioides",
+  "bytes": 20095999,
+  "md5": "cfff5ae9afbc24edfe039dc787823f97"
+ },
+ {
+  "file": "ph/othonna_cerarioides/textures/othonna_cerarioides_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/othonna_cerarioides/othonna_cerarioides_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/othonna_cerarioides",
+  "bytes": 42818,
+  "md5": "6c4c1ffb3f72a0d95038ddeeffbd050d"
+ },
+ {
+  "file": "ph/othonna_cerarioides/textures/othonna_cerarioides_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/othonna_cerarioides/othonna_cerarioides_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/othonna_cerarioides",
+  "bytes": 641517,
+  "md5": "b9b55a58caea647bbddb44627c93a366"
+ },
+ {
+  "file": "ph/othonna_cerarioides/textures/othonna_cerarioides_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/othonna_cerarioides/othonna_cerarioides_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/othonna_cerarioides",
+  "bytes": 2031027,
+  "md5": "95110ee9c458a00ff6c4131a6a7bf51d"
+ },
+ {
+  "file": "ph/othonna_cerarioides/textures/othonna_cerarioides_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/othonna_cerarioides/othonna_cerarioides_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/othonna_cerarioides",
+  "bytes": 669265,
+  "md5": "bc54058cf6f2986f8fbb750ad8f90cd3"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/outdoor_table_chair_set_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 427026,
+  "md5": "99ed7b2ca099b4d4f1ace271ddee8786"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_chair_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 4409564,
+  "md5": "7e7a194f008e127ae03575ba030d8ddc"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_metal_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_chair_metal_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 8644,
+  "md5": "e3948b3050d00f63f0eb49c3563d61de"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_chair_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 3918345,
+  "md5": "0eb8faed9bc30a37bac788462acc3787"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_chair_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 1558206,
+  "md5": "e580111db0da8b7ba632d3ea11376de1"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_table_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 3754258,
+  "md5": "da0aaedd5618d6f376ca3fb7afd089fa"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_metal_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_table_metal_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 12908,
+  "md5": "b47ae2b0d87d10412b1f2b459c6dabef"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_table_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 3295155,
+  "md5": "b7d3b065f29ddf950f53e05d4ca7e216"
+ },
+ {
+  "file": "ph/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_table_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "bytes": 1363599,
+  "md5": "77a9dc5d7d961b3e7649d49ee3d109d6"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/pachira_aquatica_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/pachira_aquatica_01/pachira_aquatica_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 2127709,
+  "md5": "d3e68e40da9c5e9bcbd1ae792a90fd6b"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_bark_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_bark_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 3685483,
+  "md5": "742563c952dfc9516ea0948ebaa05ad8"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_bark_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_bark_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 3764086,
+  "md5": "349c1f3140ba4722a84366e04eba4eb6"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_bark_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_bark_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 1198995,
+  "md5": "138a9ee54206fd509f2c8d25c526942d"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 68381,
+  "md5": "58b89500f300f56d5e68a63babbd15f7"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 2501917,
+  "md5": "678cd21e86eb2c3f3f13a8eb37144419"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 3250605,
+  "md5": "9ac24718d0b014cff0ef5d0cd0279dd7"
+ },
+ {
+  "file": "ph/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/pachira_aquatica_01",
+  "bytes": 635400,
+  "md5": "1f570ca04797a0cfa514b08c116842c7"
+ },
+ {
+  "file": "ph/periwinkle_plant/periwinkle_plant.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/periwinkle_plant/periwinkle_plant_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 1680482,
+  "md5": "6920bf78874cc7b966c63e73f1a14ddb"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/periwinkle_plant/periwinkle_plant_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 349879,
+  "md5": "32b2cba340cf12c976f0fb4c26cc5721"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/periwinkle_plant/periwinkle_plant_disp_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 1468054,
+  "md5": "e9ef80367e859afb039f5b4e75126a12"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/periwinkle_plant/periwinkle_plant_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 948959,
+  "md5": "cd0b5ca28048313378a396adcf379198"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/periwinkle_plant/periwinkle_plant_opacity_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 86094,
+  "md5": "4386b4cf7a9cc7d79ad1db812b1d8e50"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/periwinkle_plant/periwinkle_plant_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 188102,
+  "md5": "ae2d0e3aafe77bbf19bc5d52e10f90c3"
+ },
+ {
+  "file": "ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/periwinkle_plant/periwinkle_plant_translucency_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/periwinkle_plant",
+  "bytes": 5292609,
+  "md5": "699e7a9dc78f89dba26046a6bb79a6f8"
+ },
+ {
+  "file": "ph/potted_plant_02/potted_plant_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/potted_plant_02/potted_plant_02_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 8110012,
+  "md5": "163df1645574fbc0f35e72ee6d212552"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_leaves_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_leaves_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 100823,
+  "md5": "257cbcf74e428dc583a1d66511f2b3c0"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 4282900,
+  "md5": "e40343a5d93db54caba5469b59cff76a"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 4442426,
+  "md5": "5cb84d09b303078b74e161db2fa4009b"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 1348122,
+  "md5": "e88115c549f8d1ed38448311c5564d6f"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_pot_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_pot_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 4980098,
+  "md5": "550416d1c00b0ce2c8eba7de8aa5975d"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 3580734,
+  "md5": "8dfc5af0b07401346b2a02c705c14558"
+ },
+ {
+  "file": "ph/potted_plant_02/textures/potted_plant_02_pot_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/potted_plant_02/potted_plant_02_pot_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/potted_plant_02",
+  "bytes": 1220537,
+  "md5": "2713c7b90a4f901d887482a708167858"
+ },
+ {
+  "file": "ph/searsia_burchellii/searsia_burchellii.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/searsia_burchellii/searsia_burchellii_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_burchellii",
+  "bytes": 43783296,
+  "md5": "8b9329f2489056e87648ddcf4d59919d"
+ },
+ {
+  "file": "ph/searsia_burchellii/textures/searsia_burchellii_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/searsia_burchellii/searsia_burchellii_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_burchellii",
+  "bytes": 90520,
+  "md5": "68add821aca147aa5a17db4fd7d13823"
+ },
+ {
+  "file": "ph/searsia_burchellii/textures/searsia_burchellii_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_burchellii/searsia_burchellii_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_burchellii",
+  "bytes": 1558401,
+  "md5": "4eaa95cb6016f417e8240f4a8ec755d1"
+ },
+ {
+  "file": "ph/searsia_burchellii/textures/searsia_burchellii_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/searsia_burchellii/searsia_burchellii_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_burchellii",
+  "bytes": 3859081,
+  "md5": "e284f97dd392a354a1a262dbe99a704f"
+ },
+ {
+  "file": "ph/searsia_burchellii/textures/searsia_burchellii_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/searsia_burchellii/searsia_burchellii_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_burchellii",
+  "bytes": 878989,
+  "md5": "d2d18424717ea056577ec1461869dc0b"
+ },
+ {
+  "file": "ph/searsia_lucida/searsia_lucida.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/searsia_lucida/searsia_lucida_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "bytes": 20499335,
+  "md5": "3abf5c9de4b966e82b3554b151e7f6b1"
+ },
+ {
+  "file": "ph/searsia_lucida/textures/searsia_lucida_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/searsia_lucida/searsia_lucida_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "bytes": 54408,
+  "md5": "dd64ebe2b0c5cabf6b8eb2e11df1c4a0"
+ },
+ {
+  "file": "ph/searsia_lucida/textures/searsia_lucida_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/searsia_lucida/searsia_lucida_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "bytes": 498655,
+  "md5": "d41a7089a41122ddc4edc96288105ecd"
+ },
+ {
+  "file": "ph/searsia_lucida/textures/searsia_lucida_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/searsia_lucida/searsia_lucida_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "bytes": 1704195,
+  "md5": "e2788024626cc0f74d75cf9d4bf44dbd"
+ },
+ {
+  "file": "ph/searsia_lucida/textures/searsia_lucida_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/searsia_lucida/searsia_lucida_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/searsia_lucida",
+  "bytes": 556867,
+  "md5": "5eedab857db4eaac14539634d01bf725"
+ },
+ {
+  "file": "ph/shrub_01/shrub_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/shrub_01/shrub_01_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 6535174,
+  "md5": "dfbacf2c8c64823862ec8b9747d7687e"
+ },
+ {
+  "file": "ph/shrub_01/textures/shrub_01_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_01/shrub_01_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 132597,
+  "md5": "5ed0301c1bf12c291f183563a2b8c370"
+ },
+ {
+  "file": "ph/shrub_01/textures/shrub_01_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 502162,
+  "md5": "c5ac2665a0e2b4f11fd20b3296d62fe2"
+ },
+ {
+  "file": "ph/shrub_01/textures/shrub_01_disp_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_01/shrub_01_disp_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 970478,
+  "md5": "845e0d26fbdde75ab18d0e57785d3410"
+ },
+ {
+  "file": "ph/shrub_01/textures/shrub_01_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/shrub_01/shrub_01_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 1651867,
+  "md5": "4aef6afcfa09fb4647c6737bb8aac518"
+ },
+ {
+  "file": "ph/shrub_01/textures/shrub_01_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/shrub_01/shrub_01_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_01",
+  "bytes": 343569,
+  "md5": "c6ae41b62c1c57052c08172a43be3710"
+ },
+ {
+  "file": "ph/shrub_02/shrub_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/shrub_02/shrub_02_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 1096232,
+  "md5": "3479a6d89c85ea2e241a83bf5a0d501c"
+ },
+ {
+  "file": "ph/shrub_02/textures/shrub_02_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_02/shrub_02_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 198771,
+  "md5": "315b0231f87e4f3aad07f1493a79bcb9"
+ },
+ {
+  "file": "ph/shrub_02/textures/shrub_02_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 1319985,
+  "md5": "c236bcd930367aa3a96efa01e0e503be"
+ },
+ {
+  "file": "ph/shrub_02/textures/shrub_02_mask_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_02/shrub_02_mask_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 33820,
+  "md5": "db8c5ccd2a531afb1facb26184f67fe9"
+ },
+ {
+  "file": "ph/shrub_02/textures/shrub_02_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/shrub_02/shrub_02_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 3565485,
+  "md5": "0ae68a49ad5fc62fc0cc38cc2502695b"
+ },
+ {
+  "file": "ph/shrub_02/textures/shrub_02_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/shrub_02/shrub_02_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_02",
+  "bytes": 975541,
+  "md5": "343430e4f6ce3fa2c3c38351530b8125"
+ },
+ {
+  "file": "ph/shrub_03/shrub_03.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/shrub_03/shrub_03_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "bytes": 346512,
+  "md5": "cffaf592505a603cec4247a29aad798d"
+ },
+ {
+  "file": "ph/shrub_03/textures/shrub_03_alpha_2k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_03/shrub_03_alpha_2k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "bytes": 183836,
+  "md5": "1e5c462538f13c649693dbe727f1f169"
+ },
+ {
+  "file": "ph/shrub_03/textures/shrub_03_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_03/shrub_03_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "bytes": 1520137,
+  "md5": "27f9a6beb620a60bd5036e8d3bfff0af"
+ },
+ {
+  "file": "ph/shrub_03/textures/shrub_03_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/shrub_03/shrub_03_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "bytes": 2885663,
+  "md5": "56747e3385ac7ce5846dc7c0ad6c377f"
+ },
+ {
+  "file": "ph/shrub_03/textures/shrub_03_rough_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/shrub_03/shrub_03_rough_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_03",
+  "bytes": 931451,
+  "md5": "bfc8fc4b252a49862f0f806530d914dc"
+ },
+ {
+  "file": "ph/shrub_04/shrub_04.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/shrub_04/shrub_04_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 1550296,
+  "md5": "27780d7fce949de204fba43b371b5361"
+ },
+ {
+  "file": "ph/shrub_04/textures/shrub_04_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_04/shrub_04_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 42906,
+  "md5": "c899653f9884941bdb2ada187809f4c8"
+ },
+ {
+  "file": "ph/shrub_04/textures/shrub_04_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 373350,
+  "md5": "b2b4682a82f44be10b8d4b4d481a4fe8"
+ },
+ {
+  "file": "ph/shrub_04/textures/shrub_04_mask_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_04/shrub_04_mask_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 9682,
+  "md5": "71e10fbe2c9062dc90f3541879f9a975"
+ },
+ {
+  "file": "ph/shrub_04/textures/shrub_04_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/shrub_04/shrub_04_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 957536,
+  "md5": "00f06b7500c7831b0791ad9965b7ac61"
+ },
+ {
+  "file": "ph/shrub_04/textures/shrub_04_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/shrub_04/shrub_04_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/shrub_04",
+  "bytes": 278598,
+  "md5": "ecaba426cb6acfffab0b2ebcd95c1b8d"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_branch_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 1277270,
+  "md5": "2da9ea379228636c4fda2fde9a11d760"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_branch_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 5754879,
+  "md5": "4b6ae81428061986d42f205d03ec1989"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_branch_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 421614,
+  "md5": "6189ac57979c248f9eb362ca04c5619e"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 863246,
+  "md5": "a7287a3f4e7f0d4577cb949b245f5b14"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_leaves_alpha_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_alpha_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 264711,
+  "md5": "63199ba87a9e8928424bd8c3b8017bd0"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_leaves_diff_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_diff_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 2338424,
+  "md5": "2c667193084725e8553062ddbdc73c7d"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_leaves_nor_gl_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_nor_gl_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 4903387,
+  "md5": "e81c5d7e7fc09af321e8c5ac5b4948f2"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_leaves_rough_1k.png",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_rough_1k.png",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 1043665,
+  "md5": "49c08fb74ed781e9632b543b8e19c8cb"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/tree_small_02/tree_small_02_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 2462999,
+  "md5": "eccf7df1617a8d6d841dff98bf58dc3a"
+ },
+ {
+  "file": "ph/tree_small_02/textures/tree_small_02_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/tree_small_02/tree_small_02_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 978557,
+  "md5": "af3b33e4b262b8ac40a94ee5d93ce13e"
+ },
+ {
+  "file": "ph/tree_small_02/tree_small_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/tree_small_02/tree_small_02_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/tree_small_02",
+  "bytes": 63805841,
+  "md5": "d602d9e4df77457454ac427fd37d0b53"
+ },
+ {
+  "file": "ph_ring/dead_tree_trunk_02/dead_tree_trunk_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/dead_tree_trunk_02/dead_tree_trunk_02_1k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dead_tree_trunk_02",
+  "bytes": 5754645,
+  "md5": "f15f743bc224cb5ba1afceacb511c6d6"
+ },
+ {
+  "file": "ph_ring/dead_tree_trunk_02/textures/dead_tree_trunk_02_diff_1k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk_02/dead_tree_trunk_02_diff_1k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dead_tree_trunk_02",
+  "bytes": 932059,
+  "md5": "c1d318584b077b9350477f8873821b45"
+ },
+ {
+  "file": "ph_ring/dead_tree_trunk_02/textures/dead_tree_trunk_02_nor_gl_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/dead_tree_trunk_02/dead_tree_trunk_02_nor_gl_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dead_tree_trunk_02",
+  "bytes": 2453504,
+  "md5": "a4330284d0830a4b2df59fc83485fc2c"
+ },
+ {
+  "file": "ph_ring/dead_tree_trunk_02/textures/dead_tree_trunk_02_rough_1k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/dead_tree_trunk_02/dead_tree_trunk_02_rough_1k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dead_tree_trunk_02",
+  "bytes": 472637,
+  "md5": "2b8c3ec07776ff42fd1bbba821806043"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_01/rock_moss_set_01.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/rock_moss_set_01/rock_moss_set_01_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_01",
+  "bytes": 2698020,
+  "md5": "321f414ebeef8d204fed21f72e451c89"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_01/textures/rock_moss_set_01_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_01",
+  "bytes": 649415,
+  "md5": "d3e1292c9e34bd6b4a236698a1b41290"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/rock_moss_set_01/rock_moss_set_01_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_01",
+  "bytes": 6882427,
+  "md5": "88164f1feb37e45c41d37b3983c06ff2"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_01/textures/rock_moss_set_01_rough_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_01",
+  "bytes": 293827,
+  "md5": "f7b3045b503fbde038598f8586ac25ef"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_02/rock_moss_set_02.blend",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/rock_moss_set_02/rock_moss_set_02_2k.blend",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_02",
+  "bytes": 2470587,
+  "md5": "78008978655ed392bea32d3f0c882a5d"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_02/textures/rock_moss_set_02_diff_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_02",
+  "bytes": 750955,
+  "md5": "338ebc76d5472e04b93c603dccc10bdc"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_2k.exr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/rock_moss_set_02/rock_moss_set_02_nor_gl_2k.exr",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_02",
+  "bytes": 7647846,
+  "md5": "cc3a332b62cb119cc0799480213812e5"
+ },
+ {
+  "file": "ph_ring/rock_moss_set_02/textures/rock_moss_set_02_rough_2k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/rock_moss_set_02",
+  "bytes": 501755,
+  "md5": "802ec244c86d10888efad97737adc938"
+ },
+ {
+  "file": "tex/coast_sand_01_4k_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/coast_sand_01/coast_sand_01_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/coast_sand_01",
+  "bytes": 10814554,
+  "md5": "c4fcd9ecc7ce8cb98a152c6cc4583674"
+ },
+ {
+  "file": "tex/coast_sand_01_4k_disp.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/coast_sand_01/coast_sand_01_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/coast_sand_01",
+  "bytes": 3365631,
+  "md5": "24c07ac144cfa17823f81c4e9c2da207"
+ },
+ {
+  "file": "tex/coast_sand_01_4k_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/coast_sand_01/coast_sand_01_nor_gl_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/coast_sand_01",
+  "bytes": 17348986,
+  "md5": "c9f45e914f4d4a8c55e71772805afbc0"
+ },
+ {
+  "file": "tex/coast_sand_01_4k_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/coast_sand_01/coast_sand_01_rough_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/coast_sand_01",
+  "bytes": 4217770,
+  "md5": "3c44f7f02c1687481c3d91ac83e1c769"
+ },
+ {
+  "file": "tex/concrete_pavers_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_pavers",
+  "bytes": 3086820,
+  "md5": "3d816c59181f0a67d194b33aa22d0cb0"
+ },
+ {
+  "file": "tex/concrete_pavers_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_pavers",
+  "bytes": 3724095,
+  "md5": "f083a123bf9f6c90e9d5c825a8a7d37a"
+ },
+ {
+  "file": "tex/concrete_pavers_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_pavers",
+  "bytes": 1324873,
+  "md5": "4bda2eeae3a96417364e148ae731d7fd"
+ },
+ {
+  "file": "tex/concrete_wall_008_4k_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_wall_008",
+  "bytes": 11173378,
+  "md5": "1dd6f4682c932eceabd934a1b2997fe7"
+ },
+ {
+  "file": "tex/concrete_wall_008_4k_disp.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_wall_008",
+  "bytes": 2326764,
+  "md5": "fe221d3feb025adb10f96ef39ce8240e"
+ },
+ {
+  "file": "tex/concrete_wall_008_4k_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_nor_gl_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_wall_008",
+  "bytes": 9299355,
+  "md5": "33a8d5b8f3432305444707595fb3e679"
+ },
+ {
+  "file": "tex/concrete_wall_008_4k_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_rough_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/concrete_wall_008",
+  "bytes": 5833954,
+  "md5": "a2a8f3058b546087c7068f307e56dd9d"
+ },
+ {
+  "file": "tex/dark_wooden_planks_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dark_wooden_planks",
+  "bytes": 2884395,
+  "md5": "e6ae2fe585184c16343c56b833eddbf8"
+ },
+ {
+  "file": "tex/dark_wooden_planks_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dark_wooden_planks",
+  "bytes": 2930852,
+  "md5": "c7b2e77045b0983cd7c9c408c0361a59"
+ },
+ {
+  "file": "tex/dark_wooden_planks_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/dark_wooden_planks",
+  "bytes": 2737535,
+  "md5": "9999def4fb6e250016bb21e2d4625a55"
+ },
+ {
+  "file": "tex/granite_tile_04_4k_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/granite_tile_04/granite_tile_04_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile_04",
+  "bytes": 14966095,
+  "md5": "1e8b60c0dce9ba95c8b343d03c3b8bd9"
+ },
+ {
+  "file": "tex/granite_tile_04_4k_disp.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/granite_tile_04/granite_tile_04_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile_04",
+  "bytes": 3193180,
+  "md5": "53c799f6b0c1088b8cfb45aefaee37b1"
+ },
+ {
+  "file": "tex/granite_tile_04_4k_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/granite_tile_04/granite_tile_04_nor_gl_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile_04",
+  "bytes": 11453711,
+  "md5": "e46e41ec9eeccaf57b78a7fa3d18f8e2"
+ },
+ {
+  "file": "tex/granite_tile_04_4k_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/granite_tile_04/granite_tile_04_rough_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile_04",
+  "bytes": 13852774,
+  "md5": "149c74144e0b6d2cfd1071cf54fa2169"
+ },
+ {
+  "file": "tex/granite_tile_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile",
+  "bytes": 2938829,
+  "md5": "79a1eaac48a3d6720a88c216997dbd67"
+ },
+ {
+  "file": "tex/granite_tile_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile",
+  "bytes": 2486724,
+  "md5": "da6b09b4f8bff2e4d28cd29294b1b10f"
+ },
+ {
+  "file": "tex/granite_tile_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/granite_tile",
+  "bytes": 2738066,
+  "md5": "d772d400dd0f25ef2231fb000360d3d5"
+ },
+ {
+  "file": "tex/large_sandstone_blocks_01_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/large_sandstone_blocks_01",
+  "bytes": 2417935,
+  "md5": "5bdfbfa1dad71d6b7cfead899e28f801"
+ },
+ {
+  "file": "tex/large_sandstone_blocks_01_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/large_sandstone_blocks_01",
+  "bytes": 3819684,
+  "md5": "82ff585bf87de456cd7588773a765a81"
+ },
+ {
+  "file": "tex/large_sandstone_blocks_01_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/large_sandstone_blocks_01",
+  "bytes": 1257798,
+  "md5": "84c33c534e147986be3efe82975d5396"
+ },
+ {
+  "file": "tex/leafy_grass_4k_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/leafy_grass/leafy_grass_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "bytes": 18554565,
+  "md5": "d991caaf9c2e333a5a684faab488cbb9"
+ },
+ {
+  "file": "tex/leafy_grass_4k_disp.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/leafy_grass/leafy_grass_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "bytes": 7868980,
+  "md5": "26956b1c271c44c1f9a55fb7e9104d33"
+ },
+ {
+  "file": "tex/leafy_grass_4k_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/leafy_grass/leafy_grass_nor_gl_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "bytes": 23240822,
+  "md5": "de86cbc9e3fad8674b007b3c5d0c34cb"
+ },
+ {
+  "file": "tex/leafy_grass_4k_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/leafy_grass/leafy_grass_rough_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "bytes": 9394969,
+  "md5": "f7c7fe697d852cee2d5086a8136192fa"
+ },
+ {
+  "file": "tex/long_white_tiles_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/long_white_tiles/long_white_tiles_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/long_white_tiles",
+  "bytes": 2439827,
+  "md5": "5bbacf1598466e2e6f56e8a44c5f734b"
+ },
+ {
+  "file": "tex/long_white_tiles_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/long_white_tiles/long_white_tiles_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/long_white_tiles",
+  "bytes": 2541844,
+  "md5": "e72a483dab9f34be6aeacf1215a83401"
+ },
+ {
+  "file": "tex/long_white_tiles_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/long_white_tiles/long_white_tiles_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/long_white_tiles",
+  "bytes": 2059646,
+  "md5": "f864ca86bf492eaaf578bc3fb10991af"
+ },
+ {
+  "file": "tex/marble_01_4k_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 5013465,
+  "md5": "f908003ccca4c746aa3e5564c6940a35"
+ },
+ {
+  "file": "tex/marble_01_4k_disp.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 662027,
+  "md5": "09c45ef5c3e089da93142c4a00ab0a6c"
+ },
+ {
+  "file": "tex/marble_01_4k_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_nor_gl_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 1274528,
+  "md5": "7a5d99efb20c0cf961c5f0896403fa0b"
+ },
+ {
+  "file": "tex/marble_01_4k_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_01/marble_01_rough_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 941909,
+  "md5": "73008319a0d644785a5d1711c25caff8"
+ },
+ {
+  "file": "tex/marble_01_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 1269188,
+  "md5": "4eeefea16242cecb3b429ac0c8f88740"
+ },
+ {
+  "file": "tex/marble_01_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 409581,
+  "md5": "f25efb0b61ec7ac183b3b0f4d032ed17"
+ },
+ {
+  "file": "tex/marble_01_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/marble_01",
+  "bytes": 281388,
+  "md5": "c4cf0375d84277c6020bf230823efdcc"
+ },
+ {
+  "file": "tex/surfaces_travertine009_2k_diff.jpg",
+  "url": "https://ambientcg.com/get?file=Travertine009_2K-JPG.zip",
+  "licence": "CC0",
+  "page": "https://ambientcg.com/a/Travertine009",
+  "bytes": 3798875,
+  "md5": "347fadaba571ac6090166e682c20af00",
+  "note": "colour picture out of the zip"
+ },
+ {
+  "file": "tex/white_plaster_02_diff.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/white_plaster_02",
+  "bytes": 2568315,
+  "md5": "35f9c96c16aa0d934da7884b232f6d07"
+ },
+ {
+  "file": "tex/white_plaster_02_nor.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/white_plaster_02",
+  "bytes": 3379814,
+  "md5": "a9fa643c4a200686ad89598b545b2adc"
+ },
+ {
+  "file": "tex/white_plaster_02_rough.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/white_plaster_02",
+  "bytes": 1604444,
+  "md5": "47f989e9fd3e69e667244ff4b9f406f8"
+ },
+ {
+  "file": "tex_canal/hinoki_planks_diff_4k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/hinoki_planks/hinoki_planks_diff_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/hinoki_planks",
+  "bytes": 8284068,
+  "md5": "185a461f281e54ebbeaf95c6d17f9286"
+ },
+ {
+  "file": "tex_canal/hinoki_planks_disp_4k.jpg",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/hinoki_planks/hinoki_planks_disp_4k.jpg",
+  "licence": "CC0",
+  "page": "https://polyhaven.com/a/hinoki_planks",
+  "bytes": 3231313,
+  "md5": "4a53f7f0275c8adba9ca7ea9d7d089a3"
+ }
+]

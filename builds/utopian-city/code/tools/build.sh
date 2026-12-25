@@ -1,0 +1,3 @@
+#!/bin/bash
+# Rebuild part files in order, one Blender at a time: tools/build.sh shared city ring ...
+cd "$(dirname "$0")/.."; for p in "$@"; do echo "== $p"; tools/bl.sh src/$p.py || exit 1; done; echo all built
