@@ -1,0 +1,42 @@
+{
+ "what": "A 28 second flight through a valley on another planet, drawn live in the browser. The film also shows how the world is put together, layer by layer.",
+ "made": "Three.js, Nano Banana 3, Lyria, earshot, Python",
+ "run": [
+  "pip install numpy pillow opencv-python scipy scikit-image trimesh xatlas fast-simplification requests soundfile pyloudnorm",
+  "python scripts/make_layout.py",
+  "python scripts/generate_nb3_assets.py --dry-run",
+  "python scripts/reconstruct_prop.py --help"
+ ],
+ "needs": "Python 3.11 or newer. Set `GEMINI_API_KEY` to make new pictures or music.",
+ "left": [
+  "The world itself, with its shaders and terrain code. Some of it builds on [gokayfem/tidal-marsh](https://github.com/gokayfem/tidal-marsh) and [xikhar/terrabanana](https://github.com/xikhar/terrabanana). Neither project has a licence, so I can't share that code here.",
+  "The terrain pictures, the 3D props, the music and the sound effects."
+ ],
+ "extra": "This folder has the parts I can share. `make_layout.py` paints the map, `generate_nb3_assets.py` has every prompt for Nano Banana 3, `reconstruct_prop.py` turns six pictures of an object into a 3D model, and the last two scripts make the music and mix the sound.",
+ "credits": [
+  [
+   "tidal-marsh",
+   "gokayfem",
+   "No licence, not included here",
+   "https://github.com/gokayfem/tidal-marsh"
+  ],
+  [
+   "terrabanana",
+   "xikhar",
+   "No licence, not included here",
+   "https://github.com/xikhar/terrabanana"
+  ],
+  [
+   "shader-skills and glsl-studies, not included here",
+   "gokayfem",
+   "MIT",
+   "https://github.com/gokayfem/shader-skills"
+  ],
+  [
+   "earshot",
+   "Leonxlnx",
+   "MIT",
+   "https://github.com/Leonxlnx/earshot"
+  ]
+ ]
+}
