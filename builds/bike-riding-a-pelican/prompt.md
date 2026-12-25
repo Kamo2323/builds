@@ -1,0 +1,3 @@
+Okay, I want you to make an SVJ generation which is visually impeccable and I'm going to give you an image of like someone else who did something similar, but I don't want ours to look like anything like his necessarily. I want ours to be unique, creative, visually impeccable, visually impressive, and scroll-stopping if you saw it on social media. And I want it to be an SVG generation of a bike riding a pelican. Not a pelican riding a bike, a bike riding a pelican. I want you to give me several different directions of like first frames that you'll deliver to me inline in this chat, and then I'll pick one for you to create the full generation. The number one goal is to make this visually insane and like so incredibly good
+
+yep go with option E. make it 15-20s and 16:9

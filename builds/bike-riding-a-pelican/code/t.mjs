@@ -1,0 +1,3 @@
+import {bike} from './bike.mjs';import fs from 'fs';
+export const pal={frame:['#5a0a12','#b3121d','#e8303a','#ff8f80'],metal:['#3b3944','#82808f','#c9c8d6','#ffffff'],rubber:['#17131c','#3a3340','#d9a066','#ffd9a0'],rim:['#6f6a78','#c9c4cf','#ffffff'],spoke:['#8d8794','#ffffff'],leather:['#4a2212','#8a4a22','#b86a34','#f0b070'],gold:['#7a4a10','#c98a24','#f4c658','#fff3c0'],tape:['#4a2212','#96552a','#c07a42','#f0b884']};
+if(process.argv[1].endsWith('t.mjs'))fs.writeFileSync('t.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -260 560 400"><rect x="-200" y="-300" width="800" height="600" fill="#f2c9a0"/>${bike(pal)}</svg>`);

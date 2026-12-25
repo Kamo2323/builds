@@ -1,0 +1,16 @@
+{
+ "what": "A bicycle that rides a pelican, drawn as one animated SVG. The camera starts inside the bird's eye and ends up back there, so it loops.",
+ "made": "SVG, JavaScript, Python, FFmpeg",
+ "run": [
+  "npm install",
+  "node eye.build.mjs",
+  "node ride.build.mjs",
+  "node main.mjs",
+  "python sound.py",
+  "node render.mjs 6 0 18 4"
+ ],
+ "needs": "Node, Google Chrome, FFmpeg and Python with NumPy and SciPy.",
+ "left": [],
+ "extra": "You can skip all of that and open [code/out/the-eye.svg](code/out/the-eye.svg) in a browser. It is the finished animation in one file. The lines above build it again and turn it into a video.",
+ "credits": []
+}
