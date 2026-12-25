@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
+  <title>River run</title>
+  <style>
+    * {
+      margin: 0;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      background: #000;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    canvas,
+    video {
+      width: min(100vw, 177.77778dvh);
+      height: auto;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+  </style>
+  <body>
+    <script type="module">
+      const query = new URLSearchParams(location.search)
+      if (location.protocol === 'file:' || query.has('movie')) {
+        const film = document.createElement('video')
+        film.src = 'out/river.mp4'
+        film.muted = film.loop = film.autoplay = film.controls = film.playsInline = true
+        document.body.append(film)
+      } else {
+        const { setup } = await import('./river.js')
+        const offline = query.has('width')
+        const frame = await setup(
+          +query.get('width') || Math.min(1536, Math.round((innerWidth * devicePixelRatio) / 16) * 16),
+          +query.get('samples') || 1,
+        )
+        window.draw = frame
+        if (!offline) {
+          let start,
+            at = 0,
+            playing = true
+          function tick(now) {
+            if (playing) {
+              start ??= now - at * 1000
+              at = ((now - start) * 0.001) % 18
+              frame(at)
+            }
+            requestAnimationFrame(tick)
+          }
+          function toggle() {
+            playing = !playing
+            start = null
+          }
+          onclick = toggle
+          onkeydown = (e) => {
+            if (e.code === 'Space') toggle()
+            if (e.code === 'KeyR') {
+              at = 0
+              start = null
+            }
+          }
+          requestAnimationFrame(tick)
+        }
+      }
+    </script>
+  </body>
+</html>

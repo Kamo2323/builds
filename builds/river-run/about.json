@@ -1,0 +1,21 @@
+{
+ "what": "An 18 second canoe run down a river under cherry trees, seen from the canoe.",
+ "made": "Three.js, an OpenAI image model, FFmpeg",
+ "run": [
+  "npm install",
+  "npx serve ."
+ ],
+ "needs": "Node. Rendering the film needs Google Chrome and FFmpeg too.",
+ "left": [
+  "One reference photo that belongs to someone else."
+ ],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ]
+ ],
+ "extra": "The 19 pictures in `code/art` were made with an image model. The `.json` file next to each one is its prompt."
+}
