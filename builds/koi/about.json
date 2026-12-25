@@ -1,0 +1,14 @@
+{
+ "what": "A koi swims and leaps through a city at night, turns into a dragon and ends up at a noodle stall. One take, drawn frame by frame in Python.",
+ "made": "Python, Skia, NumPy, SciPy, Pillow",
+ "run": [
+  "pip install -r requirements.txt",
+  "python film.py sheet 2 22 5 sheet.png",
+  "OUT=frames python render.py 4 1.25",
+  "python sound.py sound.wav"
+ ],
+ "needs": "Python 3.11 or newer.",
+ "left": [],
+ "credits": [],
+ "extra": "The second line makes a quick sheet of five drawings. The third draws every frame in colour and in black and white with four workers. All sound effects are made in NumPy."
+}
