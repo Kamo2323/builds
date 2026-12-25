@@ -1,0 +1,3 @@
+Now with this knowledge and also potentially the use of a T Free theme, I want you to overhaul the entire T Free app to create a Christmas version. Either way, whether it's through a theme or through a custom front end. Or both. It needs to be something that I can turn into an X post, so it needs to be sendable, of course. And I want it to keep the regular dark default T3 theme and just make minor changes. Or I shouldn't say minor, like small changes, or add things like anti gravity has.Make it visually really fun and cool and Christmassy, of course.
+
+i do want it to be a large fun overhaul whilst keeping the base default dark them with animations in someplaces and little "eastereggs" dotted around not real eastereggs ofcourse ykwim
