@@ -1,0 +1,189 @@
+{
+ "what": "A flight over a Japanese city full of cherry trees, along the canal, through a tea house and up into a giant tree.",
+ "made": "Blender, Python, FFmpeg",
+ "run": [
+  "bash v2/colab/setup.sh",
+  "cd v2",
+  "mkdir -p cache",
+  "python scripts/make_textures.py",
+  "python scripts/camera.py",
+  "blender -b --factory-startup -P scripts/build.py",
+  "python scripts/score.py cache/score_a.wav",
+  "python scripts/final.py finalA cache/score_a.wav out/film.mp4"
+ ],
+ "needs": "Linux with an NVIDIA card. The first line installs Blender 5.3.1 and the Python packages and downloads the textures.",
+ "left": [
+  "The Poly Haven sky, models and textures, and the fonts. `v2/colab/fetch_polyhaven.py` downloads all 398 MB of them."
+ ],
+ "extra": "On another system, install Blender and the packages yourself, set `BLENDER`, and run `python v2/colab/fetch_polyhaven.py` in place of the first line.",
+ "credits": [
+  [
+   "Kloofendal 48d partly cloudy puresky",
+   "Greg Zaal, sky edits by Jarod Guest, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+  ],
+  [
+   "Antique ceramic vase 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/antique_ceramic_vase_01"
+  ],
+  [
+   "Boulder 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/boulder_01"
+  ],
+  [
+   "Cobblestone floor 08",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/cobblestone_floor_08"
+  ],
+  [
+   "Fern 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/fern_02"
+  ],
+  [
+   "Grass medium 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/grass_medium_01"
+  ],
+  [
+   "Gravel floor 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/gravel_floor_02"
+  ],
+  [
+   "Grey roof tiles 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/grey_roof_tiles_02"
+  ],
+  [
+   "Hinoki planks",
+   "Charlotte Baglioni, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/hinoki_planks"
+  ],
+  [
+   "Japanese cedar planks",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/japanese_cedar_planks"
+  ],
+  [
+   "Japanese stone wall",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/japanese_stone_wall"
+  ],
+  [
+   "Japanese wooden wall",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/japanese_wooden_wall"
+  ],
+  [
+   "Japanese zelkova bark",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/japanese_zelkova_bark"
+  ],
+  [
+   "Lacquered cherry wood",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/lacquered_cherry_wood"
+  ],
+  [
+   "Moss 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/moss_01"
+  ],
+  [
+   "Moss wood",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/moss_wood"
+  ],
+  [
+   "Mossy rock",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/mossy_rock"
+  ],
+  [
+   "Rock face 03",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_face_03"
+  ],
+  [
+   "Rock moss set 01",
+   "Kless Gyzen, Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/rock_moss_set_01"
+  ],
+  [
+   "Sakura bark",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/sakura_bark"
+  ],
+  [
+   "Snow 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/snow_02"
+  ],
+  [
+   "Tea set 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/tea_set_01"
+  ],
+  [
+   "White plaster 02",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/white_plaster_02"
+  ],
+  [
+   "Wooden lantern 01",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/wooden_lantern_01"
+  ],
+  [
+   "Shippori Mincho (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/shipporimincho"
+  ],
+  [
+   "Yuji Syuku (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/yujisyuku"
+  ],
+  [
+   "Zen Maru Gothic (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/zenmarugothic"
+  ],
+  [
+   "Dela Gothic One (font)",
+   "The font project authors",
+   "SIL OFL 1.1",
+   "https://github.com/google/fonts/tree/main/ofl/delagothicone"
+  ]
+ ]
+}

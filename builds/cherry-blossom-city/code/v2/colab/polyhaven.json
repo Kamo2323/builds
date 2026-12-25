@@ -1,0 +1,670 @@
+{
+ "files": [
+  {
+   "path": "fonts/DelaGothicOne-Regular.ttf",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/delagothicone/DelaGothicOne-Regular.ttf",
+   "md5": "1ad4e6e3b2bb812376cf1907c154d13e",
+   "size": 2508848
+  },
+  {
+   "path": "fonts/OFL-YujiSyuku.txt",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/yujisyuku/OFL.txt",
+   "md5": "f39a15e861dd44fb72680ee4fc44641c",
+   "size": 4386
+  },
+  {
+   "path": "fonts/ShipporiMincho-ExtraBold.ttf",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/shipporimincho/ShipporiMincho-ExtraBold.ttf",
+   "md5": "fb1cb00d7524299728672fae5271fe6a",
+   "size": 8563208
+  },
+  {
+   "path": "fonts/ShipporiMincho-Regular.ttf",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/shipporimincho/ShipporiMincho-Regular.ttf",
+   "md5": "5565fb21af915c7eed04ebb88be027ae",
+   "size": 8677284
+  },
+  {
+   "path": "fonts/YujiSyuku-Regular.ttf",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/yujisyuku/YujiSyuku-Regular.ttf",
+   "md5": "bf79398010271d878380d86b01e05526",
+   "size": 8430348
+  },
+  {
+   "path": "fonts/ZenMaruGothic-Bold.ttf",
+   "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/zenmarugothic/ZenMaruGothic-Bold.ttf",
+   "md5": "1cbd95e46702254e59b3194018c5aab2",
+   "size": 3779008
+  },
+  {
+   "path": "ph/hdri/kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/kloofendal_48d_partly_cloudy_puresky_8k.hdr",
+   "md5": "28091ec4839b564f57f780c316d6e9fd",
+   "size": 74844926
+  },
+  {
+   "path": "ph/models/antique_ceramic_vase_01/antique_ceramic_vase_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/antique_ceramic_vase_01/antique_ceramic_vase_01_2k.blend",
+   "md5": "d21def5a26c5110ee1a6a04f8e13b3db",
+   "size": 331377
+  },
+  {
+   "path": "ph/models/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/antique_ceramic_vase_01/antique_ceramic_vase_01_diff_2k.jpg",
+   "md5": "f6de0d6c8568277054197d8239c3a6e5",
+   "size": 590090
+  },
+  {
+   "path": "ph/models/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_metal_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/antique_ceramic_vase_01/antique_ceramic_vase_01_metal_2k.exr",
+   "md5": "2be4493874b711b8c618601e2fbe5196",
+   "size": 43577
+  },
+  {
+   "path": "ph/models/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/antique_ceramic_vase_01/antique_ceramic_vase_01_nor_gl_2k.exr",
+   "md5": "b45772368b7a246b7a3e3dc649124434",
+   "size": 1016974
+  },
+  {
+   "path": "ph/models/antique_ceramic_vase_01/textures/antique_ceramic_vase_01_rough_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/antique_ceramic_vase_01/antique_ceramic_vase_01_rough_2k.jpg",
+   "md5": "1cce5a30fe63c955156c670883409ee1",
+   "size": 221400
+  },
+  {
+   "path": "ph/models/boulder_01/boulder_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/boulder_01/boulder_01_2k.blend",
+   "md5": "a1c7b8825533cb84d56ef0b5d87eeab8",
+   "size": 5370331
+  },
+  {
+   "path": "ph/models/boulder_01/textures/boulder_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_diff_2k.jpg",
+   "md5": "63571077317c9a2d1db95894e0268a07",
+   "size": 3672483
+  },
+  {
+   "path": "ph/models/boulder_01/textures/boulder_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/boulder_01/boulder_01_nor_gl_2k.exr",
+   "md5": "42b8a522a3418fac8bb9de32f5266867",
+   "size": 9451901
+  },
+  {
+   "path": "ph/models/boulder_01/textures/boulder_01_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/boulder_01/boulder_01_rough_2k.exr",
+   "md5": "ec8605524663b1933c4bf98169e92850",
+   "size": 1767701
+  },
+  {
+   "path": "ph/models/fern_02/fern_02.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/fern_02/fern_02_2k.blend",
+   "md5": "fa04e3968d9dbfba0fac542b8381788c",
+   "size": 262018
+  },
+  {
+   "path": "ph/models/fern_02/textures/fern_02_alpha_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fern_02/fern_02_alpha_2k.png",
+   "md5": "ff18f7e8e869c58eac8f9c7d7c519f4a",
+   "size": 230089
+  },
+  {
+   "path": "ph/models/fern_02/textures/fern_02_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg",
+   "md5": "ba8bbb9dc9ff55bdc081565cd926d776",
+   "size": 993703
+  },
+  {
+   "path": "ph/models/fern_02/textures/fern_02_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/fern_02/fern_02_nor_gl_2k.exr",
+   "md5": "4e1fa9220f53965604b406ba28e223b3",
+   "size": 2895843
+  },
+  {
+   "path": "ph/models/fern_02/textures/fern_02_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/fern_02/fern_02_rough_2k.exr",
+   "md5": "beb315edeb84760a46dcc3d223b609fd",
+   "size": 901394
+  },
+  {
+   "path": "ph/models/grass_medium_01/grass_medium_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/grass_medium_01/grass_medium_01_2k.blend",
+   "md5": "f301cca3574d007b7b67c68476936c1c",
+   "size": 1832480
+  },
+  {
+   "path": "ph/models/grass_medium_01/textures/grass_medium_01_alpha_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_alpha_2k.png",
+   "md5": "0810166131307c1094d37e73a8490542",
+   "size": 1580653
+  },
+  {
+   "path": "ph/models/grass_medium_01/textures/grass_medium_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_medium_01/grass_medium_01_diff_2k.jpg",
+   "md5": "000814eb2149add70695cf71bfb52c4b",
+   "size": 1166527
+  },
+  {
+   "path": "ph/models/grass_medium_01/textures/grass_medium_01_dry_diff_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_dry_diff_2k.png",
+   "md5": "8ea1c1853688113b9e1e0b17c4efda5a",
+   "size": 6652964
+  },
+  {
+   "path": "ph/models/grass_medium_01/textures/grass_medium_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/grass_medium_01/grass_medium_01_nor_gl_2k.exr",
+   "md5": "4a1e50ca39ce25a4b33f9086f578a632",
+   "size": 7389519
+  },
+  {
+   "path": "ph/models/grass_medium_01/textures/grass_medium_01_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/grass_medium_01/grass_medium_01_rough_2k.exr",
+   "md5": "8133a6d2d2fd01f899f12c27b7d854b7",
+   "size": 2627410
+  },
+  {
+   "path": "ph/models/moss_01/moss_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/moss_01/moss_01_2k.blend",
+   "md5": "421f2e3722492fece110c307865996d7",
+   "size": 174175
+  },
+  {
+   "path": "ph/models/moss_01/textures/moss_01_alpha_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/moss_01/moss_01_alpha_2k.png",
+   "md5": "838476c334c1c70807d9c3b999b81186",
+   "size": 167941
+  },
+  {
+   "path": "ph/models/moss_01/textures/moss_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_diff_2k.jpg",
+   "md5": "268c4ea561fa189fead481250ab5835c",
+   "size": 511727
+  },
+  {
+   "path": "ph/models/moss_01/textures/moss_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/moss_01/moss_01_nor_gl_2k.exr",
+   "md5": "aef74c116e76f721c9fd06cb71110f6f",
+   "size": 3625820
+  },
+  {
+   "path": "ph/models/moss_01/textures/moss_01_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/moss_01/moss_01_rough_2k.exr",
+   "md5": "1e72de94bdcb8e7bce964b5c12de749d",
+   "size": 1621872
+  },
+  {
+   "path": "ph/models/rock_moss_set_01/rock_moss_set_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/rock_moss_set_01/rock_moss_set_01_2k.blend",
+   "md5": "321f414ebeef8d204fed21f72e451c89",
+   "size": 2698020
+  },
+  {
+   "path": "ph/models/rock_moss_set_01/textures/rock_moss_set_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_diff_2k.jpg",
+   "md5": "d3e1292c9e34bd6b4a236698a1b41290",
+   "size": 649415
+  },
+  {
+   "path": "ph/models/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/rock_moss_set_01/rock_moss_set_01_nor_gl_2k.exr",
+   "md5": "88164f1feb37e45c41d37b3983c06ff2",
+   "size": 6882427
+  },
+  {
+   "path": "ph/models/rock_moss_set_01/textures/rock_moss_set_01_rough_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_rough_2k.jpg",
+   "md5": "f7b3045b503fbde038598f8586ac25ef",
+   "size": 293827
+  },
+  {
+   "path": "ph/models/tea_set_01/tea_set_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/tea_set_01/tea_set_01_2k.blend",
+   "md5": "de01f30153ef78e73a992f50ebdce5f0",
+   "size": 1214932
+  },
+  {
+   "path": "ph/models/tea_set_01/textures/tea_set_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tea_set_01/tea_set_01_diff_2k.jpg",
+   "md5": "2f62fae5df67eab5733f5bd62a81f61e",
+   "size": 1677311
+  },
+  {
+   "path": "ph/models/tea_set_01/textures/tea_set_01_metal_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/tea_set_01/tea_set_01_metal_2k.exr",
+   "md5": "656e6125ffe381fc7f6cd3811d9d0d6a",
+   "size": 328628
+  },
+  {
+   "path": "ph/models/tea_set_01/textures/tea_set_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/tea_set_01/tea_set_01_nor_gl_2k.exr",
+   "md5": "06f10a99573137bd118904b462abb459",
+   "size": 1658087
+  },
+  {
+   "path": "ph/models/tea_set_01/textures/tea_set_01_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/tea_set_01/tea_set_01_rough_2k.exr",
+   "md5": "db512464eb83d5d5d71135f6c2ca237c",
+   "size": 3811115
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_diff_2k.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_diff_2k.jpg",
+   "md5": "7dca46f5007c610deebf328f61ff3886",
+   "size": 2755465
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_glass_diff_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_lantern_01/wooden_lantern_01_glass_diff_2k.png",
+   "md5": "7d7cf87accc6f64a095823d452dcfefc",
+   "size": 25469745
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_glass_metal_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_lantern_01/wooden_lantern_01_glass_metal_2k.png",
+   "md5": "3dd30f78df5b843200f4785c6084b205",
+   "size": 3804132
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_glass_nor_gl_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_lantern_01/wooden_lantern_01_glass_nor_gl_2k.png",
+   "md5": "9e71f6969660f9cfbe52dcbe3fba3c81",
+   "size": 15271020
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_glass_opacity_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_lantern_01/wooden_lantern_01_glass_opacity_2k.png",
+   "md5": "f92c114cd32cbf4b58ce13cc17fe8e00",
+   "size": 6458938
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_glass_rough_2k.png",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_lantern_01/wooden_lantern_01_glass_rough_2k.png",
+   "md5": "4fd2ea1c1040cd5f0f360115ed5a836d",
+   "size": 6363061
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_metal_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_lantern_01/wooden_lantern_01_metal_2k.exr",
+   "md5": "1c2f8a8bf8bb19444fac2b7e44e009ba",
+   "size": 377864
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_nor_gl_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_lantern_01/wooden_lantern_01_nor_gl_2k.exr",
+   "md5": "d2b1a32993d1726bf78855213d334b6b",
+   "size": 6995887
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/textures/wooden_lantern_01_rough_2k.exr",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_lantern_01/wooden_lantern_01_rough_2k.exr",
+   "md5": "e51d5e5ac309f7a39b3abf09aafa92ad",
+   "size": 2577916
+  },
+  {
+   "path": "ph/models/wooden_lantern_01/wooden_lantern_01.blend",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/2k/wooden_lantern_01/wooden_lantern_01_2k.blend",
+   "md5": "6313a173ecef854af503aab346ec948f",
+   "size": 351738
+  },
+  {
+   "path": "ph/tex/cobblestone_floor_08/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_08/cobblestone_floor_08_diff_2k.jpg",
+   "md5": "56404e8a3cdf04c8697dbbc7f9ddd65c",
+   "size": 2289909
+  },
+  {
+   "path": "ph/tex/cobblestone_floor_08/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_08/cobblestone_floor_08_disp_2k.jpg",
+   "md5": "956f21bf0f92dcab336b955b9334c7d6",
+   "size": 537774
+  },
+  {
+   "path": "ph/tex/cobblestone_floor_08/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_08/cobblestone_floor_08_nor_gl_2k.jpg",
+   "md5": "3d1c34ed083de54949e8375d69033b0b",
+   "size": 3948187
+  },
+  {
+   "path": "ph/tex/cobblestone_floor_08/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_08/cobblestone_floor_08_rough_2k.jpg",
+   "md5": "caae39f3ea47e2c09ca897d8dffa00ea",
+   "size": 1657928
+  },
+  {
+   "path": "ph/tex/gravel_floor_02/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_diff_2k.jpg",
+   "md5": "db7865191e53523b2b9eabc85a7f73c3",
+   "size": 4698557
+  },
+  {
+   "path": "ph/tex/gravel_floor_02/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_disp_2k.jpg",
+   "md5": "3b1b0ad87e97f3723c48d1229eb81870",
+   "size": 2160182
+  },
+  {
+   "path": "ph/tex/gravel_floor_02/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_nor_gl_2k.jpg",
+   "md5": "6d1c9823f61e798fe15388e99668be7a",
+   "size": 5894173
+  },
+  {
+   "path": "ph/tex/gravel_floor_02/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_rough_2k.jpg",
+   "md5": "e523a3ce827dc5dee008d8ff7f318246",
+   "size": 2698006
+  },
+  {
+   "path": "ph/tex/grey_roof_tiles_02/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_diff_2k.jpg",
+   "md5": "2f49aaebd1b68926e76ddce57d27b6ff",
+   "size": 1530646
+  },
+  {
+   "path": "ph/tex/grey_roof_tiles_02/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_disp_2k.jpg",
+   "md5": "b680ca8cda3a8b3606245d2e7f63c6a1",
+   "size": 398755
+  },
+  {
+   "path": "ph/tex/grey_roof_tiles_02/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_nor_gl_2k.jpg",
+   "md5": "ec60f08e8819bfac34b71e04d354459b",
+   "size": 2553079
+  },
+  {
+   "path": "ph/tex/grey_roof_tiles_02/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_rough_2k.jpg",
+   "md5": "9562363f4f595fdf26cd3c162e31a3c1",
+   "size": 1410010
+  },
+  {
+   "path": "ph/tex/hinoki_planks/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_diff_2k.jpg",
+   "md5": "4f0ad5facbc907b88c079a1c109bf820",
+   "size": 2117798
+  },
+  {
+   "path": "ph/tex/hinoki_planks/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_disp_2k.jpg",
+   "md5": "b037185ed218da79e5f579224ea1c9a5",
+   "size": 903439
+  },
+  {
+   "path": "ph/tex/hinoki_planks/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_nor_gl_2k.jpg",
+   "md5": "32232e4e48f1004b2c68964a123a582a",
+   "size": 2213410
+  },
+  {
+   "path": "ph/tex/hinoki_planks/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hinoki_planks/hinoki_planks_rough_2k.jpg",
+   "md5": "e0a0f958b37c85499c60b569a5aa274a",
+   "size": 666730
+  },
+  {
+   "path": "ph/tex/japanese_cedar_planks/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_diff_2k.jpg",
+   "md5": "5844b46d60be0dbc3e44b8f60179d19f",
+   "size": 2812544
+  },
+  {
+   "path": "ph/tex/japanese_cedar_planks/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_disp_2k.jpg",
+   "md5": "ebe382fa8dc17d9a829a8f96d3e11b18",
+   "size": 629439
+  },
+  {
+   "path": "ph/tex/japanese_cedar_planks/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_nor_gl_2k.jpg",
+   "md5": "bce4943d68cb9296cdb44ecf1f3910c6",
+   "size": 3776186
+  },
+  {
+   "path": "ph/tex/japanese_cedar_planks/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_cedar_planks/japanese_cedar_planks_rough_2k.jpg",
+   "md5": "e162e97313dce7f6c913d9301aea3e21",
+   "size": 2807174
+  },
+  {
+   "path": "ph/tex/japanese_stone_wall/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_diff_2k.jpg",
+   "md5": "2f5ec4c7871a1c629b8b55026c0aa9bf",
+   "size": 4623186
+  },
+  {
+   "path": "ph/tex/japanese_stone_wall/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_disp_2k.jpg",
+   "md5": "0bd7532a29118dfa120cf2afce640a7e",
+   "size": 859281
+  },
+  {
+   "path": "ph/tex/japanese_stone_wall/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_nor_gl_2k.jpg",
+   "md5": "4c153f8fbcbf5d9d3fa84a83c05d5c7b",
+   "size": 4093483
+  },
+  {
+   "path": "ph/tex/japanese_stone_wall/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_rough_2k.jpg",
+   "md5": "6c286d2f41b5e48a9479703a0030b2e6",
+   "size": 2607278
+  },
+  {
+   "path": "ph/tex/japanese_wooden_wall/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_wooden_wall/japanese_wooden_wall_diff_2k.jpg",
+   "md5": "a055d8b71da930543f78966125caf65b",
+   "size": 1751322
+  },
+  {
+   "path": "ph/tex/japanese_wooden_wall/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_wooden_wall/japanese_wooden_wall_disp_2k.jpg",
+   "md5": "f7e967c98c937066f1e9ba46f0c0eb88",
+   "size": 828973
+  },
+  {
+   "path": "ph/tex/japanese_wooden_wall/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_wooden_wall/japanese_wooden_wall_nor_gl_2k.jpg",
+   "md5": "dbfd30fa572e6b62b07b6df3422152f0",
+   "size": 3657081
+  },
+  {
+   "path": "ph/tex/japanese_wooden_wall/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_wooden_wall/japanese_wooden_wall_rough_2k.jpg",
+   "md5": "f56d25b28be6fda3b65078bcd7e656ec",
+   "size": 848403
+  },
+  {
+   "path": "ph/tex/japanese_zelkova_bark/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_zelkova_bark/japanese_zelkova_bark_diff_2k.jpg",
+   "md5": "7c8131ad1a75ed8bf051386cd8dc44da",
+   "size": 4182698
+  },
+  {
+   "path": "ph/tex/japanese_zelkova_bark/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_zelkova_bark/japanese_zelkova_bark_disp_2k.jpg",
+   "md5": "d04b04e3bdc9d46fe9eab84efc9c9863",
+   "size": 1600921
+  },
+  {
+   "path": "ph/tex/japanese_zelkova_bark/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_zelkova_bark/japanese_zelkova_bark_nor_gl_2k.jpg",
+   "md5": "a2cab3ad1888aaeb07e58764dcb6752b",
+   "size": 4496036
+  },
+  {
+   "path": "ph/tex/japanese_zelkova_bark/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_zelkova_bark/japanese_zelkova_bark_rough_2k.jpg",
+   "md5": "b3c13e0bd12fc071524eaf01d1f04914",
+   "size": 2124979
+  },
+  {
+   "path": "ph/tex/lacquered_cherry_wood/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+   "md5": "abffe0901084d6e0ef2455331e08cce7",
+   "size": 2694321
+  },
+  {
+   "path": "ph/tex/lacquered_cherry_wood/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_disp_2k.jpg",
+   "md5": "1042999e6461fc5e1e2128688437c712",
+   "size": 781147
+  },
+  {
+   "path": "ph/tex/lacquered_cherry_wood/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+   "md5": "6917d694b4b79e49aa3379566231099e",
+   "size": 667293
+  },
+  {
+   "path": "ph/tex/lacquered_cherry_wood/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+   "md5": "ed7d642b352a52dfdde4e60434118a27",
+   "size": 2589669
+  },
+  {
+   "path": "ph/tex/moss_wood/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moss_wood/moss_wood_diff_2k.jpg",
+   "md5": "1346872073558c36b66ae4201f42ef30",
+   "size": 3609431
+  },
+  {
+   "path": "ph/tex/moss_wood/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moss_wood/moss_wood_disp_2k.jpg",
+   "md5": "5b7f73c1dd0ef39a0b6493f8517af5b7",
+   "size": 475226
+  },
+  {
+   "path": "ph/tex/moss_wood/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moss_wood/moss_wood_nor_gl_2k.jpg",
+   "md5": "4f5dfac68e09f971ba8950d8fa0836be",
+   "size": 3545000
+  },
+  {
+   "path": "ph/tex/moss_wood/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moss_wood/moss_wood_rough_2k.jpg",
+   "md5": "46cf862c7a0f85686ad0c098180cb354",
+   "size": 1402105
+  },
+  {
+   "path": "ph/tex/mossy_rock/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_diff_2k.jpg",
+   "md5": "8e55bbeeef1db0d2d0cae85515812c46",
+   "size": 4535360
+  },
+  {
+   "path": "ph/tex/mossy_rock/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_disp_2k.jpg",
+   "md5": "d22857010ae3d07e42c5548126cf386c",
+   "size": 644550
+  },
+  {
+   "path": "ph/tex/mossy_rock/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_nor_gl_2k.jpg",
+   "md5": "e6b611c8a6f8e3276e7f5491c8e66a0f",
+   "size": 4033031
+  },
+  {
+   "path": "ph/tex/mossy_rock/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_rough_2k.jpg",
+   "md5": "0b4bbecd6af36e343d05ed11914bb18f",
+   "size": 3205806
+  },
+  {
+   "path": "ph/tex/rock_face_03/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+   "md5": "657add9e8a8dffaeed19bdfc58078b59",
+   "size": 3814362
+  },
+  {
+   "path": "ph/tex/rock_face_03/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_disp_2k.jpg",
+   "md5": "e7629af66fe9420fe3e73b937f3eba40",
+   "size": 798149
+  },
+  {
+   "path": "ph/tex/rock_face_03/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg",
+   "md5": "279b33e71ae6275cafa24e6597024c98",
+   "size": 4473242
+  },
+  {
+   "path": "ph/tex/rock_face_03/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg",
+   "md5": "8895a8b199487fd6cfeed2fed1fb39b4",
+   "size": 2601552
+  },
+  {
+   "path": "ph/tex/sakura_bark/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sakura_bark/sakura_bark_diff_2k.jpg",
+   "md5": "9d5efe4663977d5612c88069644e57a6",
+   "size": 3832004
+  },
+  {
+   "path": "ph/tex/sakura_bark/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sakura_bark/sakura_bark_disp_2k.jpg",
+   "md5": "ed8b801a98ce9286be51c865b59bd18e",
+   "size": 1341625
+  },
+  {
+   "path": "ph/tex/sakura_bark/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sakura_bark/sakura_bark_nor_gl_2k.jpg",
+   "md5": "722a3b26d2727373df34f84977187c17",
+   "size": 4414115
+  },
+  {
+   "path": "ph/tex/sakura_bark/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sakura_bark/sakura_bark_rough_2k.jpg",
+   "md5": "e319065001ce2fc1d1a4d523b727798c",
+   "size": 3832001
+  },
+  {
+   "path": "ph/tex/snow_02/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg",
+   "md5": "5541e5601951b071691238ddc70632c0",
+   "size": 1314409
+  },
+  {
+   "path": "ph/tex/snow_02/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_disp_2k.jpg",
+   "md5": "c7c8e7848b76819012cbac660a90a61c",
+   "size": 432399
+  },
+  {
+   "path": "ph/tex/snow_02/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_nor_gl_2k.jpg",
+   "md5": "ef128fbdf1b31932c792eb6472c84574",
+   "size": 4761595
+  },
+  {
+   "path": "ph/tex/snow_02/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_rough_2k.jpg",
+   "md5": "8b9787b4c7b1d7390a4b4a1ae67728b1",
+   "size": 628467
+  },
+  {
+   "path": "ph/tex/white_plaster_02/diff.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+   "md5": "35f9c96c16aa0d934da7884b232f6d07",
+   "size": 2568315
+  },
+  {
+   "path": "ph/tex/white_plaster_02/disp.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_disp_2k.jpg",
+   "md5": "4078dba6ea1f4df9602d28e243e5ab21",
+   "size": 1007108
+  },
+  {
+   "path": "ph/tex/white_plaster_02/nor.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+   "md5": "a9fa643c4a200686ad89598b545b2adc",
+   "size": 3379814
+  },
+  {
+   "path": "ph/tex/white_plaster_02/rough.jpg",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg",
+   "md5": "47f989e9fd3e69e667244ff4b9f406f8",
+   "size": 1604444
+  }
+ ]
+}
