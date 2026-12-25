@@ -1,0 +1,5 @@
+work/
+ref/
+__pycache__/
+*.blend1
+*.log
