@@ -1,0 +1,43 @@
+:root {
+  --rim: #70717a;
+  --ink: #101115;
+  --sheet: #191a20;
+  --line: #393b41;
+  --text: #f4f1eb;
+  --dim: #bebfc6;
+  --accent: #efc888;
+  --accentLight: #ffe0a6;
+  --shade: #08090b80;
+  --track: #515157;
+  --white: #fff;
+  --black: #07090d;
+  --pearl: #fffbf0;
+  --slate: #58565b;
+  --bronze: #683514;
+  --blue: #284981;
+  --ice: #b3dfea;
+  --blueInk: #12344a;
+  --red: #a12738;
+  --soft: #c8bfb1;
+  --display: 'Shippori', Georgia, serif;
+  --ui: 'DM Sans', system-ui, sans-serif;
+  --edge: clamp(16px, 2.2vw, 52px);
+  --top: clamp(70px, 8.35vh, 94px);
+  --bottom: clamp(78px, 9.3vh, 110px);
+  --open: 1;
+  --bar: min(94%, 1880px);
+  --radius: 6px;
+  --icon: 21px;
+}
+@font-face {
+  font-family: 'Shippori';
+  src: url(fonts/title.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url(fonts/ui.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}

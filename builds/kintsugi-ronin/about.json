@@ -1,0 +1,46 @@
+{
+ "what": "A porcelain samurai held together by gold. The film shatters and rebuilds him, and the page lets you orbit the armour.",
+ "made": "Three.js, esbuild, Python, earshot, FFmpeg",
+ "run": [
+  "npm install",
+  "npm run build",
+  "npx serve ."
+ ],
+ "needs": "Node. Rendering the film needs Google Chrome and FFmpeg too.",
+ "left": [
+  "The sound files. `sound/bank.json` lists every one, and `sh sound/deliver.sh --rebuild` makes them again with earshot."
+ ],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ],
+  [
+   "Lucide icons",
+   "Lucide contributors",
+   "ISC",
+   "https://lucide.dev"
+  ],
+  [
+   "DM Sans",
+   "The DM Sans Project Authors",
+   "SIL OFL 1.1",
+   "https://github.com/googlefonts/dm-fonts"
+  ],
+  [
+   "Shippori Mincho",
+   "The Shippori Mincho Project Authors",
+   "SIL OFL 1.1",
+   "https://github.com/fontdasu/ShipporiMincho"
+  ],
+  [
+   "earshot",
+   "Leonxlnx",
+   "MIT",
+   "https://github.com/Leonxlnx/earshot"
+  ]
+ ],
+ "extra": "`node capture.mjs out/ronin-silent 1920 60 8 0 19.5` renders the film."
+}

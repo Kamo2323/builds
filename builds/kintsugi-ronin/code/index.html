@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Watch the porcelain ronin fracture at dawn, then orbit the armour and trace its gold seams."
+    />
+    <title>Kintsugi Ronin</title>
+    <link rel="stylesheet" href="viewer.css" />
+    <link rel="icon" href="crest.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <h1><img src="crest.svg" alt="" width="42" height="42" />Kintsugi Ronin</h1>
+      <nav aria-label="Mode">
+        <button id="film" aria-pressed="true"><i data-lucide="film"></i>Film</button>
+        <button id="explore" aria-pressed="false"><i data-lucide="orbit"></i>Explore</button>
+      </nav>
+      <div class="tools">
+        <button id="reset" title="Reset view" aria-label="Reset view">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+        <button id="expand" title="Full screen" aria-label="Full screen">
+          <i data-lucide="maximize"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <canvas id="stage" aria-label="An animated porcelain ronin in a flooded courtyard"></canvas>
+      <noscript
+        ><img src="out/dawn.png" alt="The porcelain ronin under a flowering cherry tree" />
+        <p>Enable JavaScript to play the film or explore the armour.</p></noscript
+      >
+    </main>
+    <footer>
+      <div class="looks" role="group" aria-label="Material">
+        <button id="beauty" aria-pressed="true"><span></span>Beauty</button>
+        <button id="wire" aria-pressed="false"><span></span>Wireframe</button>
+        <button id="gold" aria-pressed="false"><span></span>Gold only</button>
+        <button id="clay" aria-pressed="false"><span></span>Clay</button>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Pause"><i data-lucide="pause"></i></button>
+        <output id="clock" for="seek">00:00</output>
+        <input id="seek" type="range" min="0" max="690" step="1" value="0" aria-label="Film position" />
+        <select id="speed" aria-label="Playback speed">
+          <option value=".25">0.25×</option>
+          <option value=".5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <label id="fracture"
+        >Fracture
+        <input type="range" id="amount" min="0" max="100" step="1" value="0" />
+        <output for="amount" id="amountText">0%</output>
+      </label>
+      <button id="shatter"><i data-lucide="unfold-horizontal"></i>Shatter</button>
+    </footer>
+    <div id="pointer" aria-hidden="true">
+      <div></div>
+      <svg viewBox="0 0 32 40" width="32" height="40">
+        <path d="M3 3L4 33L12 25L18 37L24 34L18 22L29 21Z" />
+      </svg>
+    </div>
+    <script src="viewer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+{
+  "format": "wav",
+  "sounds": [
+    {
+      "name": "sword_draw",
+      "sound": "sword/draw",
+      "seed": 835
+    },
+    {
+      "name": "shine_blade",
+      "sound": "shine/blade",
+      "seed": 848
+    },
+    {
+      "name": "whoosh_blade",
+      "sound": "whoosh/blade",
+      "seed": 861
+    },
+    {
+      "name": "whoosh_stick",
+      "sound": "whoosh/stick",
+      "seed": 874
+    },
+    {
+      "name": "whoosh_heavy",
+      "sound": "whoosh/heavy",
+      "seed": 887
+    },
+    {
+      "name": "whoosh_pipe",
+      "sound": "whoosh/pipe",
+      "seed": 900
+    },
+    {
+      "name": "whoosh_cloth",
+      "sound": "whoosh/cloth",
+      "seed": 913
+    },
+    {
+      "name": "whoosh_airy",
+      "sound": "whoosh/airy",
+      "seed": 926
+    },
+    {
+      "name": "whoosh_pass",
+      "sound": "whoosh/pass",
+      "seed": 939
+    },
+    {
+      "name": "whoosh_big_cape",
+      "sound": "whoosh_big/cape",
+      "seed": 952
+    },
+    {
+      "name": "cloth_rustle",
+      "sound": "cloth/rustle",
+      "seed": 965
+    },
+    {
+      "name": "cloth_flag",
+      "sound": "cloth/flag",
+      "seed": 978
+    },
+    {
+      "name": "plate_ceramic",
+      "sound": "plate/ceramic",
+      "seed": 991
+    },
+    {
+      "name": "plate_break",
+      "sound": "plate/break",
+      "seed": 1004
+    },
+    {
+      "name": "glass_break",
+      "sound": "glass/break",
+      "seed": 1017
+    },
+    {
+      "name": "ice_crack",
+      "sound": "ice/crack",
+      "seed": 1030
+    },
+    {
+      "name": "glass_tap",
+      "sound": "glass/tap",
+      "seed": 1043
+    },
+    {
+      "name": "coins_handful",
+      "sound": "coins/handful",
+      "seed": 1056
+    },
+    {
+      "name": "chain_rattle",
+      "sound": "chain/rattle",
+      "seed": 1069
+    },
+    {
+      "name": "splash_small",
+      "sound": "splash/small",
+      "seed": 1082
+    },
+    {
+      "name": "splash_plunge",
+      "sound": "splash/plunge",
+      "seed": 1095
+    },
+    {
+      "name": "water_drop",
+      "sound": "water/drop",
+      "seed": 1108
+    },
+    {
+      "name": "stream_brook",
+      "sound": "stream/brook",
+      "seed": 1121
+    },
+    {
+      "name": "wind_trees",
+      "sound": "wind/trees",
+      "seed": 1134
+    },
+    {
+      "name": "wind_mountain",
+      "sound": "wind/mountain",
+      "seed": 1147
+    },
+    {
+      "name": "paper_page",
+      "sound": "paper/page",
+      "seed": 1160
+    },
+    {
+      "name": "impact_deep",
+      "sound": "impact/deep",
+      "seed": 1173
+    },
+    {
+      "name": "impact_blast",
+      "sound": "impact/blast",
+      "seed": 1186
+    },
+    {
+      "name": "boom_heavy",
+      "sound": "boom/heavy",
+      "seed": 1199
+    },
+    {
+      "name": "sub_drop_punch",
+      "sound": "sub_drop/punch",
+      "seed": 1212
+    },
+    {
+      "name": "gong_hit",
+      "sound": "gong/hit",
+      "seed": 1225
+    },
+    {
+      "name": "fire_whoosh",
+      "sound": "fire/whoosh",
+      "seed": 1238
+    },
+    {
+      "name": "riser_snatch",
+      "sound": "riser/snatch",
+      "seed": 1251
+    },
+    {
+      "name": "click_cursor",
+      "sound": "click/cursor",
+      "seed": 1264
+    },
+    {
+      "name": "click_trackpad",
+      "sound": "click/trackpad",
+      "seed": 1277
+    },
+    {
+      "name": "tap_tone",
+      "sound": "tap/tone",
+      "seed": 1290
+    },
+    {
+      "name": "glass_clink",
+      "sound": "glass/clink",
+      "seed": 1303
+    },
+    {
+      "name": "whoosh_low",
+      "sound": "whoosh/low",
+      "seed": 1316
+    },
+    {
+      "name": "shine_air",
+      "sound": "shine/air",
+      "seed": 1329
+    }
+  ]
+}
