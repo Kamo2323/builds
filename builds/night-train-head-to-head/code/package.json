@@ -1,0 +1,14 @@
+{
+  "name": "vesper",
+  "version": "1.0.0",
+  "description": "Vesper, a continuous Three.js film",
+  "scripts": {
+    "render": "node render.mjs picture 1920 16 movie"
+  },
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^24.43.1",
+    "three": "^0.180.0"
+  },
+  "private": true
+}

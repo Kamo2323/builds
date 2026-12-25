@@ -1,0 +1,21 @@
+{
+ "what": "One unbroken camera move through a night train. The left film is Night Train, first run. The right film is Vesper II, made for this comparison.",
+ "made": "Three.js, Python, FFmpeg",
+ "run": [
+  "npm ci",
+  "npm run render",
+  "python3 music.py",
+  "sh finish.sh"
+ ],
+ "needs": "Node, Google Chrome, FFmpeg and Python with NumPy, SciPy and Pillow.",
+ "left": [],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ]
+ ],
+ "extra": "This folder has the right film. The left film is in [night-train-first](../night-train-first). The two prompts were not the same. The left film came out of a longer chat, and the right one got a tighter brief with the left film's timings. [code/README.md](code/README.md) explains the shot timing."
+}
