@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World in a bottle</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #stage canvas { display: block; width: 1920px; height: 1080px; }
+  #cursor { position: absolute; left: 0; top: 0; width: 46px; height: auto; pointer-events: none; opacity: 0; transform-origin: 6% 4%; will-change: transform, opacity; filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"><img id="cursor" src="assets/tex/cursor.png" alt=""></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

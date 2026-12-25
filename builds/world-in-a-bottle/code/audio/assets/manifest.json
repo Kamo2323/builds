@@ -1,0 +1,624 @@
+{
+  "room_tone": {
+    "sound": "room_tone/quiet",
+    "dur_s": 16.0,
+    "peak_s": 3.329,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "clock_tick": {
+    "sound": "clock/ticktock",
+    "dur_s": 16.0,
+    "peak_s": 3.03,
+    "onset_s": 0.027,
+    "lufs_max": -22.6,
+    "ok": true,
+    "warnings": []
+  },
+  "cursor_press": {
+    "sound": "click/cursor",
+    "dur_s": 0.131,
+    "peak_s": 0.005,
+    "onset_s": 0.0,
+    "lufs_max": -21.7,
+    "ok": true,
+    "warnings": []
+  },
+  "cursor_release": {
+    "sound": "click/cursor",
+    "dur_s": 0.13,
+    "peak_s": 0.005,
+    "onset_s": 0.0,
+    "lufs_max": -22.7,
+    "ok": true,
+    "warnings": []
+  },
+  "orbit_drag_1": {
+    "sound": "slide/sweep",
+    "dur_s": 0.313,
+    "peak_s": 0.237,
+    "onset_s": 0.002,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "orbit_drag_2": {
+    "sound": "slide/sweep",
+    "dur_s": 0.316,
+    "peak_s": 0.215,
+    "onset_s": 0.002,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "glass_set": {
+    "sound": "glass/set",
+    "dur_s": 0.354,
+    "peak_s": 0.001,
+    "onset_s": 0.0,
+    "lufs_max": -14.5,
+    "ok": true,
+    "warnings": []
+  },
+  "glass_tap": {
+    "sound": "glass/tap",
+    "dur_s": 0.387,
+    "peak_s": 0.101,
+    "onset_s": 0.0,
+    "lufs_max": -14.1,
+    "ok": true,
+    "warnings": []
+  },
+  "waves_rocks": {
+    "sound": "waves/rocks",
+    "dur_s": 18.0,
+    "peak_s": 1.04,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "waves_pebbles": {
+    "sound": "waves/pebbles",
+    "dur_s": 18.0,
+    "peak_s": 15.279,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "wind_gale": {
+    "sound": "wind/gale",
+    "dur_s": 18.0,
+    "peak_s": 12.476,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "wind_window": {
+    "sound": "wind/window",
+    "dur_s": 16.0,
+    "peak_s": 11.46,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "rain_wood": {
+    "sound": "rain/wood",
+    "dur_s": 18.0,
+    "peak_s": 13.23,
+    "onset_s": 0.0,
+    "lufs_max": -23.8,
+    "ok": true,
+    "warnings": []
+  },
+  "rain_water": {
+    "sound": "rain/water",
+    "dur_s": 16.0,
+    "peak_s": 10.935,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "rain_glass": {
+    "sound": "rain/window",
+    "dur_s": 16.0,
+    "peak_s": 7.115,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "underwater": {
+    "sound": "underwater/deep",
+    "dur_s": 16.0,
+    "peak_s": 13.967,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_crack_1": {
+    "sound": "thunder/crack",
+    "dur_s": 8.168,
+    "peak_s": 0.521,
+    "onset_s": 0.015,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_crack_2": {
+    "sound": "thunder/crack",
+    "dur_s": 8.284,
+    "peak_s": 0.586,
+    "onset_s": 0.015,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_clap_1": {
+    "sound": "thunder/clap",
+    "dur_s": 6.455,
+    "peak_s": 2.291,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_dist_1": {
+    "sound": "thunder/distant",
+    "dur_s": 7.696,
+    "peak_s": 3.216,
+    "onset_s": 0.0,
+    "lufs_max": -14.7,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_dist_2": {
+    "sound": "thunder/roll",
+    "dur_s": 7.639,
+    "peak_s": 0.81,
+    "onset_s": 0.02,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "thunder_dist_3": {
+    "sound": "thunder/distant",
+    "dur_s": 7.665,
+    "peak_s": 1.94,
+    "onset_s": 0.001,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "dive_riser": {
+    "sound": "rise/breath",
+    "dur_s": 1.312,
+    "peak_s": 1.172,
+    "onset_s": 0.003,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "dive_whoosh": {
+    "sound": "whoosh_big/swell",
+    "dur_s": 1.095,
+    "peak_s": 0.337,
+    "onset_s": 0.002,
+    "lufs_max": -14.2,
+    "ok": true,
+    "warnings": []
+  },
+  "dive_sub": {
+    "sound": "sub_drop/pro",
+    "dur_s": 1.377,
+    "peak_s": 0.415,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": false,
+    "warnings": [
+      {
+        "code": "pre_swell",
+        "msg": "190 ms of build before the hit (a lead-in stacked onto it)"
+      }
+    ]
+  },
+  "wine_glass_a4": {
+    "sound": "note/wine_glass",
+    "dur_s": 2.873,
+    "peak_s": 0.008,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "wine_glass_d5": {
+    "sound": "note/wine_glass",
+    "dur_s": 2.791,
+    "peak_s": 0.012,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "exit_swoosh": {
+    "sound": "swoosh/out",
+    "dur_s": 1.038,
+    "peak_s": 0.021,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "exit_whoosh": {
+    "sound": "whoosh/low",
+    "dur_s": 1.567,
+    "peak_s": 0.277,
+    "onset_s": 0.001,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "ship_creak_1": {
+    "sound": "floor/creak",
+    "dur_s": 1.669,
+    "peak_s": 0.909,
+    "onset_s": 0.022,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "ship_creak_2": {
+    "sound": "door/creak",
+    "dur_s": 2.864,
+    "peak_s": 0.473,
+    "onset_s": 0.011,
+    "lufs_max": -14.6,
+    "ok": true,
+    "warnings": []
+  },
+  "sail_flap_1": {
+    "sound": "cloth/flag",
+    "dur_s": 1.326,
+    "peak_s": 0.438,
+    "onset_s": 0.002,
+    "lufs_max": -19.0,
+    "ok": true,
+    "warnings": []
+  },
+  "sail_flap_2": {
+    "sound": "whoosh/cloth",
+    "dur_s": 0.391,
+    "peak_s": 0.282,
+    "onset_s": 0.014,
+    "lufs_max": -16.8,
+    "ok": true,
+    "warnings": []
+  },
+  "rigging_whip": {
+    "sound": "whoosh/rope",
+    "dur_s": 0.966,
+    "peak_s": 0.164,
+    "onset_s": 0.003,
+    "lufs_max": -14.1,
+    "ok": true,
+    "warnings": []
+  },
+  "bow_splash_1": {
+    "sound": "splash/big",
+    "dur_s": 1.62,
+    "peak_s": 0.002,
+    "onset_s": 0.0,
+    "lufs_max": -18.9,
+    "ok": true,
+    "warnings": []
+  },
+  "bow_splash_2": {
+    "sound": "splash/big",
+    "dur_s": 1.566,
+    "peak_s": 0.001,
+    "onset_s": 0.0,
+    "lufs_max": -18.5,
+    "ok": true,
+    "warnings": []
+  },
+  "cliff_splash_1": {
+    "sound": "splash/big",
+    "dur_s": 1.37,
+    "peak_s": 0.002,
+    "onset_s": 0.0,
+    "lufs_max": -19.5,
+    "ok": true,
+    "warnings": []
+  },
+  "cliff_splash_2": {
+    "sound": "splash/plunge",
+    "dur_s": 0.775,
+    "peak_s": 0.14,
+    "onset_s": 0.0,
+    "lufs_max": -17.3,
+    "ok": false,
+    "warnings": [
+      {
+        "code": "pre_swell",
+        "msg": "115 ms of build before the hit (a lead-in stacked onto it)"
+      }
+    ]
+  },
+  "chapel_bell_d3": {
+    "sound": "note/church_bell",
+    "dur_s": 4.963,
+    "peak_s": 0.042,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "chapel_bell_a3": {
+    "sound": "note/church_bell",
+    "dur_s": 4.63,
+    "peak_s": 0.028,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "town_hearth": {
+    "sound": "fire/camp",
+    "dur_s": 16.0,
+    "peak_s": 14.331,
+    "onset_s": 0.0,
+    "lufs_max": -23.2,
+    "ok": true,
+    "warnings": []
+  },
+  "town_tavern": {
+    "sound": "cafe/busy",
+    "dur_s": 16.0,
+    "peak_s": 14.294,
+    "onset_s": 0.0,
+    "lufs_max": -22.0,
+    "ok": true,
+    "warnings": []
+  },
+  "beam_cymbal": {
+    "sound": "swell/cymbal",
+    "dur_s": 3.613,
+    "peak_s": 2.818,
+    "onset_s": 0.042,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "beam_bowl": {
+    "sound": "note/singing_bowl",
+    "dur_s": 3.733,
+    "peak_s": 0.022,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "beam_glass_pad": {
+    "sound": "pad/glass",
+    "dur_s": 5.468,
+    "peak_s": 0.728,
+    "onset_s": 0.001,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "drone_d2": {
+    "sound": "drone/dark",
+    "dur_s": 9.544,
+    "peak_s": 4.56,
+    "onset_s": 0.003,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_strings_d3": {
+    "sound": "pad/strings",
+    "dur_s": 5.777,
+    "peak_s": 2.713,
+    "onset_s": 0.002,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_strings_a3": {
+    "sound": "pad/strings",
+    "dur_s": 5.649,
+    "peak_s": 0.216,
+    "onset_s": 0.0,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_warm_bb2": {
+    "sound": "pad/warm",
+    "dur_s": 6.019,
+    "peak_s": 2.018,
+    "onset_s": 0.004,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_strings_f3": {
+    "sound": "pad/strings",
+    "dur_s": 5.644,
+    "peak_s": 1.206,
+    "onset_s": 0.002,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_warm_c3": {
+    "sound": "pad/warm",
+    "dur_s": 5.845,
+    "peak_s": 0.984,
+    "onset_s": 0.004,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "pad_air_d4": {
+    "sound": "pad/air",
+    "dur_s": 6.062,
+    "peak_s": 0.805,
+    "onset_s": 0.008,
+    "lufs_max": -18.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_d3": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.702,
+    "peak_s": 0.042,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_a3": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.412,
+    "peak_s": 0.035,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_d4": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.364,
+    "peak_s": 0.096,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_e4": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.215,
+    "peak_s": 0.052,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_f4": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.422,
+    "peak_s": 0.035,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_a4": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.547,
+    "peak_s": 0.035,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_c5": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.348,
+    "peak_s": 0.042,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "piano_d5": {
+    "sound": "note/felt_piano",
+    "dur_s": 3.552,
+    "peak_s": 0.043,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_d4": {
+    "sound": "note/harp",
+    "dur_s": 3.393,
+    "peak_s": 0.028,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_f4": {
+    "sound": "note/harp",
+    "dur_s": 3.407,
+    "peak_s": 0.062,
+    "onset_s": 0.002,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_a4": {
+    "sound": "note/harp",
+    "dur_s": 3.522,
+    "peak_s": 0.027,
+    "onset_s": 0.0,
+    "lufs_max": -16.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_c5": {
+    "sound": "note/harp",
+    "dur_s": 3.267,
+    "peak_s": 0.036,
+    "onset_s": 0.002,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_d5": {
+    "sound": "note/harp",
+    "dur_s": 3.489,
+    "peak_s": 0.049,
+    "onset_s": 0.001,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "harp_f5": {
+    "sound": "note/harp",
+    "dur_s": 3.582,
+    "peak_s": 0.059,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "celesta_a5": {
+    "sound": "note/celesta",
+    "dur_s": 2.541,
+    "peak_s": 0.03,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  },
+  "celesta_d5": {
+    "sound": "note/celesta",
+    "dur_s": 2.674,
+    "peak_s": 0.027,
+    "onset_s": 0.0,
+    "lufs_max": -14.0,
+    "ok": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "what": "A storm, a ship and a lit harbour town inside a glass bottle on a desk. It loops every 12 seconds.",
+ "made": "Three.js, Nano Banana 3, earshot, FFmpeg",
+ "run": [
+  "npm install",
+  "npx serve .",
+  "node tools/capture.mjs 60 bottle"
+ ],
+ "needs": "Node. Rendering the film needs Google Chrome and FFmpeg too.",
+ "left": [
+  "The sound files. `tools/gen_earshot_assets.py` makes them again.",
+  "The full size images. The textures the page uses are all here."
+ ],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ],
+  [
+   "earshot",
+   "Leonxlnx",
+   "MIT",
+   "https://github.com/Leonxlnx/earshot"
+  ]
+ ],
+ "extra": "Every texture was made with Nano Banana 3. The third line renders the loop."
+}
