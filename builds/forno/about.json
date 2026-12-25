@@ -1,0 +1,51 @@
+{
+ "what": "A film for a made-up pizzeria. One pizza goes from flour to a finished plate in twelve seconds.",
+ "made": "Omni 1.2 Flash, Nano Banana 3, Python, HTML and CSS, FFmpeg",
+ "run": [
+  "pip install numpy opencv-python pillow onnxruntime playwright",
+  "playwright install chromium",
+  "python scripts/build_master_60fps.py",
+  "python scripts/fable_patch.py tomato",
+  "python scripts/fable_patch.py drop",
+  "python scripts/fable_build.py all",
+  "python scripts/fable_render.py"
+ ],
+ "needs": "FFmpeg and Python. Make the folders `assets/interp/frames` and `qa`, and a file `assets/interp/manifest.json` that holds `{}`.",
+ "left": [
+  "The 15 Omni 1.2 Flash clips the film is built from. They go in `flow_clips`, and `scripts/build_master_60fps.py` lists their names.",
+  "The two picture models. `scripts/fable_matte.py` has the links."
+ ],
+ "extra": "This is the code that joins the clips, cuts out the pizza and draws the page on top. `final` holds the page. Set `FORNO_PACE=fast` for a shorter cut.",
+ "credits": [
+  [
+   "Bodoni Moda",
+   "The Bodoni Moda Project Authors",
+   "SIL OFL 1.1",
+   "https://fonts.google.com/specimen/Bodoni+Moda"
+  ],
+  [
+   "DM Sans",
+   "The DM Sans Project Authors",
+   "SIL OFL 1.1",
+   "https://fonts.google.com/specimen/DM+Sans"
+  ],
+  [
+   "DM Mono",
+   "The DM Mono Project Authors",
+   "SIL OFL 1.1",
+   "https://fonts.google.com/specimen/DM+Mono"
+  ],
+  [
+   "IS-Net model",
+   "rembg release",
+   "See the link, not included here",
+   "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx"
+  ],
+  [
+   "LaMa model",
+   "Carve",
+   "See the link, not included here",
+   "https://huggingface.co/Carve/LaMa-ONNX"
+  ]
+ ]
+}

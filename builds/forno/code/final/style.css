@@ -1,0 +1,60 @@
+:root {
+  --ink: #2a0d07;
+  --cream: #f6efe1;
+  --accent: #c5341b;
+  --accent-on-dark: #ff8a4c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+#frame { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+#ui { position: absolute; inset: 0; font-family: 'DM Sans', sans-serif; color: var(--ink); font-optical-sizing: none; }
+.logo, .numeral .digits, .head, .spec .val { font-variation-settings: 'opsz' var(--opsz, 30); }
+.on-dark { color: var(--cream); }
+
+/* top bar */
+.logo { position: absolute; left: 56px; top: 30px; font: italic 800 40px/1 'Bodoni Moda', serif; letter-spacing: -0.01em; }
+.nav { position: absolute; left: 218px; top: 45px; display: flex; gap: 38px; font: 500 16px/1 'DM Sans', sans-serif; opacity: 0.82; }
+.order { position: absolute; right: 56px; top: 30px; height: 46px; padding: 0 22px; border-radius: 23px; display: flex; align-items: center; gap: 10px;
+  font: 600 16px/1 'DM Sans', sans-serif; background: var(--ink); color: var(--cream); }
+.order.on-dark { background: var(--cream); color: var(--ink); }
+
+/* chapter numeral */
+.numeral { position: absolute; left: 52px; bottom: 26px; display: flex; align-items: flex-end; gap: 16px; }
+.numeral .digits { display: flex; font: 500 150px/0.8 'Bodoni Moda', serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.numeral .col { position: relative; overflow: hidden; height: 0.8em; padding-top: 0.06em; box-sizing: content-box; }
+.numeral .col span { display: block; }
+.numeral .col .next { position: absolute; left: 0; top: 0.06em; }
+.numeral .of { font: 500 15px/1 'DM Mono', monospace; letter-spacing: 0.16em; opacity: 0.6; padding-bottom: 14px; }
+
+/* pager */
+.pager { position: absolute; left: 50%; top: 51px; transform: translateX(-50%); display: flex; gap: 9px; align-items: center; }
+.pager i { display: block; width: 26px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.28; }
+.pager i.active { width: 46px; height: 3px; background: var(--accent); opacity: 1; }
+.pager.on-dark i.active { background: var(--accent-on-dark); }
+
+/* chapter blocks */
+.block { position: absolute; }
+.kicker { font: 500 17px/1 'DM Mono', monospace; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; white-space: nowrap; }
+.block.on-dark .kicker { color: var(--accent-on-dark); }
+.head { font-family: 'Bodoni Moda', serif; font-weight: 900; line-height: 0.88; letter-spacing: -0.012em; text-transform: uppercase; font-variant-numeric: lining-nums; }
+.line { display: block; overflow: hidden; padding: 0.07em 0.06em 0.05em; margin: -0.07em -0.06em -0.05em; white-space: nowrap; }
+.line > span { display: inline-block; will-change: transform; }
+.line.count { line-height: 0.8; padding-top: 0.04em; }
+.line.count .d { display: inline-block; text-align: center; }
+.body { font: 400 20px/1.5 'DM Sans', sans-serif; margin-top: 24px; max-width: 420px; opacity: 0.8; }
+.block.right { text-align: left; }
+.cta { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border-radius: 28px; margin-top: 26px;
+  font: 600 18px/1 'DM Sans', sans-serif; background: var(--ink); color: var(--cream); }
+.aside { position: absolute; }
+.aside .body { margin-top: 0; }
+
+/* finale spec column */
+.specs { position: absolute; left: 80px; top: 262px; width: 410px; }
+.spec { position: relative; height: 128px; display: flex; align-items: center; justify-content: space-between; }
+.spec::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--ink); opacity: 0.28; transform: scaleX(var(--rule, 0)); transform-origin: left center; }
+.spec:last-child::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--ink); opacity: 0.28; transform: scaleX(var(--rule, 0)); transform-origin: left center; }
+.spec .val { overflow: hidden; font: 800 88px/1 'Bodoni Moda', serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; padding: 0.06em 0.04em; margin: -0.06em -0.04em; }
+.spec .val span { display: inline-block; }
+.spec .val small { font: italic 600 36px/1 'Bodoni Moda', serif; margin-left: 6px; }
+.spec .lab { font: 500 15px/1.55 'DM Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; opacity: 0.75; }
