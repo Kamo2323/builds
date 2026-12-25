@@ -1,0 +1,14 @@
+{
+ "what": "My film EYES DOWN as a place you can walk around in, made in Unreal Engine. A giant eye hangs over a flooded city street, and time stops when you look straight at it.",
+ "made": "Unreal Engine 5.8, C++, Blender, Python",
+ "run": [
+  "powershell -File tools/build.ps1 -Step code"
+ ],
+ "needs": "Windows, Unreal Engine 5.8 and Visual Studio with C++.",
+ "left": [
+  "The map, models, materials and sounds, which come to 786 MB and depend on files from the film.",
+  "Unreal Engine itself."
+ ],
+ "extra": "This is the code to read and reuse. You can compile the C++, but you can't play the game from this folder because the content is missing.",
+ "credits": []
+}
