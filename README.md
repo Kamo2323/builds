@@ -6,6 +6,20 @@ I'm Maximilian Haskell, [@SnooptyX](https://x.com/SnooptyX) on X.
 
 <table>
 <tr>
+<td width="340"><a href="builds/clockwork-christmas"><img src="builds/clockwork-christmas/still.jpg" width="320" alt="A Clockwork Christmas"></a></td>
+<td>
+
+**[A Clockwork Christmas](builds/clockwork-christmas)**
+
+A 45-second loop through a clockwork Christmas world, from a mechanical poinsettia past a great tree, a frozen lake, Santa's workshop and a steam train to midnight.
+
+Opus 5.6, 25 December 2026
+
+[Code](builds/clockwork-christmas/code) · [Prompt](builds/clockwork-christmas/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2136507856774201602)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/utopian-city"><img src="builds/utopian-city/still.jpg" width="320" alt="Utopian City"></a></td>
 <td>
 
