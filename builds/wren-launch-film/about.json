@@ -1,0 +1,25 @@
+{
+ "what": "The launch film for Wren, my free dictation app. Purple sand moves to a voice and turns into words, a singing bird and the logo.",
+ "made": "Python, OpenGL, ElevenLabs, FFmpeg",
+ "run": [
+  "mkdir work",
+  "python src/film.py render --width 3840 --samples 64",
+  "python src/activity.py",
+  "python src/mix.py",
+  "python src/finish.py encode"
+ ],
+ "needs": "A graphics card with OpenGL 4.6, FFmpeg, `nvidia-smi` and Python with NumPy, SciPy, Pillow, soundfile and moderngl.",
+ "left": [
+  "The ElevenLabs voice, bird song and sand sounds. `src/eleven.py` has the requests that made them. The film needs them as WAV files in `assets/audio`, with the word timings as `.json` files.",
+  "The Inter font. Save the variable font as `assets/fonts/Inter-var.ttf`."
+ ],
+ "extra": "Every grain is a particle in `src/engine.py`, and `src/film.py` holds the whole film from the first second to the last. The original folder was deleted, so this code was rebuilt from the logs of the session that wrote it.",
+ "credits": [
+  [
+   "Inter",
+   "The Inter Project Authors",
+   "SIL OFL 1.1",
+   "https://github.com/rsms/inter"
+  ]
+ ]
+}
