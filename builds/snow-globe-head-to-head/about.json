@@ -1,0 +1,37 @@
+{
+ "what": "A glass snow globe on a desk at night, with a whole city inside it. Two models got the same prompt.",
+ "made": "Three.js, Python, FFmpeg",
+ "parts": [
+  [
+   "neon",
+   "Gemini 4 Neon",
+   [
+    "npm install",
+    "python3 audio/compose.py",
+    "node render.mjs render film.mp4"
+   ],
+   "Open `src/index.html` through a web server that starts in this folder to look at it live."
+  ],
+  [
+   "helium",
+   "Gemini Helium",
+   [
+    "npm install",
+    "python3 audio.py",
+    "node render.mjs full film.mp4"
+   ],
+   "Open `index.html` through a web server to look at it live."
+  ]
+ ],
+ "needs": "Node, Google Chrome, FFmpeg and Python with NumPy. Set `CHROME` if Chrome is not in the usual Mac place.",
+ "left": [],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ]
+ ],
+ "extra": "The picture and the sound are all made in code."
+}
