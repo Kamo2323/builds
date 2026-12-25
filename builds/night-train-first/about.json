@@ -1,0 +1,109 @@
+{
+ "what": "The first Night Train film. The camera never cuts as it goes through a dining car, a greenhouse, an underwater tunnel, a library and an observatory.",
+ "made": "Three.js, Python, Lyria 4, FFmpeg",
+ "run": [
+  "npm install",
+  "mkdir -p out/v2",
+  "node tools/film.mjs out/test.mp4 960x540 2 26 28",
+  "sh final.sh 8"
+ ],
+ "needs": "Node, Google Chrome and FFmpeg on a Mac. The Python tools say which packages they need in their first lines.",
+ "left": [
+  "The Lyria 4 music. The prompts for it are in `audio/queue`.",
+  "The recorded sounds. `tools/fetch-real.py` downloads them again.",
+  "The two Kenney sound packs, which are free at kenney.nl."
+ ],
+ "credits": [
+  [
+   "three.js",
+   "three.js authors",
+   "MIT",
+   "https://github.com/mrdoob/three.js"
+  ],
+  [
+   "Steam engine",
+   "aradlaw",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Steam_engine.ogg"
+  ],
+  [
+   "South Australian Railways Garratt 406 starts off",
+   "SCHolar44",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:South_Australian_Railways_Garratt_406_starts_off.ogg"
+  ],
+  [
+   "Parovoz sound",
+   "Alex Alex Lep",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg"
+  ],
+  [
+   "Cogwheel loco Rigi vsb",
+   "Audrius Meskauskas",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Cogwheel_loco_Rigi_vsb.ogg"
+  ],
+  [
+   "Steam Whistle at Georgia Tech",
+   "Zeroping",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Steam_Whistle_at_Georgia_Tech.ogg"
+  ],
+  [
+   "Humpbackwhale2",
+   "Spyrogumas",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg"
+  ],
+  [
+   "Humpback whale moo",
+   "U.S. National Park Service",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Humpback_whale_moo.ogg"
+  ],
+  [
+   "Humpback whale wheezeblow",
+   "U.S. National Park Service",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Humpback_whale_wheezeblow.ogg"
+  ],
+  [
+   "Sliding door of veranda opening",
+   "ezwa",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Sliding_door_of_veranda_opening.ogg"
+  ],
+  [
+   "Binging glass",
+   "hugh",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Binging_glass.ogg"
+  ],
+  [
+   "Clock ticking",
+   "natalie",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg"
+  ],
+  [
+   "Tick2",
+   "Marble Toast",
+   "CC0",
+   "https://commons.wikimedia.org/wiki/File:Tick2.ogg"
+  ],
+  [
+   "Rusty metal door clasp",
+   "stephan",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg"
+  ],
+  [
+   "Impact Sounds and RPG Audio",
+   "Kenney",
+   "CC0",
+   "https://kenney.nl/assets/category:Audio"
+  ]
+ ],
+ "extra": "`tools/film.mjs` renders two seconds as a test. `final.sh` renders the whole film and takes hours."
+}

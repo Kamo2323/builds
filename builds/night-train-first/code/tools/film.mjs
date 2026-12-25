@@ -1,0 +1,5 @@
+// node tools/film.mjs out.mp4 WxH samples [from] [to] [step]   step>1 keeps every nth frame
+import {spawn} from 'node:child_process';import {once} from 'node:events';import {open,root} from './lib.mjs'
+const [file,size,n,from='0',to='',step='1']=process.argv.slice(2),[w,h]=size.split('x').map(Number),s=await open({w,h}),fps=30,end=to?+to:await s.p.evaluate('filmEnd'),F=Math.round(end*fps)
+const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps/+step),'-i','pipe:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','slow','-crf','14','-profile:v','high','-movflags','+faststart','-an',`${root}/${file}`],{stdio:['pipe','inherit','inherit']}),done=once(ff,'close'),T=Date.now()
+try{for(let i=Math.round(+from*fps);i<F;i+=+step){const ms=await s.p.evaluate((t,n,i)=>filmFrame(t,n,i),(i+.5)/fps,+n,i);const b=await s.grab(null);if(!ff.stdin.write(b))await once(ff.stdin,'drain');if(i%30===0)console.log(i,ms+'ms',Math.round((Date.now()-T)/1000)+'s')}}finally{ff.stdin.end();await done;await s.close()}
