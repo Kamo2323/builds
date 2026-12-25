@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wren. Speak freely.</title>
+<meta name="viewport" content="width=1600">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --indigo: #5b5ad0;              /* Wren's tile and primary button */
+    --lavender: #b2a6ff;            /* Wren's accent, as the app's popup uses it on dark */
+    --ink: #fffdf7;
+    --shade: 22, 24, 92;            /* the painting's own shadow blue, for soft type shadows */
+    --serif: "Boska", "Iowan Old Style", Georgia, serif;
+    --sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+    /* the painting: 1904 css px wide, placed so its tall poplar stands in the headline's word space */
+    --pw: 1904px; --px: -298px; --py: -44px;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 1600px; height: 1000px; margin: 0; overflow: hidden; background: #5572c0; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  ::selection { background: rgba(155, 138, 251, 0.45); }
+
+  .hero { position: relative; width: 1600px; height: 1000px; overflow: hidden; isolation: isolate; }
+
+  /* ---------- the painting ---------- */
+  .painting, .poplar { position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: auto; display: block; max-width: none; }
+  .painting { z-index: 0; }
+  /* the poplar again, cut out, over the headline only: the type sits behind the tree */
+  .poplar { z-index: 3; pointer-events: none; -webkit-mask-image: linear-gradient(#000 0, #000 400px, transparent 440px); mask-image: linear-gradient(#000 0, #000 400px, transparent 440px); }
+
+  /* ---------- nav ---------- */
+  .nav { position: absolute; z-index: 6; left: 56px; right: 56px; top: 34px; height: 40px; display: flex; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 20px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .brand svg { width: 32px; height: 32px; filter: drop-shadow(0 2px 6px rgba(var(--shade), 0.35)); }
+  .links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 38px; font-size: 15px; font-weight: 500; }
+  .links a, .nav-right a { color: var(--ink); text-decoration: none; text-shadow: 0 1px 2px rgba(var(--shade), 0.25), 0 2px 14px rgba(var(--shade), 0.45); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; }
+  .nav-right .get {
+    color: #1d1b55; text-shadow: none; background: rgba(255, 255, 255, 0.92); padding: 9px 16px 10px; border-radius: 999px; font-weight: 600;
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 6px 18px -6px rgba(var(--shade), 0.5);
+  }
+  .arrow { display: inline-block; width: 9px; height: 9px; margin-left: 5px; vertical-align: 1px; }
+
+  /* ---------- headline ---------- */
+  h1 {
+    position: absolute; z-index: 2; left: 0; right: 0; top: 98px; margin: 0; text-align: center;
+    font-family: var(--serif); font-weight: 300; font-size: 248px; line-height: 1; letter-spacing: -0.028em; color: var(--ink);
+    white-space: nowrap; text-shadow: 0 3px 50px rgba(var(--shade), 0.3);
+    font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+  }
+  h1 i { font-style: italic; font-weight: 300; letter-spacing: -0.02em; }
+  h1 .gap { display: inline-block; width: 0.44em; }
+
+  /* ---------- sub-line and buttons ---------- */
+  .sub {
+    position: absolute; z-index: 5; left: 50%; top: 392px; width: 780px; transform: translateX(-50%); margin: 0; text-align: center;
+    font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -0.004em; color: var(--ink);
+    text-shadow: 0 1px 3px rgba(var(--shade), 0.34), 0 2px 16px rgba(var(--shade), 0.62), 0 4px 40px rgba(var(--shade), 0.4);
+    text-wrap: balance;
+  }
+  .cta { position: absolute; z-index: 5; left: 0; right: 0; top: 476px; display: flex; justify-content: center; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px 1px; border-radius: 13px;
+    font-size: 16.5px; font-weight: 600; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
+  }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-primary {
+    color: #fff; background: linear-gradient(180deg, #6362d8 0%, var(--indigo) 40%, #4645b4 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.34) inset, 0 0 0 1px rgba(38, 36, 128, 0.7), 0 14px 28px -10px rgba(28, 26, 110, 0.85), 0 2px 5px rgba(28, 26, 110, 0.35);
+  }
+  .btn-glass {
+    color: var(--ink); background: rgba(34, 38, 122, 0.36);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 1px 0 rgba(255,255,255,.34) inset, 0 0 0 1px rgba(255,255,255,.26), 0 12px 26px -10px rgba(var(--shade), 0.6);
+  }
+  .meta {
+    position: absolute; z-index: 5; left: 0; right: 0; top: 542px; text-align: center; font-size: 14.5px; font-weight: 500; letter-spacing: .002em; color: var(--ink);
+    text-shadow: 0 1px 2px rgba(var(--shade), 0.4), 0 2px 16px rgba(var(--shade), 0.55);
+  }
+  .meta a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .meta .dot { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .7; margin: 0 10px; vertical-align: middle; }
+
+  /* ---------- the app window, in glass ---------- */
+  .win {
+    position: absolute; z-index: 4; left: 240px; top: 640px; width: 1120px; height: 523px; border-radius: 15px; overflow: hidden;
+    background: rgba(250, 249, 255, 0.10);
+    -webkit-backdrop-filter: blur(26px) saturate(1.35) brightness(1.06); backdrop-filter: blur(26px) saturate(1.35) brightness(1.06);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38), 0 0 0 1.5px rgba(30, 28, 100, 0.10), 0 40px 80px -20px rgba(20, 22, 90, 0.55), 0 12px 30px -10px rgba(20, 22, 90, 0.35);
+  }
+  .win img { display: block; width: 1120px; height: auto; }
+  .win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 1px 0 rgba(255,255,255,.75) inset, 0 0 0 1px rgba(255,255,255,.22) inset; }
+
+  /* ---------- the wren ---------- */
+  .bird { position: absolute; z-index: 7; width: 62px; height: auto; left: 1064px; top: 547px; filter: drop-shadow(0 6px 5px rgba(20, 22, 80, 0.28)); }
+
+  /* ---------- keys + the dictation pill (the pill is rebuilt from the app's popup.css) ---------- */
+  .demo { position: absolute; z-index: 8; left: 0; right: 0; top: 613px; height: 54px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .keys { display: flex; gap: 6px; }
+  .key {
+    position: relative; height: 54px; border-radius: 10px; color: #f1effa;
+    background: linear-gradient(180deg, #25232d 0%, #19181f 60%, #141319 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.35),
+      0 0 0 1px rgba(8, 7, 20, 0.55), 0 1px 2px rgba(0,0,0,.3), 0 12px 24px -8px rgba(10, 10, 40, 0.6);
+  }
+  .key.fn { width: 56px; }
+  .key.ctl { width: 92px; }
+  .key span { position: absolute; font-size: 12.5px; font-weight: 500; line-height: 1; letter-spacing: .005em; }
+  .key.fn span { right: 9px; top: 9px; }
+  .key.ctl span { right: 9px; bottom: 9px; }
+  .key svg { position: absolute; color: #f1effa; }
+  .key.fn svg { left: 8px; bottom: 8px; width: 14px; height: 14px; }
+  .key.ctl svg { right: 10px; top: 10px; width: 11px; height: 11px; }
+  .key i { position: absolute; left: 9px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--lavender); }
+  .pill {
+    position: relative; height: 54px; width: 172px; border-radius: 999px; background: #141319; color: #edecf1;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.11), 0 0 0 1px rgba(8, 7, 20, 0.35), 0 1px 2px rgba(0,0,0,.3), 0 14px 28px -8px rgba(10, 10, 40, 0.6);
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .pill svg { width: 22px; height: 22px; color: var(--lavender); flex: none; }
+  .bars { display: inline-flex; align-items: center; gap: 4px; height: 28px; }
+  .bars i { display: block; width: 4px; border-radius: 2px; background: rgba(240, 237, 255, 0.92); }
+
+  /* ---------- wall labels, as beside a painting in a gallery ---------- */
+  .label {
+    position: absolute; z-index: 5; bottom: 38px; width: 160px; padding: 10px 12px 11px; border-radius: 2px;
+    background: #f9f5ec; color: #2b2732; font-size: 11px; line-height: 1.4; font-weight: 400; letter-spacing: .003em;
+    box-shadow: 0 1px 0 #fff inset, 0 1px 1.5px rgba(50, 20, 40, .35), 0 12px 22px -10px rgba(50, 20, 40, .55);
+  }
+  .label.l { left: 56px; }
+  .label.r { right: 56px; }
+  .label b { display: block; font-weight: 600; font-size: 11.5px; color: #17151c; }
+  .label em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; line-height: 1.2; letter-spacing: 0; margin: 2px 0 4px; color: #17151c; }
+  .label span { color: #6a6572; }
+
+  /* ---------- grain ---------- */
+  .grain { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: .16; mix-blend-mode: soft-light; }
+
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="painting" id="painting" src="assets/monet.jpg" alt="Claude Monet, Poppy Field (Giverny), 1890 to 1891">
+
+  <header class="nav">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs>
+          <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5ad0"/><stop offset="1" stop-color="#36358f"/></linearGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="cut"><rect width="64" height="64" fill="#fff"/><circle cx="45.6" cy="24.8" r="2.2" fill="#000"/></mask>
+        </defs>
+        <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#tile)"/>
+        <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#sheen)"/>
+        <g transform="translate(112 112) scale(12.5)" fill="#fff">
+          <g mask="url(#cut)">
+            <circle cx="30" cy="38" r="15.5"/><circle cx="42.5" cy="27" r="9.8"/>
+            <path d="M33 26 L42 17.5 L45 37 Z"/>
+            <path d="M51.2 23.4 Q 56 24.6 60 27.6 Q 55.6 28.2 51.2 29.4 Z"/>
+            <path d="M16.5 36 L7.8 15.2 A 3.9 3.9 0 0 1 14.6 11.8 L 27 29 Z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+          </g>
+          <path d="M18.5 38.5 Q 27 30.5 40.5 34.5 Q 33.5 46 18.5 38.5 Z" fill="#dedcff"/>
+          <path d="M26.5 52 L25 57.5 M34.5 52.5 L34.5 57.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+      Wren
+    </a>
+    <nav class="links">
+      <a href="#">How it works</a><a href="#">Meetings</a><a href="#">Privacy</a><a href="#">Changelog</a>
+    </nav>
+    <div class="nav-right">
+      <a href="https://github.com/Kamo2323/wren">GitHub<svg class="arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      <a class="get" href="#">Download</a>
+    </div>
+  </header>
+
+  <h1 id="h1"><span id="w1">Speak</span><span class="gap"></span><i id="w2">freely.</i></h1>
+  <img class="poplar" id="poplar" src="assets/monet-poplar.png" alt="">
+
+  <p class="sub">Free, open-source dictation for Mac and Windows. Hold two keys, talk, and your words land wherever your cursor is. Your voice never leaves your computer.</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="#">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.2 8 9 11.8 12.8 8M3 15h12"/></svg>
+      Download for macOS
+    </a>
+    <a class="btn btn-glass" href="#">Download for Windows</a>
+  </div>
+  <div class="meta">$0, MIT licence<span class="dot"></span><a href="https://github.com/Kamo2323/wren">Read the source on GitHub</a></div>
+
+  <div class="win"><img id="app" src="assets/app-home-light-glass.png" alt="The Wren home window"></div>
+  <img class="bird" src="assets/wren-audubon.png" alt="A Carolina wren, singing, from Audubon's Birds of America">
+
+  <div class="demo" aria-label="Hold fn and Control, then speak">
+    <div class="keys">
+      <div class="key fn"><i></i><span>fn</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="7" cy="7" r="5.6"/><ellipse cx="7" cy="7" rx="2.5" ry="5.6"/><path d="M1.4 7h11.2"/></svg></div>
+      <div class="key ctl"><i></i><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5.5 3 9 6.5"/></svg><span>control</span></div>
+    </div>
+    <div class="pill">
+      <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <circle cx="30" cy="38" r="15.5"/><circle cx="42.5" cy="27" r="9.8"/>
+        <path d="M33 26 L42 17.5 L45 37 Z"/>
+        <path d="M51.2 23.4 Q 56 24.6 60 27.6 Q 55.6 28.2 51.2 29.4 Z"/>
+        <path d="M16.5 36 L7.8 15.2 A 3.9 3.9 0 0 1 14.6 11.8 L 27 29 Z"/>
+        <path d="M26.5 52 L25 57.5 M34.5 52.5 L34.5 57.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="bars"><i style="height:5px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:17px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:5px"></i></span>
+    </div>
+  </div>
+
+  <div class="label l"><b>Claude Monet</b><em>Poppy Field (Giverny)</em><span>1890–91, oil on canvas.<br>The Art Institute of Chicago.</span></div>
+  <div class="label r"><b>John James Audubon</b><em>Great Carolina Wren</em><span>From The Birds of America, 1827–38. Plate 78.</span></div>
+
+  <svg class="grain" width="1600" height="1000" aria-hidden="true">
+    <filter id="n" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+</div>
+
+<script>
+  // Stand the poplar exactly in the headline's word space, whatever the font metrics turn out to be.
+  document.fonts.ready.then(() => {
+    const AXIS = 0.5838, PW = 1904;   // the poplar's centre line as a share of the painting's width
+    const a = document.getElementById("w1").getBoundingClientRect(), b = document.getElementById("w2").getBoundingClientRect();
+    const px = Math.max(1600 - PW, Math.min(0, (a.right + b.left) / 2 - AXIS * PW));
+    document.documentElement.style.setProperty("--px", px + "px");
+  });
+</script>
+</body>
+</html>

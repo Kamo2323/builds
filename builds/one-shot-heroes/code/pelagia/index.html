@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pelagia | Research that reads the deep</title>
+<meta name="viewport" content="width=1600">
+<style>
+/* Sentient and Switzer by Indian Type Foundry. The licence does not allow sharing the font files here, so they load from Fontshare. */
+@import url("https://api.fontshare.com/v2/css?f[]=sentient@200,201,300,301,400,401&f[]=switzer@400,500,600&display=block");
+
+:root{
+  --field:#427458;
+  --field-deep:#2C5641;
+  --bone:#F0F1E8;
+  --bone-2:#D9E3D8;
+  --ink:#0F2219;
+  --ink-2:#44564C;
+  --ink-3:#5F6E66;
+  --paper:#F4F4EF;
+  --paper-2:#EAECE4;
+  --rule:#DCE0D7;
+  --cite:#2F6A4B;
+  --cite-tint:#DDEBDF;
+  --mark:#CFE5D2;
+  --s:0.21; /* css px per plate px for fig. 4 */
+  --ty:-124px; /* top of the fig. 4 cut-out */
+  --grade:contrast(1.12) saturate(1.06) brightness(.97);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1600px;height:1000px;overflow:hidden}
+body{
+  position:relative;
+  background:var(--field);
+  color:var(--bone);
+  font-family:'Switzer',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01";
+}
+::selection{background:var(--mark);color:var(--ink)}
+
+/* ---------- plate ---------- */
+.plate{position:absolute;inset:0;pointer-events:none}
+.plate.back{
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.34) 0,rgba(0,0,0,.6) 52px,#000 112px,#000 522px,transparent 584px);
+          mask-image:linear-gradient(to bottom,rgba(0,0,0,.34) 0,rgba(0,0,0,.6) 52px,#000 112px,#000 522px,transparent 584px);
+}
+.plate img{position:absolute;display:block;max-width:none}
+/* fig. 4 box in plate px: 620,2390 → 5270,5740. Anchor: x 2945 → 800, y 3300 → -40 */
+.fig4{
+  width:calc(4635px * var(--s));height:calc(3370px * var(--s));
+  left:calc(800px - 2325px * var(--s));
+  top:var(--ty);
+}
+.plate.front{z-index:3;-webkit-mask-image:linear-gradient(to bottom,#000 522px,transparent 584px);mask-image:linear-gradient(to bottom,#000 522px,transparent 584px)}
+
+.figno{position:absolute;font-family:'Sentient';font-style:italic;font-weight:300;font-size:17px;color:rgba(240,241,232,.8);font-variant-numeric:oldstyle-nums;z-index:2}
+
+.depth{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 80% at 50% 38%,rgba(8,34,22,0) 55%,rgba(8,34,22,.28) 100%),linear-gradient(to bottom,rgba(8,34,22,0) 55%,rgba(8,34,22,.26) 100%)}
+.ground{position:absolute;inset:0;z-index:0;background:url(assets/ground.jpg) 0 0/1600px 1000px no-repeat}
+.ground,.plate img{filter:var(--grade)}
+.plate.front img{filter:var(--grade) drop-shadow(0 5px 7px rgba(8,34,22,.42))}
+.plate.back{z-index:1}
+.plate.discs{z-index:1}
+
+/* ---------- nav ---------- */
+nav{position:absolute;z-index:5;top:26px;left:44px;right:44px;height:44px;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:11px;color:var(--bone);text-decoration:none}
+.brand svg{width:26px;height:26px}
+.brand span{font-family:'Sentient';font-weight:400;font-size:24px;letter-spacing:-.015em;line-height:1}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:34px;font-size:14.5px;letter-spacing:-.005em}
+.links a{color:rgba(244,245,238,.95);text-decoration:none;text-shadow:0 0 2px rgba(8,34,22,.5),0 1px 14px rgba(8,34,22,.7)}
+nav::before{content:"";position:absolute;left:50%;top:-40px;width:760px;height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(10,38,25,.42),rgba(10,38,25,0));pointer-events:none}
+.right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
+.right a{color:rgba(240,241,232,.86);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:9px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn.sm{height:38px;padding:0 15px;background:var(--bone);color:var(--ink)!important;font-size:14px}
+
+/* ---------- hero copy ---------- */
+h1{
+  position:absolute;z-index:2;left:0;right:0;top:var(--h1-top,330px);margin:0;
+  text-align:center;font-family:'Sentient';font-weight:200;font-size:206px;line-height:1;
+  letter-spacing:-.04em;color:var(--bone);white-space:nowrap;
+  text-shadow:0 1px 2px rgba(12,40,26,.18),0 6px 40px rgba(12,40,26,.42);
+}
+h1 i{font-style:italic;letter-spacing:-.035em}
+.lede{position:absolute;z-index:4;left:0;right:0;top:572px;margin:0 auto;width:650px;text-align:center;font-size:19.5px;line-height:1.5;color:rgba(244,245,238,.97);letter-spacing:-.005em}
+.ctas{position:absolute;z-index:4;left:0;right:0;top:648px;display:flex;justify-content:center;gap:12px}
+.btn.lg{height:50px;padding:0 22px;font-size:16px}
+.btn.primary{background:var(--bone);color:var(--ink);box-shadow:0 10px 24px -12px rgba(5,25,15,.6)}
+.btn.primary svg{width:16px;height:16px}
+.btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px rgba(240,241,232,.34)}
+
+/* ---------- product panel ---------- */
+.app{
+  position:absolute;z-index:4;left:250px;width:1100px;top:744px;height:430px;
+  background:var(--paper);border-radius:14px;color:var(--ink);overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 50px 90px -30px rgba(6,26,16,.65),0 18px 36px -18px rgba(6,26,16,.45);
+}
+.bar{height:46px;display:flex;align-items:center;padding:8px 16px 8px 18px;border-bottom:1px solid var(--rule);background:var(--paper-2);font-size:13px;color:var(--ink-2)}
+.crumb{display:flex;align-items:center;gap:9px}
+.crumb svg{width:17px;height:17px;color:var(--ink)}
+.crumb b{color:var(--ink);font-weight:500}
+.crumb .sep{color:#AEB8B0}
+.steps{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:12.5px}
+.step{display:flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;color:var(--ink-2)}
+.step svg{width:13px;height:13px;color:var(--cite)}
+.step.on{background:var(--ink);color:var(--paper)}
+.step.on i{width:6px;height:6px;border-radius:50%;background:#9FD3AE;box-shadow:0 0 0 3px rgba(159,211,174,.25)}
+.step.off{color:var(--ink-3)}
+.step.off i{width:6px;height:6px;border-radius:50%;border:1px solid #AEB8B0}
+.dash{width:12px;height:1px;background:#C3CBC4}
+.barR{margin-left:auto;display:flex;align-items:center;gap:12px}
+.stat{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+.av{display:flex}
+.av span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;box-shadow:0 0 0 2px var(--paper-2)}
+.av span+span{margin-left:-4px}
+.av span:first-child{position:relative;z-index:1}
+.share{height:28px;padding:0 11px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.04);display:flex;align-items:center;color:var(--ink);font-weight:500}
+
+.body{display:grid;grid-template-columns:1fr 372px;height:calc(100% - 46px)}
+.doc{padding:16px 40px 0 44px;position:relative}
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);letter-spacing:.005em}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:#B5BFB8}
+.doc h2{font-family:'Sentient';font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+.doc p{font-family:'Sentient';font-weight:400;font-size:15.6px;line-height:1.62;margin:0;color:#24362C;letter-spacing:-.003em}
+.c{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin:0 1px;border-radius:5px;background:var(--cite-tint);color:var(--cite);font-family:'Sentient';font-size:12px;font-weight:400;line-height:1;vertical-align:2px;font-variant-numeric:lining-nums tabular-nums}
+.c.on{background:var(--cite);color:#fff;box-shadow:0 0 0 3px rgba(47,106,75,.16)}
+.hl{background:linear-gradient(to top,var(--mark) 0,var(--mark) 88%,transparent 88%);border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.caret{display:inline-block;width:2px;height:19px;background:var(--cite);vertical-align:-4px;margin-left:2px}
+.writing{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-family:'Switzer';font-size:12px;color:var(--cite);vertical-align:1px}
+.writing i{width:5px;height:5px;border-radius:50%;background:var(--cite)}
+
+.src{border-left:1px solid var(--rule);background:#F8F8F4;padding:18px 18px 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sh b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.sh span{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.card{border-radius:10px;padding:11px 12px 12px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);margin-bottom:8px;display:grid;grid-template-columns:22px 1fr;column-gap:9px}
+.card .n{width:20px;height:20px;border-radius:6px;background:var(--cite-tint);color:var(--cite);font-family:'Sentient';font-size:12.5px;font-weight:400;line-height:1;display:grid;place-items:center;font-variant-numeric:lining-nums tabular-nums}
+.card.on{box-shadow:inset 0 0 0 1.5px var(--cite),0 8px 22px -14px rgba(20,60,40,.45)}
+.card.on .n{background:var(--cite);color:#fff}
+.card .t{font-family:'Sentient';font-size:14px;line-height:1.3;color:var(--ink);letter-spacing:-.005em}
+.card .by{font-size:12px;color:var(--ink-3);margin-top:4px;display:flex;gap:6px;align-items:center}
+.tag{font-size:11px;font-weight:500;letter-spacing:0;padding:1px 6px;border-radius:4px;background:var(--paper-2);color:var(--ink-2)}
+.quote{grid-column:2;margin-top:10px;padding:1px 0 1px 11px;border-left:2px solid #A9CDB2;font-family:'Sentient';font-size:13px;line-height:1.5;color:#2D3F35}
+.quote em{font-style:normal}
+.qmeta{grid-column:2;display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--ink-3)}
+.ok{display:flex;align-items:center;gap:5px;color:var(--cite);font-weight:600}
+.ok svg{width:13px;height:13px}
+
+/* ---------- label ---------- */
+.label{position:absolute;z-index:4;left:34px;bottom:34px;width:200px;padding:12px 14px 13px;background:#EFEDE3;color:#2A2B24;border-radius:3px;box-shadow:0 14px 30px -16px rgba(6,26,16,.6)}
+.label b{display:block;font-size:12px;font-weight:600;letter-spacing:.005em}
+.label i{display:block;font-family:'Sentient';font-style:italic;font-weight:400;font-size:16px;line-height:1.2;margin:4px 0 6px;color:#1F201A}
+.label span{display:block;font-size:11px;line-height:1.45;color:#55564C}
+.label em{font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="ground"></div>
+<div class="depth"></div>
+<!-- plate, behind the type -->
+<div class="plate back" aria-hidden="true">
+  <img class="fig4" src="assets/fig4.webp" alt="">
+</div>
+<div class="plate discs" aria-hidden="true">
+  <img src="assets/fig2.webp" alt="" style="width:calc(1730px*.25);height:calc(1730px*.25);left:calc(84px - 865px*.25);top:calc(930px - 865px*.25)">
+  <img src="assets/fig3.webp" alt="" style="width:calc(1660px*.25);height:calc(1730px*.25);left:calc(1516px - 830px*.25);top:calc(930px - 865px*.25)">
+</div>
+
+<nav>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M17.06 3.21A6.2 6.2 0 0 1 22.79 8.94A6.2 6.2 0 0 1 22.79 17.06A6.2 6.2 0 0 1 17.06 22.79A6.2 6.2 0 0 1 8.94 22.79A6.2 6.2 0 0 1 3.21 17.06A6.2 6.2 0 0 1 3.21 8.94A6.2 6.2 0 0 1 8.94 3.21A6.2 6.2 0 0 1 17.06 3.21Z"/><path d="M16.62 13.72A2.5 2.5 0 1 1 13.72 16.62M12.28 16.62A2.5 2.5 0 1 1 9.38 13.72M9.38 12.28A2.5 2.5 0 1 1 12.28 9.38M13.72 9.38A2.5 2.5 0 1 1 16.62 12.28" stroke-linecap="round"/>
+    </svg>
+    <span>Pelagia</span>
+  </a>
+  <div class="links"><a href="#">How it works</a><a href="#">Sample reports</a><a href="#">Security</a><a href="#">Pricing</a></div>
+  <div class="right"><a href="#">Sign in</a><a class="btn sm" href="#">Start a report</a></div>
+</nav>
+
+<h1>Read the <i>deep.</i></h1>
+
+<!-- plate, in front of the type: four crystal pendants pass over the letters -->
+<div class="plate front" aria-hidden="true">
+  <img class="fig4" src="assets/fig4-over.webp" alt="">
+</div>
+
+<p class="lede">Pelagia reads the papers, datasets and pages behind your question, then writes a report where every sentence links to the passage it came from.</p>
+<div class="ctas">
+  <a class="btn lg primary" href="#">Start a report
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </a>
+  <a class="btn lg ghost" href="#">Read a sample report</a>
+</div>
+
+<section class="app" aria-label="Pelagia report editor">
+  <div class="bar">
+    <div class="crumb">
+      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.06 3.21A6.2 6.2 0 0 1 22.79 8.94A6.2 6.2 0 0 1 22.79 17.06A6.2 6.2 0 0 1 17.06 22.79A6.2 6.2 0 0 1 8.94 22.79A6.2 6.2 0 0 1 3.21 17.06A6.2 6.2 0 0 1 3.21 8.94A6.2 6.2 0 0 1 8.94 3.21A6.2 6.2 0 0 1 17.06 3.21Z"/><path d="M16.62 13.72A2.5 2.5 0 1 1 13.72 16.62M12.28 16.62A2.5 2.5 0 1 1 9.38 13.72M9.38 12.28A2.5 2.5 0 1 1 12.28 9.38M13.72 9.38A2.5 2.5 0 1 1 16.62 12.28" stroke-linecap="round"/></svg>
+      <span>Reports</span><span class="sep">/</span><b>Jellyfish blooms, global trend</b>
+    </div>
+    <div class="steps">
+      <span class="step"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg>Plan</span><span class="dash"></span>
+      <span class="step"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg>Search</span><span class="dash"></span>
+      <span class="step"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg>Read</span><span class="dash"></span>
+      <span class="step on"><i></i>Write</span><span class="dash"></span>
+      <span class="step off"><i></i>Check</span>
+    </div>
+    <div class="barR">
+      <span class="stat"><b>212</b> read · <b>31</b> cited</span>
+      <span class="av"><span style="background:#3F6652">MK</span><span style="background:#7E6247">JO</span></span>
+      <span class="share">Share</span>
+    </div>
+  </div>
+  <div class="body">
+    <article class="doc">
+      <div class="meta"><span>Draft 3</span><span class="dot"></span><span>Section 1 of 4</span><span class="dot"></span><span>Updated just now</span></div>
+      <h2>Are jellyfish blooms increasing worldwide?</h2>
+      <p>The record points to a cycle more than a boom. Long-term station data show <span class="hl">a roughly 20-year oscillation</span>, whose rising phase in the 1990s fed the sense of a global surge<span class="c on">1</span>. Regionally the picture is mixed: of 45 Large Marine Ecosystems with usable records, 28 show increases since 1950, 3 show declines and 14 show no clear trend<span class="c">2</span>. Links to warming and overfishing are often stated more firmly than the data allow<span class="c">3</span><span class="caret"></span><span class="writing"><i></i>Writing</span></p>
+    </article>
+    <aside class="src">
+      <div class="sh"><b>Sources</b><span>3 in this section</span></div>
+      <div class="card on">
+        <span class="n">1</span>
+        <div><div class="t">Recurrent jellyfish blooms are a consequence of global oscillations</div>
+        <div class="by"><span class="tag">Paper</span>Condon et al. · PNAS · 2013</div></div>
+        <div class="quote">“…jellyfish populations undergo <em class="hl">worldwide oscillations with an approximate 20-y periodicity</em>…”</div>
+        <div class="qmeta"><span>Abstract · p. 1000</span><span class="ok"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg>Supports claim</span></div>
+      </div>
+      <div class="card">
+        <span class="n">2</span>
+        <div><div class="t">Increasing jellyfish populations: trends in Large Marine Ecosystems</div>
+        <div class="by"><span class="tag">Paper</span>Brotz et al. · Hydrobiologia · 2012</div></div>
+      </div>
+      <div class="card">
+        <span class="n">3</span>
+        <div><div class="t">Claims that anthropogenic stressors facilitate jellyfish blooms have been amplified beyond the available evidence</div>
+        <div class="by"><span class="tag">Review</span>Pitt et al. · Front. Mar. Sci. · 2018</div></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="label">
+  <b>Ernst Haeckel</b>
+  <i>Discomedusae (Pilema)</i>
+  <span>Plate 88 of <em>Kunstformen der Natur</em>, 1904. Lithograph by Adolf Giltsch. Library of Congress.</span>
+</div>
+
+</body>
+</html>

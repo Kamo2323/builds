@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rill: your back office, quietly handled</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(assets/HostGrotesk.woff2) format("woff2");font-weight:300 800;font-display:block}
+@font-face{font-family:"Geist Mono";src:url(assets/GeistMono.woff2) format("woff2");font-weight:100 900;font-display:block}
+
+:root{
+  --paper:#f7f3eb;
+  --ink:#15171a;
+  --ink-2:#4b4e52;
+  --ink-3:#66686b;
+  --hair:rgba(21,23,26,.1);
+  --verm:#d84a2c;
+  --sans:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden;background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+
+.hero{position:relative;width:1600px;height:1000px;overflow:hidden}
+#art{position:absolute;inset:0;width:1600px;height:1000px;display:block}
+
+/* nav */
+.nav{position:absolute;left:48px;right:48px;top:26px;height:44px;display:flex;align-items:center;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:24px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.brand svg{display:block}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:34px;font-size:15px;color:var(--ink-2);letter-spacing:-.005em}
+.links a{color:inherit;text-decoration:none}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:15px}
+.nav-r a{color:var(--ink-2);text-decoration:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 16px;border-radius:999px;background:#fff;color:var(--ink)!important;box-shadow:0 0 0 1px var(--hair),0 1px 2px rgba(21,23,26,.06),0 4px 12px -6px rgba(21,23,26,.12);font-weight:500}
+
+/* centre copy */
+.copy{position:absolute;left:0;right:0;top:132px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3}
+.pill{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 13px 0 4px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--hair);font-size:13.5px;color:var(--ink-2);letter-spacing:-.003em;text-decoration:none}
+.pill b{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:12px;letter-spacing:.01em}
+.pill i{font-style:normal;color:var(--ink-3)}
+h1{margin-top:26px;font-weight:450;font-size:98px;line-height:.98;letter-spacing:-.05em;color:var(--ink)}
+h1 span{display:block}
+.sub{margin-top:26px;max-width:640px;font-size:18px;line-height:1.5;color:var(--ink-2);letter-spacing:-.006em}
+.cta{margin-top:32px;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 27px;border-radius:999px;background:var(--ink);color:#f7f4ee;font-size:16px;font-weight:500;letter-spacing:-.01em;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 24px -10px rgba(21,23,26,.55),0 2px 4px rgba(21,23,26,.2)}
+
+/* run log */
+.log{position:absolute;right:48px;top:708px;width:484px;border-radius:16px;background:#fffdf9;box-shadow:0 0 0 1px rgba(21,23,26,.09),0 2px 4px rgba(21,23,26,.05),0 18px 40px -18px rgba(21,23,26,.3);z-index:3;overflow:hidden}
+.log-h{display:flex;align-items:center;gap:11px;padding:14px 16px 12px}
+.log-h svg{flex:none;display:block}
+.log-h .t{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.log-h .s{font-size:12.5px;color:var(--ink-3);margin-top:1px;white-space:nowrap}
+.status{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:#e9f1ea;color:#2a5e3f;font-size:12px;font-weight:500;white-space:nowrap}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#3c8a5a}
+.rows{border-top:1px solid var(--hair);padding:8px 0 10px}
+.row{display:grid;grid-template-columns:72px 74px 1fr;align-items:baseline;padding:5px 16px;font-size:13px;line-height:1.35;color:var(--ink-2);white-space:nowrap}
+.row .ts{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.row .tool{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.row em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* where the rill enters the run log */
+.port{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#c43d1f;box-shadow:0 0 0 3px #fffdf9,0 0 0 4px rgba(196,61,31,.25);z-index:4}
+
+/* colophon */
+.credit{position:absolute;left:48px;bottom:30px;width:320px;font-size:12px;line-height:1.45;color:var(--ink-2);z-index:3}
+.credit .a{color:var(--ink);font-weight:600}
+.credit .m{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:5px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<main class="hero">
+  <canvas id="art" width="1600" height="1000" aria-hidden="true"></canvas>
+
+  <nav class="nav">
+    <a class="brand" href="#" data-ko="box">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d84a2c"/><path d="M3.2 10.4c3-2.2 6-2.2 8.8 0s5.8 2.2 8.8 0M3.2 15.4c3-2.2 6-2.2 8.8 0s5.8 2.2 8.8 0" fill="none" stroke="#f7f3eb" stroke-width="1.9" stroke-linecap="round"/></svg>
+      rill
+    </a>
+    <div class="links" data-ko="box">
+      <a href="#">Agents</a><a href="#">How it works</a><a href="#">Integrations</a><a href="#">Customers</a><a href="#">Pricing</a>
+    </div>
+    <div class="nav-r" data-ko="box">
+      <a href="#">Sign in</a>
+      <a class="btn-ghost" href="#">Book a demo <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </nav>
+
+  <section class="copy">
+    <a class="pill" href="#" data-ko="box"><b>New</b>Disputes agent: chargebacks answered with evidence <i>→</i></a>
+    <h1 data-ko="text"><span>Your back office,</span><span>quietly handled.</span></h1>
+    <p class="sub" data-ko="lines">AI agents that close tickets, issue refunds and match invoices inside the tools you already use, and pass the odd case to a person.</p>
+    <a class="cta" href="#" data-ko="box">Try it on last week’s tickets <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <aside class="log" data-ko="box">
+    <div class="log-h">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#15171a"/><circle cx="12" cy="12" r="6.5" fill="#d84a2c"/><path d="M6.8 11c1.7-1.3 3.5-1.3 5.2 0s3.5 1.3 5.2 0M6.8 14c1.7-1.3 3.5-1.3 5.2 0s3.5 1.3 5.2 0" fill="none" stroke="#15171a" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div><div class="t">Refunds agent</div><div class="s">Ticket #48213 · “Charged twice for order 7731”</div></div>
+      <span class="status">Resolved in 12s</span>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="ts">09:41:02</span><span class="tool">helpdesk</span><span>Read the ticket from Hana Morrow</span></div>
+      <div class="row"><span class="ts">09:41:05</span><span class="tool">billing</span><span>Found two captures of <em>$86.40</em> on order 7731</span></div>
+      <div class="row"><span class="ts">09:41:08</span><span class="tool">policy</span><span>Duplicate charge under $250, no approval needed</span></div>
+      <div class="row"><span class="ts">09:41:11</span><span class="tool">billing</span><span>Refunded <em>$86.40</em> to the card ending 4417</span></div>
+      <div class="row"><span class="ts">09:41:13</span><span class="tool">helpdesk</span><span>Replied to Hana and closed the ticket</span></div>
+      <div class="row"><span class="ts">09:41:14</span><span class="tool">ledger</span><span>Booked to 4010 Refunds, matched <em>INV-2207</em></span></div>
+    </div>
+  </aside>
+  <span class="port" aria-hidden="true"></span>
+
+  <div class="credit" data-ko="box">
+    <div class="a">Fig. 1 &nbsp;Terraces at first light</div>
+    <div class="m" id="count">SET IN TYPE</div>
+  </div>
+</main>
+
+<script>
+(async () => {
+  const P = new URLSearchParams(location.search);
+  const W = 1600, H = 1000;
+  const CW = +(P.get("cw") || 6), CH = +(P.get("ch") || 9);
+  const COLS = Math.ceil(W / CW), ROWS = Math.ceil(H / CH);
+  const S = 6;
+  const FONT = "Geist Mono";
+  const FS = +(P.get("fs") || 9.5);
+  const SOURCES = {
+    terraces: { file: "assets/src-terraces.jpg", sky: 240 },
+    coast:    { file: "assets/src-coast.jpg",    sky: 236 },
+    golden:   { file: "assets/src-golden.jpg",   sky: 238 },
+    bold:     { file: "assets/src-bold.jpg",     sky: 245 },
+  };
+  const SRC = SOURCES[P.get("src") || "terraces"];
+  const SKYTOL = +(P.get("skytol") || 16);
+
+  const img = new Image();
+  img.src = SRC.file;
+  await img.decode();
+  const ART = { x: 0, y: 0, w: W, h: H };
+
+  await Promise.all([300, 400, 500, 600, 700, 800].map(w => document.fonts.load(`${w} ${FS}px "${FONT}"`, "0~·")));
+  await document.fonts.ready;
+
+  // ---- sample the scene onto the type grid
+  const sw = COLS * S, sh = ROWS * S;
+  const sc = document.createElement("canvas"); sc.width = sw; sc.height = sh;
+  const sx = sc.getContext("2d", { willReadFrequently: true });
+  sx.fillStyle = "#fcefdc"; sx.fillRect(0, 0, sw, sh);
+  sx.imageSmoothingQuality = "high";
+  sx.drawImage(img, ART.x * S / CW, ART.y * S / CH, ART.w * S / CW, ART.h * S / CH);
+  const px = sx.getImageData(0, 0, sw, sh).data;
+  // the sky colour, read from the top centre of the scene
+  const SKY = [0, 0, 0];
+  { let n = 0; for (let y = 2; y < sh * 0.12; y++) for (let x = sw * 0.4; x < sw * 0.6; x++) { const i = (y * sw + Math.floor(x)) * 4; SKY[0] += px[i]; SKY[1] += px[i+1]; SKY[2] += px[i+2]; n++; } SKY.forEach((v, j) => SKY[j] = v / n); }
+  const SKYL = 0.2126 * SKY[0] + 0.7152 * SKY[1] + 0.0722 * SKY[2];
+
+  // ---- knock-outs: set type pushes the typed landscape aside
+  const MS = 0.5;
+  const mc = document.createElement("canvas"); mc.width = W * MS; mc.height = H * MS;
+  const mx = mc.getContext("2d");
+  mx.scale(MS, MS);
+  mx.fillStyle = "#fff"; mx.strokeStyle = "#fff"; mx.lineJoin = "round";
+  const rr = (x, y, w, h, r) => { mx.beginPath(); mx.roundRect(x, y, w, h, r); mx.fill(); };
+  document.querySelectorAll("[data-ko]").forEach(el => {
+    const kind = el.dataset.ko;
+    if (kind === "box") {
+      const r = el.getBoundingClientRect(); const p = 12;
+      rr(r.left - p, r.top - p, r.width + 2*p, r.height + 2*p, 18);
+    } else if (kind === "lines") {
+      const range = document.createRange(); range.selectNodeContents(el);
+      for (const r of range.getClientRects()) rr(r.left - 12, r.top - 5, r.width + 24, r.height + 10, 10);
+    } else if (kind === "text") {
+      const cs = getComputedStyle(el);
+      mx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      mx.letterSpacing = cs.letterSpacing;
+      mx.lineWidth = +(P.get("klw") || 12);
+      el.querySelectorAll("span").forEach(s => {
+        const r = s.getBoundingClientRect();
+        const m = mx.measureText(s.textContent);
+        const left = r.left + (r.width - m.width) / 2;
+        const base = r.top + (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        mx.fillText(s.textContent, left, base);
+        mx.strokeText(s.textContent, left, base);
+      });
+    }
+  });
+  // ---- the rill: one line of typed work running down through the terraces into the run log
+  const RILL = (P.get("rill") || "-20,762 160,768 320,774 460,786 610,798 770,804 925,804 1035,797").split(" ").map(p => p.split(",").map(Number));
+  // the rill ends where the first step of the run log sits, at the card's edge
+  {
+    const lr = document.querySelector(".log").getBoundingClientRect();
+    const fr = document.querySelector(".row").getBoundingClientRect();
+    const end = [lr.left, fr.top + fr.height / 2];
+    RILL.push(end);
+    const port = document.querySelector(".port");
+    port.style.left = end[0] - 5 + "px"; port.style.top = end[1] - 5 + "px";
+  }
+  const rillPts = [];
+  {
+    const pts = [RILL[0], ...RILL, RILL[RILL.length - 1]];
+    for (let i = 1; i < pts.length - 2; i++) {
+      const [p0, p1, p2, p3] = [pts[i - 1], pts[i], pts[i + 1], pts[i + 2]];
+      for (let t = 0; t < 1; t += 0.02) {
+        const t2 = t * t, t3 = t2 * t;
+        const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        rillPts.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+      }
+    }
+    rillPts.push(RILL[RILL.length - 1]);
+  }
+  const RILLON = P.get("rillon") !== "0";
+  if (RILLON) {
+    mx.lineWidth = +(P.get("rw") || 13); mx.lineCap = "round";
+    mx.beginPath(); rillPts.forEach(([x, y], i) => i ? mx.lineTo(x, y) : mx.moveTo(x, y)); mx.stroke();
+  }
+  const mb = document.createElement("canvas"); mb.width = mc.width; mb.height = mc.height;
+  const mbx = mb.getContext("2d", { willReadFrequently: true });
+  mbx.filter = "blur(4px)"; mbx.drawImage(mc, 0, 0);
+  const mask = mbx.getImageData(0, 0, mb.width, mb.height).data;
+  const maskAt = (x, y) => {
+    const i = (Math.min(mb.height - 1, Math.max(0, Math.round(y * MS))) * mb.width + Math.min(mb.width - 1, Math.max(0, Math.round(x * MS)))) * 4;
+    return mask[i + 3] / 255;
+  };
+
+  // ---- materials: each gets its own characters and its own ink
+  const FAM = {
+    leaf:  (P.get("leaf") || "·:;+oO08@"),
+    water: (P.get("water") || "·-~~=="),
+    glow:  "·-~~==",
+    stone: (P.get("stone") || "·.:;+x#%"),
+    red:   "·xx##@@",
+  };
+  const PAPER = [247, 243, 235];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const INK = {
+    leaf:  (P.get("lk") || "9fbb84,4f7a45,1d4229").split(",").map(h => hex("#" + h)),
+    water: (P.get("wk") || "a9bccb,5f80a0,2a4560").split(",").map(h => hex("#" + h)),
+    glow:  ["#e2b28f", "#c9774f", "#93422a"].map(hex),
+    stone: (P.get("sk") || "c2b9aa,7a7369,2e2c2a").split(",").map(h => hex("#" + h)),
+    red:   ["#ec8a6c", "#d84a2c", "#9c2f1a"].map(hex),
+  };
+  const ramp3 = (st, t) => {
+    const [a, b, c] = st; const [p, q, u] = t < 0.5 ? [a, b, t / 0.5] : [b, c, (t - 0.5) / 0.5];
+    return p.map((v, i) => v + (q[i] - v) * u);
+  };
+  function family(r, g, b) {
+    const mx_ = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const s = mx_ ? (mx_ - mn) / mx_ : 0;
+    let h = 0;
+    if (mx_ !== mn) {
+      if (mx_ === r) h = ((g - b) / (mx_ - mn) + 6) % 6;
+      else if (mx_ === g) h = (b - r) / (mx_ - mn) + 2;
+      else h = (r - g) / (mx_ - mn) + 4;
+      h *= 60;
+    }
+    if ((h < 14 || h > 352) && s > 0.5 && mx_ > 110) return "red";
+    if (s > 0.12 && ((g > b + 4 && g >= r - 6) || (g > r + 8 && g >= b - 12))) return "leaf";
+    if ((h <= 50 || h >= 300) && s > 0.2) return "glow";
+    if (b > r + 3) return "water";
+    if (s < 0.14 && mx_ > 150) return "water";
+    return "stone";
+  }
+
+  // ---- read the scene cell by cell, then sharpen it like an engraver would
+  const N = ROWS * COLS;
+  const CR = new Float32Array(N), CG = new Float32Array(N), CB = new Float32Array(N), LUM = new Float32Array(N);
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    let R = 0, G = 0, B = 0;
+    for (let y = r * S; y < r * S + S; y++) for (let x = c * S; x < c * S + S; x++) {
+      const i = (y * sw + x) * 4; R += px[i]; G += px[i + 1]; B += px[i + 2];
+    }
+    const k = r * COLS + c, n = S * S;
+    CR[k] = R / n; CG[k] = G / n; CB[k] = B / n;
+    LUM[k] = 0.2126 * CR[k] + 0.7152 * CG[k] + 0.0722 * CB[k];
+  }
+  const RAD = +(P.get("rad") || 4);
+  const blur1 = (src, horiz) => {
+    const out = new Float32Array(N);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      let sum = 0, n = 0;
+      for (let d = -RAD; d <= RAD; d++) {
+        const rr_ = horiz ? r : r + d, cc = horiz ? c + d : c;
+        if (rr_ < 0 || rr_ >= ROWS || cc < 0 || cc >= COLS) continue;
+        sum += src[rr_ * COLS + cc]; n++;
+      }
+      out[r * COLS + c] = sum / n;
+    }
+    return out;
+  };
+  const LB = blur1(blur1(LUM, true), false);
+  const SHARP = +(P.get("sharp") || 1.5);
+  const AMT = +(P.get("amt") || 1);
+  const sorted = Float32Array.from(LUM).sort();
+  const LD = sorted[Math.floor(N * 0.015)];
+  const GAMMA = +(P.get("gamma") || 1.2);
+  const T0 = +(P.get("t0") || 0.12);
+  const DITH = +(P.get("dith") || 0.09);
+  const TMIN = +(P.get("tmin") || 0.06);
+  const WFLOOR = +(P.get("wfloor") || 0.42), WY0 = +(P.get("wy0") || 0.55), WY1 = +(P.get("wy1") || 0.75);
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const FS_W = (P.get("fw") || "0.3:300,0.6:400,1.1:500").split(",").map(v => v.split(":").map(Number));
+  const MODE = P.get("mode") || "ink";
+  const SATM = +(P.get("satm") || 1.25), LMUL = +(P.get("lmul") || 0.78), LMAX = +(P.get("lmax") || 0.92);
+  const rgb2hsl = (r, g, b) => {
+    r /= 255; g /= 255; b /= 255;
+    const mx_ = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx_ + mn) / 2;
+    if (mx_ === mn) return [0, 0, l];
+    const dd = mx_ - mn, s_ = l > 0.5 ? dd / (2 - mx_ - mn) : dd / (mx_ + mn);
+    let h = mx_ === r ? (g - b) / dd + (g < b ? 6 : 0) : mx_ === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+    return [h / 6, s_, l];
+  };
+  const hsl2rgb = (h, s_, l) => {
+    if (!s_) return [l * 255, l * 255, l * 255];
+    const q = l < 0.5 ? l * (1 + s_) : l + s_ - l * s_, p_ = 2 * l - q;
+    const f = t => { t = (t + 1) % 1; return t < 1/6 ? p_ + (q - p_) * 6 * t : t < 1/2 ? q : t < 2/3 ? p_ + (q - p_) * (2/3 - t) * 6 : p_; };
+    return [f(h + 1/3) * 255, f(h) * 255, f(h - 1/3) * 255];
+  };
+  // kasumi: long bands of morning mist laid across the sky, as in old landscape scrolls
+  const BANDS = (P.get("bands") || "190,470,262,24;1010,1440,346,22;0,300,190,18;1240,1600,176,20").split(";").filter(Boolean).map(b => b.split(",").map(Number));
+  const MISTMAX = +(P.get("mistmax") || 0.45), JIT = +(P.get("jit") || 160);
+  const MISTCH = P.get("mistch") || "·-~~=";
+  const MISTINK = (P.get("mk") || "c9cdc9,9eabb0,6f818c").split(",").map(h => hex("#" + h));
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const mistAt = (x, y, r, c) => {
+    let m = 0;
+    for (const [x0, x1, yc, hh] of BANDS) {
+      const j0 = (hash(r, x0) - 0.5) * JIT, j1 = (hash(r, x1) - 0.5) * JIT;
+      const dx = Math.max(x0 + j0 - x, 0, x - x1 - j1) / 3.2, dy = (y - yc);
+      const depth = 1 - Math.hypot(dx, dy) / hh;
+      if (depth > 0) m = Math.max(m, smooth(0, 0.75, depth));
+    }
+    if (m <= 0) return 0;
+    // the band is combed into streaks, a little uneven row to row
+    return m * (0.62 + 0.38 * hash(r, Math.floor(c / 9)));
+  };
+  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16 - .5);
+
+  const cv = document.getElementById("art");
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d");
+  g.scale(dpr, dpr);
+  g.textBaseline = "middle"; g.textAlign = "center";
+
+  let count = 0;
+  const used = new Set();
+  const batches = new Map();
+  const put = (font, color, item) => {
+    const key = font + "|" + color;
+    if (!batches.has(key)) batches.set(key, []);
+    batches.get(key).push(item);
+  };
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const k = r * COLS + c;
+      const cx = c * CW + CW / 2, cy = r * CH + CH / 2;
+      const ko = maskAt(cx, cy);
+      if (ko > 0.5) continue;
+      const fade = ko > 0.12 ? 1 - (ko - 0.12) / 0.38 : 1;
+      const dither = BAYER[(r % 4) * 4 + (c % 4)];
+      const R = CR[k], G = CG[k], B = CB[k];
+      if (Math.hypot(R - SKY[0], G - SKY[1], B - SKY[2]) < SKYTOL + dither * 10) {
+        // open sky: only the mist bands are drawn here
+        const m = mistAt(cx, cy, r, c);
+        const tm = m * MISTMAX + dither * DITH;
+        if (m <= 0 || tm < TMIN) continue;
+        const ch = MISTCH[Math.min(MISTCH.length - 1, Math.floor(tm * MISTCH.length / MISTMAX * 0.999))];
+        const ink = ramp3(MISTINK, Math.min(1, tm / MISTMAX)).map(v => Math.round(v / 4) * 4);
+        put(`${tm > MISTMAX * 0.7 ? 400 : 300} ${FS}px "${FONT}"`, `rgb(${ink.join(",")})`, [cx, cy, ch, fade]);
+        used.add("mist"); count++;
+        continue;
+      }
+      const fam = family(R, G, B);
+      // a softened tone plus the edges: flat fields go light, contours and shadows go dense
+      const d = Math.max(0, Math.min(1, AMT * (SKYL - 4 - LUM[k]) / (SKYL - LD) + SHARP * (LB[k] - LUM[k]) / (SKYL - LD)));
+      let t = Math.pow(Math.max(0, (d - T0) / (1 - T0)), GAMMA);
+      if (fam === "water") t = Math.max(t, WFLOOR * smooth(WY0, WY1, cy / H));
+      t = Math.min(0.999, t + dither * DITH);
+      if (t < TMIN) continue;
+      const ramp = FAM[fam];
+      const ch = ramp[Math.min(ramp.length - 1, Math.floor(t * ramp.length))];
+      const w = FS_W.find(([lim]) => t < lim)[1];
+      let ink;
+      if (MODE === "true") {
+        // the scene's own colour, deepened so a thin glyph still carries it
+        let [h, sat, l] = rgb2hsl(R, G, B);
+        sat = Math.min(1, sat * SATM); l = Math.max(0.06, Math.min(LMAX, l * LMUL));
+        ink = hsl2rgb(h, sat, l);
+      } else ink = ramp3(INK[fam], Math.min(1, t));
+      ink = ink.map(v => Math.max(0, Math.min(255, Math.round(v / 4) * 4)));
+      put(`${w} ${FS}px "${FONT}"`, `rgb(${ink.join(",")})`, [cx, cy, ch, fade]);
+      used.add(fam);
+      count++;
+    }
+  }
+  for (const [key, list] of batches) {
+    const [font, color] = key.split("|");
+    g.font = font; g.fillStyle = color;
+    for (const [x, y, ch, a] of list) { g.globalAlpha = a; g.fillText(ch, x, y); }
+  }
+  g.globalAlpha = 1;
+  if (RILLON) {
+    // the queue, oldest nearest the agent: work arrives at the run log one ticket at a time
+    const QUEUE = ["#48231 wrong size, wants an exchange", "INV-2213 to match", "#48227 cancel plan at renewal",
+      "dispute D-5524", "#48222 where is my parcel", "INV-2210 due Friday", "#48219 VAT invoice, please",
+      "#48216 refund for a late delivery", "INV-2208 to match", "#48213 charged twice for order 7731"];
+    const RFS = +(P.get("rfs") || 10.5);
+    g.font = `500 ${RFS}px "${FONT}"`;
+    g.fillStyle = P.get("rc") ? "#" + P.get("rc") : "#c43d1f";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    const L = [0]; for (let i = 1; i < rillPts.length; i++) L.push(L[i - 1] + Math.hypot(rillPts[i][0] - rillPts[i - 1][0], rillPts[i][1] - rillPts[i - 1][1]));
+    const total = L[L.length - 1] - 10;
+    const base = g.measureText("0").width + 0.6;
+    // the agent's end holds whole tickets; upstream the queue runs on out of frame
+    const slots = Math.floor(total / base);
+    let text = QUEUE[QUEUE.length - 1];
+    for (let i = QUEUE.length - 2; text.length < slots; i = (i + QUEUE.length - 1) % QUEUE.length) text = QUEUE[i] + "  ·  " + text;
+    text = text.slice(text.length - slots);
+    const adv = total / text.length;
+    let j = 0;
+    for (let k = 0; k < text.length; k++) {
+      const sPos = adv * (k + 0.5);
+      while (j < L.length - 2 && L[j + 1] < sPos) j++;
+      const u = (sPos - L[j]) / (L[j + 1] - L[j] || 1);
+      const [x0, y0] = rillPts[j], [x1, y1] = rillPts[j + 1];
+      const ch = text[k];
+      if (ch === " ") continue;
+      g.save(); g.translate(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u); g.rotate(Math.atan2(y1 - y0, x1 - x0));
+      g.fillText(ch, 0, 0); g.restore();
+    }
+  }
+  document.getElementById("count").textContent =
+    `${count.toLocaleString("en-US")} CHARACTERS · ${used.size} INKS · ${COLS} × ${ROWS} GRID`;
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

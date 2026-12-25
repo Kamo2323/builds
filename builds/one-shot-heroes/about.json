@@ -1,0 +1,81 @@
+{
+ "what": "Four landing pages. Pelagia and Rill are made-up companies, and the other two are for Wren, my dictation app.",
+ "made": "HTML, CSS, JavaScript, Python for the image work",
+ "parts": [
+  [
+   "pelagia",
+   "Pelagia",
+   [
+    "npx serve ."
+   ],
+   ""
+  ],
+  [
+   "rill",
+   "Rill",
+   [
+    "npx serve ."
+   ],
+   ""
+  ],
+  [
+   "wren-morning-light",
+   "Wren, morning light",
+   [
+    "npx serve ."
+   ],
+   "The full credits are in `CREDITS.md`."
+  ],
+  [
+   "wren-halftone",
+   "Wren, one-ink halftone",
+   [
+    "npx serve ."
+   ],
+   "The full credits are in `CREDITS.md`."
+  ]
+ ],
+ "needs": "A browser and any web server.",
+ "left": [
+  "The Sentient, Switzer and Boska font files. They load from Fontshare instead."
+ ],
+ "credits": [
+  [
+   "Kunstformen der Natur, plate 88, 1904, used in Pelagia",
+   "Ernst Haeckel, lithograph by Adolf Giltsch, Library of Congress",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/Kunstformen_der_Natur"
+  ],
+  [
+   "Poppy Field (Giverny), 1890 to 1891",
+   "Claude Monet, Art Institute of Chicago",
+   "Public domain",
+   "https://www.artic.edu/artworks/4783"
+  ],
+  [
+   "Great Carolina Wren, The Birds of America",
+   "John James Audubon",
+   "Public domain",
+   "https://commons.wikimedia.org/wiki/File:78_Great_Carolina_Wren.jpg"
+  ],
+  [
+   "Sentient, Switzer, Boska",
+   "Indian Type Foundry",
+   "ITF Free Font License",
+   "https://www.fontshare.com"
+  ],
+  [
+   "Geist, Geist Mono, Geist Pixel",
+   "Vercel, with basement.studio",
+   "SIL OFL 1.1",
+   "https://github.com/vercel/geist-font"
+  ],
+  [
+   "Host Grotesk",
+   "The Host Grotesk Project Authors",
+   "SIL OFL 1.1",
+   "https://github.com/Element-Type/HostGrotesk"
+  ]
+ ],
+ "extra": "The landscapes in `rill/assets` were made with an OpenAI image model. The original folders for the two Wren pages were deleted. I rebuilt them from the logs, and both pages match the posted pictures."
+}
