@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="sharp" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baryc: Laser downlinks for deep-space craft</title>
+<meta name="description" content="A 22 cm spacecraft laser terminal and ground photon array returning 240 Mbps across 1.4 billion km.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baryc: Laser downlinks for deep-space craft">
+<meta property="og:description" content="A 22 cm spacecraft laser terminal and ground photon array returning 240 Mbps across 1.4 billion km.">
+<meta property="og:image" content="hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#010102">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face {
+  font-family: "Hedvig Letters Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/hedvig-letters-serif-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hedvig Letters Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/hedvig-letters-serif-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --p-bg: #010102;
+  --bg: #010102;
+  --surface: #0b0b0d;
+  --p-surface: #0b0b0d;
+  --p-ink: #f3efe7;
+  --p-muted: #9e998f;
+  --p-accent: #c8b08a;
+  --p-accent-ink: #060608;
+  --p-action: #f3efe7;
+  --p-action-ink: #060608;
+  --action: #f3efe7;
+  --action-h: #e4dfd4;
+  --action-ink: #060608;
+  --p-inv-bg: #f3efe7;
+  --p-inv-surface: #e4dfd4;
+  --p-inv-ink: #060608;
+  --p-inv-muted: #58544d;
+  --p-inv-accent: #c8b08a;
+  --p-inv-accent-ink: #060608;
+  --p-inv-action: #060608;
+  --p-inv-action-ink: #f3efe7;
+  --g-main: #010102;
+  --g-alt: #0b0b0d;
+  --g-dark: #010102;
+  --ink: #f3efe7;
+  --muted: #9e998f;
+  --line: rgba(243, 239, 231, 0.11);
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.024em;
+  --display-tracking-xl: -0.028em;
+  --ly-scale: 1;
+}
+
+::selection {
+  background: rgba(200, 176, 138, 0.28);
+  color: #f3efe7;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #010102;
+  color: #f3efe7;
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Header bar: transparent over unified full-bleed CCD plate so y=72 has zero tonal seam */
+header.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav, 72px);
+  background: transparent;
+  border-bottom: 0;
+  z-index: 10;
+}
+
+header.nav::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(100% - 2 * var(--gut, 80px), 1280px);
+  height: 1px;
+  background: rgba(243, 239, 231, 0.09);
+}
+
+header.nav .nav__bar {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+header.nav .skip-link {
+  color: #f3efe7;
+  background: #010102;
+}
+
+header.nav .nav__toggle {
+  color: #f3efe7;
+  background: transparent;
+  border-color: rgba(243, 239, 231, 0.22);
+}
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3efe7;
+  text-decoration: none;
+  font-family: var(--font-text);
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  justify-self: start;
+}
+
+.baryc-mark {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+header.nav .nav__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-self: center;
+}
+
+header.nav .nav__link {
+  color: #a8a399;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color 180ms ease;
+}
+
+header.nav .nav__link:hover,
+header.nav .nav__link:focus-visible {
+  color: #f3efe7;
+}
+
+header.nav .nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-self: end;
+}
+
+header.nav .nav__actions .nav__link--cta {
+  color: #f3efe7;
+  font-weight: 500;
+}
+
+/* Hero stage */
+.hero.baryc-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 900px;
+  max-height: 900px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  display: block;
+}
+
+/* Unified full-bleed Cassini Saturn + dual-pass CCD grain layer at z-index 0 */
+.baryc-plate-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  background: #010102 url("assets/nb3/r3-saturn-1-backlit-wide-horizon.png") 48.95% 100% / 100% auto no-repeat;
+}
+
+/* Foreground typography on the 1280px .wrap */
+.hero.baryc-hero > .wrap {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 120px;
+  padding-bottom: 32px;
+}
+
+.hero.baryc-hero > .wrap > .baryc-head {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+  align-self: stretch;
+  margin-top: 0;
+}
+
+.baryc-title-col {
+  grid-column: 1 / span 7;
+}
+
+.baryc-title-col h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1.01;
+  letter-spacing: -0.026em;
+  color: #f3efe7;
+  hyphens: none;
+}
+
+/* Column 8..12 split line (x = 841..1360) top-aligned within 6px of H1 cap height */
+.baryc-copy-col {
+  grid-column: 8 / span 5;
+  padding-top: 6px;
+}
+
+.baryc-lead {
+  margin: 0 0 24px 0;
+  font-family: var(--font-text);
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.54;
+  letter-spacing: -0.008em;
+  color: #b8b3a9;
+  font-variant-numeric: tabular-nums;
+  max-width: 44ch;
+}
+
+.baryc-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.baryc-actions .btn.btn--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #f3efe7;
+  color: #060608;
+  font-family: var(--font-text);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.baryc-actions .btn.btn--primary:hover,
+.baryc-actions .btn.btn--primary:focus-visible {
+  background: #e4dfd4;
+  color: #060608;
+}
+
+.baryc-actions .btn.btn--primary .m-arrow {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  flex-shrink: 0;
+}
+
+.baryc-actions .btn.btn--primary .m-arrow .m-arrow__stem {
+  opacity: 1;
+  transform: none;
+}
+
+.baryc-actions .btn.btn--primary .m-arrow .m-arrow__head {
+  transform: none;
+}
+
+.baryc-spec-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ddd8ce;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+}
+
+.baryc-spec-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: rgba(243, 239, 231, 0.34);
+  transition: background-color 180ms ease;
+}
+
+.baryc-spec-link:hover::after,
+.baryc-spec-link:focus-visible::after {
+  background: rgba(243, 239, 231, 0.85);
+}
+
+/* Whisper-quiet optical specification footer line locked to the same x = 841..1360 split rail */
+.baryc-foot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+}
+
+.baryc-specs {
+  grid-column: 8 / span 5;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(243, 239, 231, 0.11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.004em;
+  color: #9e998f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.baryc-specs span[aria-hidden="true"] {
+  color: rgba(200, 176, 138, 0.55);
+}
+
+@media (max-width: 1023px) {
+  .hero.baryc-hero {
+    min-height: 100svh;
+    max-height: none;
+    height: auto;
+  }
+  header.nav .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  header.nav .nav__links {
+    display: none;
+  }
+  header.nav .nav__actions {
+    margin-left: auto;
+    gap: 16px;
+  }
+  .hero.baryc-hero > .wrap {
+    padding-top: 96px;
+    padding-bottom: 32px;
+    min-height: 100svh;
+  }
+  .hero.baryc-hero > .wrap > .baryc-head {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+  .baryc-title-col,
+  .baryc-copy-col,
+  .baryc-specs {
+    grid-column: 1 / -1;
+  }
+  .baryc-title-col h1 {
+    font-size: clamp(38px, 9.5vw, 58px);
+  }
+  .baryc-actions {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  .baryc-specs {
+    flex-wrap: wrap;
+    white-space: normal;
+    justify-content: flex-start;
+    gap: 8px 14px;
+  }
+}
+
+@media (max-width: 639px) {
+  .baryc-plate-canvas {
+    top: 76px;
+    height: calc(100% - 76px);
+  }
+  header.nav .nav__actions {
+    display: none;
+  }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- type: product (site-kind: tech)
+     deal: hero film (overridden to full-bleed backlit Cassini Saturn monument for cosmic scale), palette lunar-grey-bronze (deepened to optical vacuum #010102 with bone-ivory #f3efe7 and ring ochre #c8b08a), type plex (overridden to vault Hedvig Letters Serif + Geist), nav nav-cards, buttons pill, mark ring, moment counter-rolls (waived: hero-only image for an X post) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">
+      <svg class="baryc-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" stroke="#F3EFE7" stroke-width="1.45"/>
+        <ellipse cx="12" cy="12" rx="10.2" ry="3.2" transform="rotate(-18 12 12)" stroke="#C8B08A" stroke-width="1.25"/>
+      </svg>
+      <span>Baryc</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="#top">Terminals</a>
+      <a class="nav__link" href="#top">Receivers</a>
+      <a class="nav__link" href="#top">Missions</a>
+      <a class="nav__link" href="#top">Specs</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#top">Docs</a>
+      <a class="nav__link nav__link--cta" href="#top">Sign in</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero baryc-hero" data-enter aria-labelledby="hero-h">
+    <canvas id="saturn-plate" class="baryc-plate-canvas layer" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <div class="hero-text baryc-head">
+        <div class="baryc-title-col">
+          <h1 id="hero-h">Laser downlinks<br>for deep-space craft.</h1>
+        </div>
+        <div class="baryc-copy-col">
+          <p class="baryc-lead">A 22 cm spacecraft laser terminal and ground photon array returning 240 Mbps across 1.4 billion km.</p>
+          <div class="btn-row baryc-actions">
+            <a class="btn btn--primary" href="#top">Request a link budget<svg class="m-arrow" viewBox="0 0 13 13" aria-hidden="true"><path class="m-arrow__stem" d="M2 6.5h8.5"/><path class="m-arrow__head" d="M7 3 10.5 6.5 7 10"/></svg></a>
+            <a class="baryc-spec-link" href="#top">Read flight spec</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="baryc-foot">
+        <p class="baryc-specs">
+          <span>1550 nm optical carrier</span>
+          <span aria-hidden="true">/</span>
+          <span>240 Mbps at 9.5 AU</span>
+          <span aria-hidden="true">/</span>
+          <span>22 cm flight aperture</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function compositeCassiniPlate() {
+  const canvas = document.getElementById('saturn-plate');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  const img = new Image();
+  img.decoding = 'sync';
+  img.src = 'assets/nb3/r3-saturn-1-backlit-wide-horizon.png';
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(1, canvas.clientWidth);
+    const cssH = Math.max(1, canvas.clientHeight);
+    const w = Math.round(cssW * dpr);
+    const h = Math.round(cssH * dpr);
+    canvas.width = w;
+    canvas.height = h;
+
+    // 1. Pure exposure-true vacuum base across entire 2880x1800 plate
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.filter = 'none';
+    ctx.fillStyle = '#010102';
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Draw raw 2720x1530 Cassini Saturn plate with symmetric left/right ring-tip margins
+    if (img.naturalWidth > 0) {
+      const aspect = img.naturalHeight / img.naturalWidth;
+      const drawW = cssW < 640 ? w * 1.48 : w * 1.0;
+      const drawH = drawW * aspect;
+      // Optical center of Saturn ring ellipse in r3-saturn-1 sits at x=51.05%, so shift left by 1.05%
+      const drawX = (w - drawW) * 0.5 - drawW * 0.0105;
+      const drawY = h - drawH;
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = 'contrast(1.045) brightness(0.985) saturate(0.88)';
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    }
+
+    // Deterministic PRNG (mulberry32) for repeatable archival Cassini CCD grain
+    let seed = 0x5A7029C1;
+    function rand() {
+      seed |= 0;
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    const tileSize = 512;
+    const shotTile = document.createElement('canvas');
+    shotTile.width = tileSize;
+    shotTile.height = tileSize;
+    const stctx = shotTile.getContext('2d');
+    const simg = stctx.createImageData(tileSize, tileSize);
+    const sd = simg.data;
+
+    const darkTile = document.createElement('canvas');
+    darkTile.width = tileSize;
+    darkTile.height = tileSize;
+    const dtctx = darkTile.getContext('2d');
+    const dimg = dtctx.createImageData(tileSize, tileSize);
+    const dd = dimg.data;
+
+    for (let i = 0; i < dd.length; i += 4) {
+      // Midtone/highlight photon shot noise (centered at 128 for soft-light)
+      const g2 = (rand() + rand() + rand()) / 3 - 0.5;
+      const lum = Math.max(0, Math.min(255, Math.round(128 + g2 * 136)));
+      sd[i] = lum;
+      sd[i + 1] = lum;
+      sd[i + 2] = lum;
+      sd[i + 3] = 255;
+
+      // Dark-current read noise in the vacuum blacks (screen blend across full 0..1800 plate)
+      const g1 = (rand() + rand() + rand()) / 3;
+      const base = 1.2 + g1 * 9.8;
+      const micro = (rand() - 0.5) * 4.2;
+      let r = base + micro + 0.45;
+      let gr = base + micro + 0.15;
+      let b = base + micro - 0.25;
+      if (rand() > 0.99955) {
+        const s = 12 + rand() * 18;
+        r += s;
+        gr += s * 0.96;
+        b += s * 0.90;
+      }
+      dd[i] = Math.max(0, Math.min(255, Math.round(r)));
+      dd[i + 1] = Math.max(0, Math.min(255, Math.round(gr)));
+      dd[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
+      dd[i + 3] = 255;
+    }
+    stctx.putImageData(simg, 0, 0);
+    dtctx.putImageData(dimg, 0, 0);
+
+    function tilePass(src, compositeMode, alpha) {
+      ctx.save();
+      ctx.globalCompositeOperation = compositeMode;
+      ctx.globalAlpha = alpha;
+      for (let y = 0; y < h; y += tileSize) {
+        for (let x = 0; x < w; x += tileSize) {
+          const ox = Math.floor(rand() * 128);
+          const oy = Math.floor(rand() * 128);
+          ctx.drawImage(src, ox, oy, tileSize - ox, tileSize - oy, x, y, tileSize - ox, tileSize - oy);
+          if (ox > 0) ctx.drawImage(src, 0, oy, ox, tileSize - oy, x + (tileSize - ox), y, ox, tileSize - oy);
+          if (oy > 0) ctx.drawImage(src, ox, 0, tileSize - ox, oy, x, y + (tileSize - oy), tileSize - ox, oy);
+          if (ox > 0 && oy > 0) ctx.drawImage(src, 0, 0, ox, oy, x + (tileSize - ox), y + (tileSize - oy), ox, oy);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. Apply midtone photon shot grain and full-plate dark-current read noise
+    tilePass(shotTile, 'soft-light', 0.28);
+    tilePass(darkTile, 'screen', 1.0);
+    window.__barycGrainDone = true;
+  }
+
+  if (img.complete && img.naturalWidth > 0) {
+    draw();
+  } else {
+    img.addEventListener('load', draw, { once: true });
+    img.addEventListener('error', draw, { once: true });
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

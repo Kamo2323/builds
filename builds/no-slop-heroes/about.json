@@ -1,0 +1,55 @@
+{
+ "what": "Three landing page heroes for made-up companies called Bight, Tefra and Baryc.",
+ "made": "HTML, CSS, JavaScript, Nano Banana 3",
+ "parts": [
+  [
+   "hero-1",
+   "Bight",
+   [
+    "npx serve ."
+   ],
+   ""
+  ],
+  [
+   "hero-2",
+   "Tefra",
+   [
+    "npx serve ."
+   ],
+   "The image prompts are in `nb3-prompts.md`."
+  ],
+  [
+   "hero-4",
+   "Baryc",
+   [
+    "npx serve ."
+   ],
+   "The image prompts are in the three `nb3-prompts` files."
+  ]
+ ],
+ "needs": "A browser and any web server.",
+ "left": [
+  "The large image files the pages do not use."
+ ],
+ "credits": [
+  [
+   "Taste Skill kit files (`assets/system`, `assets/layout`, `assets/motion`, `assets/ui`)",
+   "Leonxlnx",
+   "MIT",
+   "https://github.com/Leonxlnx/taste-skill"
+  ],
+  [
+   "Geist",
+   "Vercel, with basement.studio",
+   "SIL OFL 1.1",
+   "https://github.com/vercel/geist-font"
+  ],
+  [
+   "Hedvig Letters Serif",
+   "The Hedvig Letters Project Authors",
+   "SIL OFL 1.1",
+   "https://fonts.google.com/specimen/Hedvig+Letters+Serif"
+  ]
+ ],
+ "extra": "The pictures were made with Nano Banana 3."
+}
