@@ -2,16 +2,16 @@
 
 [![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
 
-[![A still from A Year in One Take, head to head](still.jpg)](https://snooptyx.dev/builds#one-year-head-to-head)
+[![A still from A Year in One Take, head to head](still.jpg)](https://x.com/SnooptyX/status/2136831451580776819)
 
 Two orange coupes drive from cherry blossom to midnight fireworks through four seasons in one continuous shot each.
 
 | | |
 | --- | --- |
 | Model | Opus 5.6 vs GPT-6.3 Astra |
-| Published | 26 December 2026 |
+| Posted | 26 December 2026 |
 | Made with | Three.js, WebGL 2, Node.js, Python and FFmpeg |
-| Watch | [snooptyx.dev](https://snooptyx.dev/builds#one-year-head-to-head) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2136831451580776819) · [snooptyx.dev](https://snooptyx.dev/builds#one-year-head-to-head) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).

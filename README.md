@@ -17,7 +17,7 @@ Two orange coupes drive from cherry blossom to midnight fireworks through four s
 
 Opus 5.6 vs GPT-6.3 Astra, 26 December 2026
 
-[Code](builds/one-year-head-to-head/code) · [Prompt](builds/one-year-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#one-year-head-to-head)
+[Code](builds/one-year-head-to-head/code) · [Prompt](builds/one-year-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2136831451580776819)
 
 </td>
 </tr>
