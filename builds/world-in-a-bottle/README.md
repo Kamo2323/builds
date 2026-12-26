@@ -14,7 +14,7 @@ A storm, a ship and a lit harbour town inside a glass bottle on a desk. It loops
 | Watch | [Post on X](https://x.com/SnooptyX/status/2130458148544921681) · [snooptyx.dev](https://snooptyx.dev/builds#world-in-a-bottle) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

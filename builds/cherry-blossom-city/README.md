@@ -14,7 +14,7 @@ A flight over a Japanese city full of cherry trees, along the canal, through a t
 | Watch | [Post on X](https://x.com/SnooptyX/status/2134376317298810890) · [snooptyx.dev](https://snooptyx.dev/builds#cherry-blossom-city) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

@@ -14,7 +14,7 @@ A paper plane flies through a red sandstone canyon at sunrise. Two models got th
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131359895786254661) · [snooptyx.dev](https://snooptyx.dev/builds#paper-plane-head-to-head) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

@@ -15,7 +15,7 @@ A game that runs in the browser. On this planet the water falls up, so the ocean
 | Play it | https://playoverdeep.pages.dev |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

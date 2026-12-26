@@ -14,7 +14,7 @@ A crowd in white ponchos stands in a flooded street and looks at the ground whil
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131735943812161911) · [snooptyx.dev](https://snooptyx.dev/builds#eyes-down) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

@@ -14,7 +14,7 @@ A 50 second film about the day Vesuvius buried Pompeii, told through eight kitch
 | Watch | [Post on X](https://x.com/SnooptyX/status/2132218360209588662) · [snooptyx.dev](https://snooptyx.dev/builds#pompeii) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

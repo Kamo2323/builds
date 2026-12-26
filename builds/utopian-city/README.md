@@ -14,7 +14,7 @@ One unbroken flight through a city of the future, past floating rings of gardens
 | Watch | [Post on X](https://x.com/SnooptyX/status/2135760118788861957) · [snooptyx.dev](https://snooptyx.dev/builds#utopian-city) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

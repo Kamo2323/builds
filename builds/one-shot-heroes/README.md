@@ -14,7 +14,7 @@ Four landing pages. Pelagia and Rill are made-up companies, and the other two ar
 | Watch | [Post on X](https://x.com/SnooptyX/status/2129995403630440697) · [snooptyx.dev](https://snooptyx.dev/builds#one-shot-heroes) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

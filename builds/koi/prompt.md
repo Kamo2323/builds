@@ -1,6 +1,5 @@
-okay in that case make whatever you want in the style of this post
-I want us to do the same but add a splash like some color into it. Make it something really insanely cool, visually just amazing, beating his out by like a hundred X. Visually impeccable. And I want you to just make it like visually like incredible or like impeccable. Could you maybe give me like three different Like video ideas in this style that you could make, and I'll pick one.
+# Koi to dragon: frame-by-frame animation in Python
 
-Firstly, analyze the post and the style of the post, and then give me like 10 more ideas. And needs to be visually stunning scroll stopping for this X post.
+Create a visually incredible, scroll-stopping frame-by-frame animated short drawn in Python, combining crisp graphic linework with bold splashes of colour. Aim 100x higher in visual craft, fluidity, and artistic impact than a typical procedural coding animation.
 
-now also make the koi fish idea visually incredible
+Start by exploring distinct animated short concepts if brainstorming, then build the koi piece: a vibrant koi fish swimming and leaping through an atmospheric city at night, transforming mid-motion into a dragon and arriving at a glowing noodle stall in one continuous take. Make every frame genuinely arresting.

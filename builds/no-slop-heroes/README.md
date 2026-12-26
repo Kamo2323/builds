@@ -14,7 +14,7 @@ Three landing page heroes for made-up companies called Bight, Tefra and Baryc.
 | Watch | [Post on X](https://x.com/SnooptyX/status/2130775925516280166) · [snooptyx.dev](https://snooptyx.dev/builds#no-slop-heroes) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

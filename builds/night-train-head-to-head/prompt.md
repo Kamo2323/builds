@@ -1,12 +1,8 @@
 ## Left
 
-Hey, I want you to come up with some sort of really really cool, insane visually Three.js build that we will make a video out of for one of my X posts. can you come up with some ideas
+Come up with a genuinely jaw-dropping, visually ambitious Three.js build designed to be rendered into a short film that shows off the upper limit of real-time 3D visual craft.
 
-I was thinking more ideas like this like builds yk train idea is also good tho, like something to show off your visual capabilities
-
-sure but strive for the most impressive visuals possible
-
-Make it 1000x better I dont like the smoke transition add incredbile sound effect using Lyria 4
+Build a surreal night train journey where every carriage opens into a completely different world — striving for the most impressive visuals possible and pushing 1000x further than a standard WebGL demo. Avoid cheap smoke transitions between carriages; use seamless spatial transitions instead, and pair the film with rich, immersive sound design and music.
 
 ## Right
 

@@ -14,7 +14,7 @@ A 57 second flight through a night train where every carriage opens into another
 | Watch | [Post on X](https://x.com/SnooptyX/status/2135148967407263746) · [snooptyx.dev](https://snooptyx.dev/builds#night-train) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

@@ -14,7 +14,7 @@ An 18 second canoe run down a river under cherry trees, seen from the canoe.
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131504616743522339) · [snooptyx.dev](https://snooptyx.dev/builds#river-run) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

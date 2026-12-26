@@ -15,7 +15,7 @@ The launch film for Wren, my free dictation app. Purple sand moves to a voice an
 | Get Wren | https://github.com/Kamo2323/wren |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

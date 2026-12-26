@@ -14,7 +14,7 @@ A frozen lake during an eclipse, with a lit city under the ice. The ice breaks a
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131818925520453697) · [snooptyx.dev](https://snooptyx.dev/builds#black-ice) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

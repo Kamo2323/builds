@@ -1,18 +1,18 @@
-# Build 3: night train in Three.js
+# Night train in Three.js
 
-The number one goal is to make this scroll stopping and visually incredible to look at. Be creative. Use any information, any resources you possibly can to get the best result possible. Try your hardest, and aim for a result a thousand times better than anything seen before.
+The number one goal is to make this scroll-stopping and visually incredible to look at. Be creative. Use any information and resources you can to get the best result possible. Try your hardest, and aim for a result a thousand times better than anything seen before.
 
-This is a new version of a film we've already made. Keep the same idea and the same timing, so it plays side by side with the earlier versions. Make the visuals far more impressive.
+Keep the exact pacing and timing below so the film can play cleanly side-by-side against other interpretations while pushing the visuals far higher.
 
 ## Before you build
 
-Send me in plain text what each part of the film will look like and how you'll push it further. Then stop and wait for my reply. I may approve it, change it, or ask for reference images of how it will look. Start building only after I approve.
+Send in plain text what each part of the film will look like and how you will push it further, then wait for approval before building.
 
 ## The brief
 
-Make me a short film in Three.js that looks so good people stop scrolling. Everything is made in code: no downloaded models, images, textures or video. The look, the designs and every creative choice are yours. Push it as far as you can, like a big studio film.
+Make a short film in Three.js that looks so good people stop scrolling. Everything is made in code: no downloaded models, images, textures or video. The look, the designs and every creative choice are yours. Push it as far as you can, like a big studio film.
 
-The film is one continuous camera shot with no cuts: an old steam train crossing a huge stone viaduct at night, with snow, a full moon and northern lights. The camera travels through the train, and every carriage is a different world. Keep to this timing so the film lines up with another version for a side-by-side:
+The film is one continuous camera shot with no cuts: an old steam train crossing a huge stone viaduct at night, with snow, a full moon and northern lights. The camera travels through the train, and every carriage is a different world. Keep to this timing:
 
 - 0:00 to 0:05.5. Low beside the track, the engine comes toward us and roars past at about 0:04.5.
 - 0:05.5 to 0:07.5. The camera races back along the first coach and flies in through an open window.
@@ -28,9 +28,7 @@ The camera moves from one carriage to the next through the doors between them, a
 
 Add music and sound effects that fit the picture. Render the finished film to an MP4: 1920x1080, 30 frames per second, 57.5 seconds.
 
-## Keeping the side by side fair
+## Rules
 
-- Don't look at earlier versions of this film, on this computer or online. Make your own.
-- "Everything is made in code" in the brief still applies, so download no models, images, textures or video.
-
-[...]
+- Build your own original version from scratch without referencing other implementations.
+- Everything must be made purely in code: download no models, images, textures or video.

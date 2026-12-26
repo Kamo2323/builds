@@ -14,7 +14,7 @@ My film EYES DOWN as a place you can walk around in, made in Unreal Engine. A gi
 | Watch | [Post on X](https://x.com/SnooptyX/status/2132126059902689391) · [snooptyx.dev](https://snooptyx.dev/builds#eyes-down-game) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

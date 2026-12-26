@@ -14,7 +14,7 @@ A porcelain samurai held together by gold. The film shatters and rebuilds him, a
 | Watch | [Post on X](https://x.com/SnooptyX/status/2131571169639924042) · [snooptyx.dev](https://snooptyx.dev/builds#kintsugi-ronin) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 

@@ -14,7 +14,7 @@ A flight through a Japanese city full of cherry trees, made by two models from t
 | Watch | [Post on X](https://x.com/SnooptyX/status/2135027254694686813) · [snooptyx.dev](https://snooptyx.dev/builds#cherry-blossom-head-to-head) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
-The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
+The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 
