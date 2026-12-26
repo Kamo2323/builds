@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/one-year-head-to-head"><img src="builds/one-year-head-to-head/still.jpg" width="320" alt="A Year in One Take, head to head"></a></td>
+<td>
+
+**[A Year in One Take, head to head](builds/one-year-head-to-head)**
+
+Two orange coupes drive from cherry blossom to midnight fireworks through four seasons in one continuous shot each.
+
+Opus 5.6 vs GPT-6.3 Astra, 26 December 2026
+
+[Code](builds/one-year-head-to-head/code) · [Prompt](builds/one-year-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#one-year-head-to-head)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/clockwork-christmas"><img src="builds/clockwork-christmas/still.jpg" width="320" alt="A Clockwork Christmas"></a></td>
 <td>
 

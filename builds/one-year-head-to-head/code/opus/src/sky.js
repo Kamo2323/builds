@@ -1,0 +1,10 @@
+import * as THREE from 'three';
+export const SKYN = 5, SW = 4096, SH = 1058;
+/** Photographed skies as one array texture, uploaded with their own mip levels. */
+export async function loadSkies(E, list = [0, 1, 2, 3, 4]) {
+  const gl = E.gl, t = new THREE.DataArrayTexture(null, SW, SH, SKYN); const levels = 13, tex = gl.createTexture(); E.r.state.bindTexture(gl.TEXTURE_2D_ARRAY, tex); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, gl.RGB9_E5, SW, SH, SKYN); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  const small = []; for (const i of list) { const b = new Uint32Array(await (await fetch(`assets/sky${i}.bin`)).arrayBuffer()); let w = SW, h = SH, o = 0; for (let l = 0; l < levels; l++) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, l, 0, 0, i, w, h, 1, gl.RGB, gl.UNSIGNED_INT_5_9_9_9_REV, b.subarray(o, o + w * h)); o += w * h; w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); } small[i] = new Float32Array(await (await fetch(`assets/sky${i}s.bin`)).arrayBuffer()); }
+  const A = gl.TEXTURE_2D_ARRAY; gl.texParameteri(A, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(A, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(A, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(A, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); E.r.state.unbindTexture(); const p = E.r.properties.get(t); p.__webglTexture = tex; p.__webglInit = true; E.U.tSky.value = t; E.small = small; return small;
+}
+/** Mean radiance around direction d of one sky, turned by rot (0..1). */
+export function skySample(s, d, rot, out) { let u = Math.atan2(d.x, -d.z) / 6.2831853 + rot; u = (u - Math.floor(u)) * 128; const v = Math.acos(Math.min(1, Math.max(0, d.y))) / Math.PI * 64; let r = 0, g = 0, b = 0, w = 0; for (let j = -2; j <= 2; j++) for (let i = -3; i <= 3; i++) { const y = Math.min(31, Math.max(0, Math.floor(v + j * 1.6))), x = ((Math.floor(u + i * 1.6 / Math.max(.15, Math.sin((y + .5) / 64 * Math.PI))) % 128) + 128) % 128, k = (y * 128 + x) * 3; r += s[k]; g += s[k + 1]; b += s[k + 2]; w++; } return out.set(r / w, g / w, b / w); }
