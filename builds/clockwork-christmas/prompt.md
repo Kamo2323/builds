@@ -1,25 +1,18 @@
 # Christmas clockwork film in Blender
 
-[...]
-
 ## The goal, above every other rule
 
-Make the most visually stunning thing you have ever made. Someone scrolling X on a phone must stop dead on the first frame. "Good" or "clean" counts as failure. Aim for 1000x better than the reference. His words: "make this exact style video but christmasy, make it visually the best thing ever", then "ultra realism but stunning".
+Make the most visually stunning thing you have ever made. Someone scrolling on a phone must stop dead on the first frame. Merely good or clean counts as failure. Aim 1000x higher than a standard miniature title sequence, delivering an unforgettable Christmas clockwork film with breathtaking ultra-realism on every frame.
 
-## The reference
+## The visual style
 
-[...]
-
-What makes it work, keep all of this:
 - One travelling camera with no visible cuts. Fast motion-blurred whips join the places.
-- One object ties it together. A pearl opens the film, rolls along a glowing gold road between places, and closes the film.
+- One travelling object ties the film together: it opens the film, rolls along a glowing gold road between places, and closes the film into a seamless loop.
 - Every place assembles itself from clockwork: flat inlaid discs, turning gears, wall panels that hinge up and lock, towers that telescope.
-- It looks like a real miniature shot with a macro lens at night. Gold, brass, copper, enamel, pearl. Pools of warm light against teal and near black, thousands of tiny lit windows melting into bokeh.
-- Small engraved serif place names with a thin ornament line. The end pulls out to the whole map as a medallion, then a title plaque, then back to the first object so it loops.
+- It looks like a real miniature shot with a macro lens at night: gold, brass, copper, enamel and pearl. Pools of warm light against teal and near black, thousands of tiny lit windows melting into bokeh.
+- Small engraved serif place names with a thin ornament line. The end pulls out to the whole map as a medallion, then a title plaque, then back to the opening object so it loops.
 
-[...]
-
-Take the style, not the content. None of its landmarks, emblem or layout. Nothing from the TV show whose titles inspired it: no logo, no astrolabe sun, no theme music or anything that sounds like it. No brands or known characters.
+Keep every design original: no brands, known characters, logos, astrolabe suns, or borrowed landmarks, emblems, layouts, or theme music from existing shows.
 
 ## The film: a clockwork map of Christmas
 
@@ -51,13 +44,9 @@ It must read as a photograph of a real, priceless mechanical model.
 - Rich colour: gold, ruby, emerald, ice blue and deep night blue. No grey mush and no crushed black.
 - People and reindeer are metal or carved clockwork figures, so nothing looks like a fake human.
 
-[...]
-
-## Assets and claims
+## Assets and rules
 
 - Blender and Python only. No video or image generators, no paid assets.
-- Outside assets must be CC0, such as Poly Haven. List every asset in `CREDITS.md`.
-- Everything is made by you, Opus 5.6. You may use up to 5 helpers on Opus 5.6, for example one per place, each in its own script with a shared materials file. Don't hand work to another model.
-- Music: your own instrumental arrangement of "Carol of the Bells", from Mykola Leontovych's 1916 choral piece, which I believe is in the public domain. Confirm that first, work from the original composition, and use no lyrics or anyone's recording. Celesta, low strings, sleigh bells and choir, building to the sleigh launch. Check the licence of any sample library. Sync gears, clicks, ice, train and bells to the picture. If it sounds cheap, simplify it.
-
-[...]
+- Outside assets must be CC0, such as Poly Haven. List every asset in CREDITS.md.
+- Build everything yourself. You may use up to 5 subagents, for example one per place, each in its own script with a shared materials file. Keep all work on the same model without handing work off to another model.
+- Music: create your own instrumental arrangement of Carol of the Bells, based on Mykola Leontovych's 1916 choral piece. Confirm its public-domain status first, work from the original composition, and use no lyrics or existing recordings. Use celesta, low strings, sleigh bells and choir, building to the sleigh launch. Check the licence of any sample library. Sync gears, clicks, ice, train and bells to the picture. If it sounds cheap, simplify it.

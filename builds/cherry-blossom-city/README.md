@@ -1,5 +1,7 @@
 # Cherry Blossom City
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from Cherry Blossom City](still.jpg)](https://x.com/SnooptyX/status/2134376317298810890)
 
 A flight over a Japanese city full of cherry trees, along the canal, through a tea house and up into a giant tree.
@@ -9,7 +11,8 @@ A flight over a Japanese city full of cherry trees, along the canal, through a t
 | Model | Sonnet Next, routed |
 | Posted | 19 December 2026 |
 | Made with | Blender, Python, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2134376317298810890) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2134376317298810890) · [snooptyx.dev](https://snooptyx.dev/builds#cherry-blossom-city) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -67,3 +70,8 @@ On another system, install Blender and the packages yourself, set `BLENDER`, and
 | [Yuji Syuku (font)](https://github.com/google/fonts/tree/main/ofl/yujisyuku) | The font project authors | SIL OFL 1.1 |
 | [Zen Maru Gothic (font)](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) | The font project authors | SIL OFL 1.1 |
 | [Dela Gothic One (font)](https://github.com/google/fonts/tree/main/ofl/delagothicone) | The font project authors | SIL OFL 1.1 |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

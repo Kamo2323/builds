@@ -1,5 +1,7 @@
 # World in a Bottle
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from World in a Bottle](still.jpg)](https://x.com/SnooptyX/status/2130458148544921681)
 
 A storm, a ship and a lit harbour town inside a glass bottle on a desk. It loops every 12 seconds.
@@ -9,7 +11,8 @@ A storm, a ship and a lit harbour town inside a glass bottle on a desk. It loops
 | Model | Fable 5.2, Opus 5.5 and Nano Banana 3 |
 | Posted | 9 December 2026 |
 | Made with | Three.js, Nano Banana 3, earshot, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2130458148544921681) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2130458148544921681) · [snooptyx.dev](https://snooptyx.dev/builds#world-in-a-bottle) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -37,3 +40,8 @@ Every texture was made with Nano Banana 3. The third line renders the loop.
 | --- | --- | --- |
 | [three.js](https://github.com/mrdoob/three.js) | three.js authors | MIT |
 | [earshot](https://github.com/Leonxlnx/earshot) | Leonxlnx | MIT |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

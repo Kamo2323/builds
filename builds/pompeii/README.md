@@ -1,5 +1,7 @@
 # Pompeii, AD 79
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from Pompeii, AD 79](still.jpg)](https://x.com/SnooptyX/status/2132218360209588662)
 
 A 50 second film about the day Vesuvius buried Pompeii, told through eight kitchen jars that were still standing nearly two thousand years later.
@@ -9,7 +11,8 @@ A 50 second film about the day Vesuvius buried Pompeii, told through eight kitch
 | Model | GPT-6.3 Astra and Sonnet 5.5 |
 | Posted | 13 December 2026 |
 | Made with | Blender, Python, ElevenLabs, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2132218360209588662) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2132218360209588662) · [snooptyx.dev](https://snooptyx.dev/builds#pompeii) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -55,3 +58,8 @@ Run the last two lines with the Python that comes with Blender. The original fol
 | [Old stone wall 02](https://polyhaven.com/a/old_stone_wall_02) | Poly Haven | CC0 |
 | [Stone wall 03](https://polyhaven.com/a/stone_wall_03) | Poly Haven | CC0 |
 | [Research article, Frontiers in Earth Science 12:1386960](https://doi.org/10.3389/feart.2024.1386960) | Sparice et al. 2024 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

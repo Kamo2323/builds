@@ -1,5 +1,7 @@
 # Snow globe, head to head
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from Snow globe, head to head](still.jpg)](https://x.com/SnooptyX/status/2134020977445216757)
 
 A glass snow globe on a desk at night, with a whole city inside it. Two models got the same prompt.
@@ -9,7 +11,8 @@ A glass snow globe on a desk at night, with a whole city inside it. Two models g
 | Model | Gemini 4 Neon vs Gemini Helium |
 | Posted | 18 December 2026 |
 | Made with | Three.js, Python, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2134020977445216757) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2134020977445216757) · [snooptyx.dev](https://snooptyx.dev/builds#snow-globe-head-to-head) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).
 
@@ -46,3 +49,8 @@ The picture and the sound are all made in code.
 | What | Who | Licence |
 | --- | --- | --- |
 | [three.js](https://github.com/mrdoob/three.js) | three.js authors | MIT |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

@@ -1,5 +1,7 @@
 # Exoplanet Valley
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from Exoplanet Valley](still.jpg)](https://x.com/SnooptyX/status/2131162978334785909)
 
 A 28 second flight through a valley on another planet, drawn live in the browser. The film also shows how the world is put together, layer by layer.
@@ -9,7 +11,8 @@ A 28 second flight through a valley on another planet, drawn live in the browser
 | Model | Gemini 4 Neon and Nano Banana 3 |
 | Posted | 11 December 2026 |
 | Made with | Three.js, Nano Banana 3, Lyria, earshot, Python |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2131162978334785909) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2131162978334785909) · [snooptyx.dev](https://snooptyx.dev/builds#valley) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).
 
@@ -40,3 +43,8 @@ This folder has the parts I can share. `make_layout.py` paints the map, `generat
 | [terrabanana](https://github.com/xikhar/terrabanana) | xikhar | No licence, not included here |
 | [shader-skills and glsl-studies, not included here](https://github.com/gokayfem/shader-skills) | gokayfem | MIT |
 | [earshot](https://github.com/Leonxlnx/earshot) | Leonxlnx | MIT |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

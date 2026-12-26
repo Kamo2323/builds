@@ -1,8 +1,10 @@
 # Builds
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 Everything I make with AI models and post on X, with the model, the prompt and the code. The newest build is at the top.
 
-I'm Maximilian Haskell, [@SnooptyX](https://x.com/SnooptyX) on X.
+I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@SnooptyX](https://x.com/SnooptyX) on X. If you find the prompts or code useful, click **★ Star** in the top right to follow new builds.
 
 <table>
 <tr>
@@ -380,3 +382,8 @@ Opus 5.5 and Fable 5.2, 7 December 2026
 ## Licence
 
 My code and prompts are under the [MIT licence](LICENSE). Fonts, sounds, scans and other things made by other people keep their own licences, and each folder lists them. Company names and logos belong to their owners.
+
+---
+
+> [!TIP]
+> Enjoying these builds? [Jump back to the top](https://github.com/Kamo2323/builds) and click **★ Star** to follow new releases.

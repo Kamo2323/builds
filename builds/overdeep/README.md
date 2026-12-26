@@ -1,5 +1,7 @@
 # OVERDEEP
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from OVERDEEP](still.jpg)](https://x.com/SnooptyX/status/2135407715656909009)
 
 A game that runs in the browser. On this planet the water falls up, so the ocean is the sky. You are the engineer who has to repair the machine that holds it there.
@@ -9,8 +11,9 @@ A game that runs in the browser. On this planet the water falls up, so the ocean
 | Model | Opus 5.6 |
 | Posted | 22 December 2026 |
 | Made with | Three.js, WebGPU, Blender, Rust, Python |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2135407715656909009) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2135407715656909009) · [snooptyx.dev](https://snooptyx.dev/builds#overdeep) |
 | Play it | https://playoverdeep.pages.dev |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -78,3 +81,8 @@ The game is in `code/app/src`. The scripts that made the creatures, the rifle, t
 | [meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer) | Arseny Kapoulkine | MIT |
 | [Krona One (font)](https://github.com/google/fonts/tree/main/ofl/kronaone) | The font project authors | SIL OFL 1.1 |
 | [Hanken Grotesk (font)](https://github.com/google/fonts/tree/main/ofl/hankengrotesk) | The font project authors | SIL OFL 1.1 |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

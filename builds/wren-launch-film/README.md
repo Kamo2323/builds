@@ -1,5 +1,7 @@
 # Wren launch film
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from Wren launch film](still.jpg)](https://x.com/SnooptyX/status/2131909537657680370)
 
 The launch film for Wren, my free dictation app. Purple sand moves to a voice and turns into words, a singing bird and the logo.
@@ -9,8 +11,9 @@ The launch film for Wren, my free dictation app. Purple sand moves to a voice an
 | Model | Sonnet Next, routed |
 | Posted | 13 December 2026 |
 | Made with | Python, OpenGL, ElevenLabs, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2131909537657680370) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2131909537657680370) · [snooptyx.dev](https://snooptyx.dev/builds#wren-launch-film) |
 | Get Wren | https://github.com/Kamo2323/wren |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -39,3 +42,8 @@ Every grain is a particle in `src/engine.py`, and `src/film.py` holds the whole 
 | What | Who | Licence |
 | --- | --- | --- |
 | [Inter](https://github.com/rsms/inter) | The Inter Project Authors | SIL OFL 1.1 |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.

@@ -1,5 +1,7 @@
 # EYES DOWN
 
+[![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
+
 [![A still from EYES DOWN](still.jpg)](https://x.com/SnooptyX/status/2131735943812161911)
 
 A crowd in white ponchos stands in a flooded street and looks at the ground while a giant eye searches it with a light. Then one person looks up.
@@ -9,7 +11,8 @@ A crowd in white ponchos stands in a flooded street and looks at the ground whil
 | Model | Sonnet Next, routed |
 | Posted | 12 December 2026 |
 | Made with | Blender, Python, Nano Banana, Lyria 3, earshot, FFmpeg |
-| Watch | [Post on X](https://x.com/SnooptyX/status/2131735943812161911) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2131735943812161911) · [snooptyx.dev](https://snooptyx.dev/builds#eyes-down) |
+| Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md). A line with [...] marks a part that is left out.
 
@@ -48,3 +51,8 @@ python scripts/encode.py
 | What | Who | Licence |
 | --- | --- | --- |
 | [earshot](https://github.com/Leonxlnx/earshot) | Leonxlnx | MIT |
+
+---
+
+> [!TIP]
+> Enjoyed this build? Open [Kamo2323/builds](https://github.com/Kamo2323/builds) and click **★ Star** in the top right — new builds, prompts and open-source code go to the top.
