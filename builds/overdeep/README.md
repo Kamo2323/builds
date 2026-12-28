@@ -12,7 +12,7 @@ A game that runs in the browser. On this planet the water falls up, so the ocean
 | Posted | 22 December 2026 |
 | Made with | Three.js, WebGPU, Blender, Rust, Python |
 | Watch | [Post on X](https://x.com/SnooptyX/status/2135407715656909009) · [snooptyx.dev](https://snooptyx.dev/builds#overdeep) |
-| Play it | https://playoverdeep.pages.dev |
+| Play it | https://snooptyx.dev/overdeep |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).

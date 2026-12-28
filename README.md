@@ -59,7 +59,7 @@ A game that runs in the browser. On this planet the water falls up, so the ocean
 
 Opus 5.6, 22 December 2026
 
-[Code](builds/overdeep/code) · [Prompt](builds/overdeep/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2135407715656909009) · [Play it](https://playoverdeep.pages.dev)
+[Code](builds/overdeep/code) · [Prompt](builds/overdeep/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2135407715656909009) · [Play it](https://snooptyx.dev/overdeep)
 
 </td>
 </tr>
