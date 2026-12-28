@@ -1,0 +1,24 @@
+// Small helpers for the map: repeatable random numbers, noise, flat polygons ([x, z] points). No Three.js in here, so Node and the browser share it.
+export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+export const mix = (a, b, t) => a + (b - a) * t;
+export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export const rng = seed => { let a = (typeof seed === 'string' ? hashText(seed) : seed) >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+export const hashText = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+const h2 = (x, y) => { let n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+export const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return mix(mix(h2(i, j), h2(i + 1, j), a), mix(h2(i, j + 1), h2(i + 1, j + 1), a), b); };
+
+export const area = p => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += p[j][0] * p[i][1] - p[i][0] * p[j][1]; return a / 2; };   // signed
+export const inside = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+export const box = p => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of p) { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); } return [a, b, c, d]; };
+export const segDist = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz || 1e-9, t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / l, 0, 1); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); };
+export const edgeDist = (p, x, z) => { let d = 1e9; for (let i = 0; i < p.length; i++) d = Math.min(d, segDist(x, z, p[i], p[(i + 1) % p.length])); return d; };
+export const polyDist = (p, x, z) => inside(p, x, z) ? 0 : edgeDist(p, x, z);
+export const cross = (a, b, c, d) => { const s = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); return s(a, b, c) * s(a, b, d) < 0 && s(c, d, a) * s(c, d, b) < 0; };
+export const selfCross = p => { const n = p.length; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; if (cross(p[i], p[(i + 1) % n], p[j], p[(j + 1) % n])) return [i, j]; } return null; };
+export const polyGap = (a, b) => { let d = 1e9; for (const p of a) d = Math.min(d, polyDist(b, p[0], p[1])); for (const p of b) d = Math.min(d, polyDist(a, p[0], p[1])); for (let i = 0; i < a.length && d; i++) for (let j = 0; j < b.length; j++) if (cross(a[i], a[(i + 1) % a.length], b[j], b[(j + 1) % b.length])) { d = 0; break; } return d; };
+// Moves every side inwards by d metres (d below 0: outwards).
+export const inset = (p, d) => { const n = p.length, s = Math.sign(area(p)) || 1, out = []; for (let i = 0; i < n; i++) { const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n]; let ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1], l = Math.hypot(ux, uz) || 1, m = Math.hypot(vx, vz) || 1; ux /= l; uz /= l; vx /= m; vz /= m; const nx = -uz * s - vz * s, nz = ux * s + vx * s, k = 1 + (ux * vx + uz * vz); const f = d / Math.max(k, .25); out.push([b[0] + nx * f, b[1] + nz * f]); } return out; };
+export const rect = (cx, cz, lx, lz, turn = 0) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * lx / 2, z = b * lz / 2, c = Math.cos(turn), s = Math.sin(turn); return [cx + x * c - z * s, cz + x * s + z * c]; });
+export const ring = (cx, cz, r, n = 32, from = 0) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(from + i / n * Math.PI * 2), cz + r * Math.sin(from + i / n * Math.PI * 2)]);
+// The parts of a straight line that lie inside a polygon and outside its holes. Line: point + direction. Gives [from, to] in metres along the direction.
+export const slice = (polys, x, z, dx, dz) => { const hits = []; for (const p of polys) for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ex = b[0] - a[0], ez = b[1] - a[1], k = dx * ez - dz * ex; if (Math.abs(k) < 1e-9) continue; const t = ((a[0] - x) * ez - (a[1] - z) * ex) / k, u = ((a[0] - x) * dz - (a[1] - z) * dx) / k; if (u >= 0 && u < 1) hits.push(t); } hits.sort((a, b) => a - b); const out = []; for (let i = 0; i + 1 < hits.length; i += 2) if (hits[i + 1] - hits[i] > .05) out.push([hits[i], hits[i + 1]]); return out; };

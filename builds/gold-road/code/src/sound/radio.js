@@ -1,0 +1,14 @@
+// The car radio: "How Exciting" by Revolution Void (CC BY 3.0). Full in the car, a dull beat through the closed doors, bright when a door is open.
+import { db, clamp } from './engine.js';
+export class Radio {
+  constructor(S, { live = true, url = 'open/how-exciting.ogg', from = 0 } = {}) {
+    const ac = S.ac; this.S = S; this.on = false; this.live = live; this.url = S.bank.base + url; this.at = from; this.input = S.gain(0);
+    const a = S.filter('highpass', 65, .7), b = S.filter('peaking', 2600, .9), c = S.filter('lowpass', 12500, .6); b.gain.value = 2; this.input.connect(a); a.connect(b); b.connect(c); c.connect(S.bus.in); this.straight = S.gain(0); c.connect(this.straight); this.straight.connect(S.mix);
+    this.mono = S.gain(1); this.mono.channelCount = 1; this.mono.channelCountMode = 'explicit'; this.input.connect(this.mono); this.lp = S.filter('lowpass', 420, .5); this.lp2 = S.filter('lowpass', 420, .7); this.leak = S.gain(0); this.pan = ac.createPanner(); this.pan.panningModel = 'equalpower'; this.pan.distanceModel = 'linear'; this.pan.rolloffFactor = 0; this.mono.connect(this.lp); this.lp.connect(this.lp2); this.lp2.connect(this.leak); this.leak.connect(this.pan); this.pan.connect(S.bus.world); this.send = S.gain(db(-12)); this.leak.connect(this.send); this.send.connect(S.spaces.street.in);
+  }
+  async load() { if (this.live) { const e = this.el = new Audio(this.url); e.loop = true; e.preload = this.S.bank.web ? 'none' : 'auto'; this.S.ac.createMediaElementSource(e).connect(this.input); } else this.buf = await this.S.ac.decodeAudioData(await (await fetch(this.url)).arrayBuffer()); }
+  play(T, on) { if (on === this.on) return; this.on = on; if (this.live) { if (on) this.el.play().catch(() => { this.on = false; }); else setTimeout(() => { if (!this.on) this.el.pause(); }, 500); } else if (on) { this.src = this.S.ac.createBufferSource(); this.src.buffer = this.buf; this.src.loop = true; this.src.connect(this.input); this.src.start(T, this.at); } else this.src?.stop(T + .4); this.input.gain.setTargetAtTime(on ? .55 : 0, T, on ? .03 : .08); }
+  // x, y, z: the car. door 0 to 1. The song file sits at about -17.5 LUFS, in the car it is meant to be at about -22
+  update(T, s, dist) { if (!this.on) return; const c = s.car, door = clamp(Math.max(c.door || 0, c.broken || 0)), S = this.S, vol = s.radioVolume ?? 1; S.seen(c.x, c.y + .9, c.z); const p = this.pan; p.positionX.setTargetAtTime(S.p[0], T, .03); p.positionY.setTargetAtTime(S.p[1], T, .03); p.positionZ.setTargetAtTime(S.p[2], T, .03); const f = 400 * Math.pow(14, door); this.lp.frequency.setTargetAtTime(f, T, .05); this.lp2.frequency.setTargetAtTime(f, T, .05); const near = Math.max(1, dist / 4); this.leak.gain.setTargetAtTime(vol * db(-25 + 9 * door) / near * (1 - (s.inside || 0) * .8), T, .06); this.straight.gain.setTargetAtTime(0, T, .1); if (this.vol !== vol) { this.vol = vol; } }
+  dispose() { this.el?.pause(); if (this.el) this.el.src = ''; }
+}

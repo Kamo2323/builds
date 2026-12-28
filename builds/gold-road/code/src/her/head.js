@@ -1,0 +1,60 @@
+// Her MetaHuman head: face, neck and throat, teeth, eyes, brows and lashes, plus the arms of the old skin in the same colour. docs/head.md. Files from blender/head/build.py.
+// index.js: const H = await loadHead(ctx) -> H.fit(hair, gear) -> H.build(bones, person). Anything missing here throws, then the old face stays. &oldface in the address keeps the old one.
+import * as THREE from 'three/webgpu';
+import { Fn, Loop, If, uniform, uniformArray, uint, int, attribute, varying, vec2, vec3, vec4, float, normalView, positionViewDirection, positionWorld, cameraPosition, dot, max, min, pow, sin, atan, abs, saturate, mix, smoothstep, cameraWorldMatrix, cameraViewMatrix, BRDF_GGX, select, length, mx_noise_float, refract } from 'three/tsl';
+import { loadPack, small, threePictures } from './pack.js'; import { Points, store } from './bones.js'; import { makeSkin } from './skin.js'; import { makeHair } from './hair.js'; import { setReactive } from '../shared/material.js';
+const DIR = '/her/head/', NEAR = 1.7;
+async function picture(name, srgb, share) {
+  const r = await fetch(DIR + name + '.webp'); if (!r.ok) throw new Error('Missing picture ' + name); const b = await r.blob(), o = { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' }; let i = await createImageBitmap(b, o); if (share < 1) { const w = Math.round(i.width * share), h = Math.round(i.height * share); i.close(); i = await createImageBitmap(b, { ...o, resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }); }
+  const t = new THREE.Texture(i); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.flipY = false; t.needsUpdate = true; t.name = 'head-' + name; return t;
+}
+export async function loadHead(ctx) {
+  const film = !!ctx.film, pic = async (pre, k) => { if (small()) try { return { ...await threePictures(pre ? 'arms' : 'head'), warm: [1.03, 1, .93] }; } catch (e) { console.warn('her head, the old pictures instead:', e); } const [colour, normal, data] = await Promise.all(['colour', 'normal', 'data'].map((n, i) => picture(pre + n, !i, k))); return { colour, normal, data, warm: [1.03, 1, .93] }; };          // warm: light from the sky comes back warmer out of skin
+  const [head, arms, eyes, brows, skull, T, armsT] = await Promise.all([...['head', 'arms', 'eyes', 'brows', 'skull'].map(n => loadPack(n, DIR)), pic('', film ? 1 : .5), pic('arms-', film ? .5 : .25)]);
+  return { arms, armsT, fit: (hair, gear) => fit(skull, hair, gear), build: (bones, person) => build(ctx, bones, person.face, { head, eyes, brows, T }) };
+}
+// Hair grown for the old skull moves along the ray from the middle of the head, by as much as the skull did there. Bun and ringlets, which stand off, move as one piece. The hoops follow the ear lobes.
+function fit(S, hair, gear) {
+  const C = S.centre, W = 64, H = 32, at = (g, a, e) => { const x = (a + Math.PI) / (2 * Math.PI) * W - .5, y = Math.min(H - 1.001, Math.max(0, (e + Math.PI / 2) / Math.PI * H - .5)), i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, q = (m, n) => g[n * W + ((m % W) + W) % W]; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v; };
+  const move = p => { for (let i = 0; i < p.length; i += 3) { const x = p[i] - C[0], y = p[i + 1] - C[1], z = p[i + 2] - C[2], r = Math.hypot(x, y, z) || 1, a = Math.atan2(x, z), e = Math.asin(y / r); let k = Math.min(1, Math.max(0, (r - at(S.old, a, e) - .010) / .022)); k = k * k * (3 - 2 * k); const d = (at(S.shift, a, e) * (1 - k) + at(S.wide, a, e) * k) / r; p[i] += x * d; p[i + 1] += y * d; p[i + 2] += z * d; } return p; };
+  move(hair.position); move(hair.chains); hair.bun = move([...hair.bun]);
+  const G = gear.position; for (const s of [0, 1]) { const L = S.lobe[s], sg = s ? -1 : 1, on = []; for (let i = 0; i < G.length; i += 3) if (G[i + 1] > 1.40 && G[i] * sg > .055) on.push(i); if (!on.length) continue; let top = -9, x = 0, z = 0; for (const i of on) { top = Math.max(top, G[i + 1]); x += G[i] / on.length; z += G[i + 2] / on.length; } const d = [L[0] - x, L[1] + .0045 - top, L[2] - z]; for (const i of on) for (let k = 0; k < 3; k++) G[i + k] += d[k]; }
+}
+function build(ctx, bones, face, { head: D, eyes: E, brows: B, T }) {
+  const U = D.units.length, now = new Array(U).fill(0), strength = uniformArray(now, 'float'), table = store(D.table, 'vec4', 4).toReadOnly(), from = D.units.map(n => n.map(k => face?.at?.[k]).filter(Boolean));
+  const bend = (slots, turn = true) => { const S = store(slots, 'uint', 1).toReadOnly(); return (p, n, i) => { const s = S.element(i).toVar(); If(s.greaterThan(0), () => { Loop({ start: int(0), end: int(U), type: 'int' }, ({ i: k }) => { const a = strength.element(k).toVar(); If(a.greaterThan(.001), () => { const t = table.element(s.mul(U).add(uint(k))).toVar(); p.addAssign(t.xyz.mul(a)); if (turn) { const q = uint(t.w); n.addAssign(vec3(q.bitAnd(255), q.shiftRight(8).bitAnd(255), q.shiftRight(16)).sub(128).div(63).mul(a)); } }); }); }); }; };   // w of the table: how the way out turns, three bytes
+  const pts = new Points(bones, D, bend(D.slot)), skin = makeSkin(ctx, pts, D, T); skin.mesh.name = 'her-head';
+  // the balls turn round their own middle, which lies a little beside the bone of the old eyes
+  const ix = ['eye_l', 'eye_r'].map(n => bones.ix[n]), iH = bones.ix.head, off = [uniform(new THREE.Vector3()), uniform(new THREE.Vector3())], half = E.position.length / 6, eyeP = new Points(bones, E, (p, n, i) => { p.addAssign(select(i.lessThan(uint(half)), off[0], off[1])); }), shut = [uniform(0), uniform(0)], eyes = makeEyes(bones, eyeP, E, shut);
+  const brows = makeHair(ctx, bones, B, bend(B.slot, false), { fat: 1.6, tone: .34 }); brows.mesh.name = 'her-brows'; const m = new THREE.Matrix4(), v = new THREE.Vector3(), c = new THREE.Vector3(); let level = -1;
+  return { skin, eyes, brows, meshes: [skin.mesh, eyes.mesh, brows.mesh], steps: [pts.step, eyeP.step, brows.step], force: null,
+    update() {
+      for (let i = 0; i < U; i++) { let s = 0; for (const L of from[i]) s = Math.max(s, L[0][L[1]]); strength.array[i] = s > 1 ? 1 : s; }
+      for (let s = 0; s < 2; s++) { shut[s].value = strength.array[s]; c.fromArray(D.centre[s]); v.copy(c).applyMatrix4(m.copy(bones.inverse[iH])).applyMatrix4(bones.now[iH]); v.applyMatrix4(m.copy(bones.now[ix[s]]).invert()).applyMatrix4(m.copy(bones.inverse[ix[s]]).invert()); off[s].value.copy(v.sub(c)); off[s].value.z -= .0007 * strength.array[s]; }
+      const d = v.setFromMatrixPosition(bones.now[iH]).distanceTo(ctx.camera.position), l = this.force ?? (ctx.film || d < (level === 1 ? NEAR * 1.12 : NEAR) ? 1 : 0); if (l !== level) { level = l; skin.mesh.geometry.setDrawRange(l ? D.levels[0] : 0, D.levels[l]); }
+    }, dispose() { for (const p of [skin, eyes, brows]) p.dispose(); } };
+}
+// Eyes: a ball with a clear bulging front, the iris behind it, the shadow of the real lid line on top.
+class EyeLight extends THREE.LightingModel {
+  constructor(o) { super(); this.o = o; }
+  direct({ lightDirection: L, lightColor, reflectedLight }) { const { colour, lid, iris, bowl } = this.o, N = normalView, w = saturate(dot(N, L).add(.30).div(1.30)), glow = saturate(dot(bowl, L)); reflectedLight.directDiffuse.addAssign(lightColor.mul(colour).mul(mix(w, glow.mul(1.5), iris)).mul(lid).mul(1 / Math.PI)); reflectedLight.directSpecular.addAssign(lightColor.mul(saturate(dot(N, L))).mul(BRDF_GGX({ lightDirection: L, f0: vec3(.028), f90: float(1), roughness: float(.010), normalView: N })).mul(lid.mul(lid))); }
+  indirect(b) { const { irradiance, reflectedLight } = b.context, { colour, lid } = this.o; reflectedLight.indirectDiffuse.addAssign(irradiance.mul(colour).mul(lid).mul(1 / Math.PI)); }
+  indirectRadiance(at, b) { const N = normalView, V = positionViewDirection, d = cameraWorldMatrix.mul(vec4(V.negate().reflect(N), 0)).xyz.normalize(), f = pow(saturate(dot(N, V)).oneMinus(), 5).mul(.9).add(.028); b.context.reflectedLight.indirectSpecular.addAssign(at(d, float(.05)).mul(f).mul(this.o.lid.mul(this.o.lid))); }
+}
+class EyeMaterial extends THREE.MeshStandardNodeMaterial { static get type() { return 'HeadEyeMaterial'; } constructor(o) { super(); this.o = o; this.metalness = 0; } setupLightingModel() { return new EyeLight(this.o); } }
+function makeEyes(bones, pts, D, shut) {
+  const o = {}, m = new EyeMaterial(o); pts.dress(m); const g = pts.shape(D.index, null, { place: new THREE.BufferAttribute(D.local, 3), which: new THREE.BufferAttribute(new Float32Array(D.side), 1) });
+  const p = attribute('place', 'vec3'), which = attribute('which', 'float'), ids = ['eye_l', 'eye_r'].map(n => bones.ix[n]), hd = bones.ix.head, row = r => select(which.lessThan(.5), bones.rows.element(ids[0] * 3 + r), bones.rows.element(ids[1] * 3 + r)), ax = [0, 1, 2].map(r => row(r).xyz), hx = [0, 1, 2].map(r => bones.rows.element(hd * 3 + r).xyz), into = (a, d) => vec3(a[0].x.mul(d.x).add(a[1].x.mul(d.y)).add(a[2].x.mul(d.z)), a[0].y.mul(d.x).add(a[1].y.mul(d.y)).add(a[2].y.mul(d.z)), a[0].z.mul(d.x).add(a[1].z.mul(d.y)).add(a[2].z.mul(d.z))), out = (a, d) => vec3(dot(a[0], d), dot(a[1], d), dot(a[2], d));
+  const view = varying(into(ax, cameraPosition.sub(positionWorld)), 'vEyeView'), zAxis = varying(vec3(ax[0].z, ax[1].z, ax[2].z), 'vEyeZ'), still = varying(into(hx, out(ax, p)), 'vEyeStill'), R = Math.sin(D.iris), Z = Math.cos(D.iris) - .05;
+  const colour = Fn(() => {
+    const q = p.toVar(), v = view.normalize().negate().toVar(), nrm = q.sub(vec3(0, 0, .30)).normalize(), inside = refract(v, nrm, 1 / 1.336).toVar(), t = q.z.sub(Z).div(max(inside.z.negate(), .2)), hit = q.xy.add(inside.xy.mul(t)), onFront = smoothstep(R * 1.02, R * .97, length(q.xy)).mul(smoothstep(0, .1, q.z)), k = mix(length(q.xy), length(hit), onFront).div(R).toVar(), an = atan(hit.y, hit.x);
+    const fibre = mx_noise_float(vec3(sin(an).mul(9), sin(an.add(1.57)).mul(9), k.mul(1.4))).mul(.6).add(mx_noise_float(vec3(sin(an).mul(26), sin(an.add(1.57)).mul(26), k.mul(2.2).add(4))).mul(.5)).toVar(), ringy = k.sub(.50).add(fibre.mul(.07)), inner = vec3(.078, .034, .0125), outer = vec3(.034, .0150, .0070);
+    const iris = mix(inner, outer, smoothstep(-.18, .24, ringy)).mul(fibre.mul(.8).add(1)).mul(smoothstep(1.03, .80, k).mul(.85).add(.15)), i = iris.mul(smoothstep(.31, .355, k)).add(.0012), away = length(p.xy);
+    const vein = smoothstep(.60, .82, mx_noise_float(p.mul(vec3(5, 16, 5)).add(which.mul(9)))).mul(smoothstep(.55, .85, away)), white = mix(vec3(.47, .42, .385), vec3(.44, .22, .17), smoothstep(.55, .98, away).mul(.6).add(vein.mul(.28)));
+    return mix(white, i, smoothstep(1.07, .93, k).mul(smoothstep(0, .1, q.z)));
+  })();
+  // the lid line, 33 heights across the ball, read in the frame of the head so it stays while the ball turns
+  const line = uniformArray(Array.from({ length: 66 }, (_, i) => new THREE.Vector2(D.lid[i * 2], D.lid[i * 2 + 1])), 'vec2'), lid = Fn(() => { const x = still.x.add(1).mul(16).clamp(0, 31.99).toVar(), i = int(x), b = int(which.add(.5)).mul(33), h = mix(line.element(i.add(b)), line.element(i.add(b).add(1)), x.fract()).toVar(), top = mix(h.x, h.y, select(which.lessThan(.5), shut[0], shut[1])); return smoothstep(.02, .30, top.sub(still.y)).mul(smoothstep(-.05, .10, still.y.sub(h.y))).mul(smoothstep(.98, .72, abs(still.x))).mul(.87).add(.13); })();
+  const at = length(p.xy).div(R), iris = smoothstep(1.0, .9, at).mul(smoothstep(0, .1, p.z)), z = cameraViewMatrix.mul(vec4(zAxis, 0)).xyz.normalize(), bowl = z.mul(1.6).sub(normalView.mul(.6)).normalize();
+  Object.assign(o, { colour: colour.toVar(), lid: lid.toVar(), iris, bowl }); m.colorNode = colour; m.roughnessNode = float(.08); setReactive(m, 0); m.name = 'her-eyes'; const mesh = new THREE.Mesh(g, m); mesh.name = 'her-eyes'; mesh.receiveShadow = true; mesh.castShadow = false; return { mesh, dispose() { g.dispose(); m.dispose(); } };
+}

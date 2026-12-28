@@ -1,0 +1,52 @@
+// What cloth and hair do by themselves: folds that rise where a joint bends, loose cloth and ringlets that lag behind the body. The sums per picture are a few springs on the processor, the rest happens in the compute steps of suit.js and bones.js.
+import * as THREE from 'three/webgpu'; import { uniform, vec2, vec3, vec4, float, sin, cos, atan, abs, exp, max, min, pow, saturate, mix, smoothstep, sign, select, storage, uint, mx_noise_float, instanceIndex } from 'three/tsl'; import { store } from './bones.js';
+const KNEE = .4718, HIP = .8245, WAIST = .9722, _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _p = new THREE.Quaternion(), _i = new THREE.Quaternion();
+// pv: how fast the place it hangs on moves. A quarter of the air's drag stays, so curls trail when she runs
+const spring = (x, v, to, pv, k, c, dt) => { for (const a of ['x', 'y', 'z']) { const f = (to[a] - x[a]) * k - (v[a] - pv[a] * .8) * c; v[a] += f * dt; x[a] += v[a] * dt; } };
+export class Life {
+  constructor(bones, hair) {
+    this.b = bones; const id = this.id = Object.fromEntries(['pelvis', 'spine_03', 'spine_04', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'upperarm_l', 'upperarm_r', 'head'].map(n => [n, bones.ix[n]])); void id;
+    this.knee = uniform(new THREE.Vector2()); this.hip = uniform(new THREE.Vector2()); this.waist = uniform(new THREE.Vector3()); this.arm = uniform(new THREE.Vector2()); this.lag = [uniform(new THREE.Vector3()), uniform(new THREE.Vector3())]; this.belly = uniform(new THREE.Vector3());
+    const S = () => ({ x: new THREE.Vector3(), v: new THREE.Vector3(), new: true }); this.legs = [S(), S()]; this.chest = S(); this.n = hair.chains.length / 24; this.tilt = new Float32Array((this.n + 1) * 4); this.tiltAttr = new THREE.StorageBufferAttribute(this.tilt, 4); this.tilts = storage(this.tiltAttr, 'vec4', this.n + 1).toReadOnly();
+    this.curls = Array.from({ length: this.n + 1 }, (_, i) => { const r = i < this.n ? new THREE.Vector3().fromArray(hair.chains, i * 24) : new THREE.Vector3(...hair.bun), e = i < this.n ? new THREE.Vector3().fromArray(hair.chains, i * 24 + 21) : r.clone().add(new THREE.Vector3(0, .05, -.02)), L = Math.max(.03, r.distanceTo(e)); return { r, e, L, s: S(), k: i < this.n ? Math.min(240, 9.81 / L * 1.6) : 900, c: i < this.n ? 4.2 + (i * 7 % 5) * .5 : 16, turn: i * 1.7 }; });
+    const N = hair.chain.length, W = new Float32Array(N * 2); for (let i = 0; i < N; i++) { const c = hair.chain[i]; if (c < 255) { W[i * 2] = c; W[i * 2 + 1] = Math.pow(hair.on[i] / 7, 1.35); } else { W[i * 2] = this.n; W[i * 2 + 1] = hair.kind[i] === 1 || hair.kind[i] === 3 ? THREE.MathUtils.smoothstep(new THREE.Vector3().fromArray(hair.position, i * 3).distanceTo(this.curls[this.n].r), .02, .075) * .5 : 0; } }
+    const which = store(W, 'vec2', 2).toReadOnly(), C = vec3(...hair.centre); this.tuck = uniform(0); this.swing = (p, n, i) => { const w = which.element(i).toVar(); p.addAssign(this.tilts.element(uint(w.x)).xyz.mul(w.y));
+      // tuck 1: she sits in the car. What stands off the head above and behind is pressed to at most 13 cm from the middle of the skull (the roof is 14.3 cm above it)
+      const q = p.sub(C).toVar(), l = q.length().toVar(), near = mix(l, float(.108).add(float(.022).mul(float(1).sub(exp(max(l.sub(.108), 0).div(-.022))))), smoothstep(-.35, .05, q.y.div(l)).mul(this.tuck)); p.assign(C.add(q.mul(select(l.greaterThan(.108), near.div(l), float(1))))); };
+  }
+  axis(i, k, out) { const e = this.b.now[i].elements; return out.set(e[k * 4], e[k * 4 + 1], e[k * 4 + 2]); }
+  // dt in seconds. After bones.read()
+  update(dt, jump) {
+    const { b, id } = this, h = Math.min(dt, 1 / 20), inP = _p.setFromRotationMatrix(b.now[id.pelvis]).invert();
+    for (const [i, s] of [[0, 'l'], [1, 'r']]) {
+      const sg = i ? -1 : 1, t = this.axis(id['thigh_' + s], 1, _a), c = this.axis(id['calf_' + s], 1, _b), k = i ? 'y' : 'x'; this.knee.value[k] = Math.acos(THREE.MathUtils.clamp(t.dot(c), -1, 1)); t.applyQuaternion(inP); this.hip.value[k] = Math.atan2(t.z, -t.y); void sg;
+      const u = this.axis(id['upperarm_' + s], 1, _a); _q.setFromRotationMatrix(b.now[id.spine_04]).invert(); u.applyQuaternion(_q); this.arm.value[k] = Math.acos(THREE.MathUtils.clamp(-u.y, -1, 1));
+      // loose cloth of the leg: its middle hangs on a spring
+      const e1 = b.now[id['thigh_' + s]].elements, e2 = b.now[id['calf_' + s]].elements, L = this.legs[i]; _c.set((e1[12] + e2[12]) / 2, (e1[13] + e2[13]) / 2, (e1[14] + e2[14]) / 2); this.hang(L, _c, 190, 15, h, jump, .030, this.lag[i].value);
+    }
+    const u = this.axis(id.spine_03, 1, _a).applyQuaternion(inP), z = this.axis(id.spine_03, 2, _b).applyQuaternion(inP); this.waist.value.set(Math.atan2(u.z, u.y), Math.atan2(u.x, u.y), Math.atan2(z.x, z.z)); const e = b.now[id.spine_03].elements; this.hang(this.chest, _c.set(e[12], e[13], e[14]), 260, 17, h, jump, .014, this.belly.value);
+    // ringlets: pendulums from their roots, seen from the head
+    const H = b.now[id.head], R = b.inverse[id.head], inv = _i.setFromRotationMatrix(H).invert(), T = this.tilt; this.restHead ||= new THREE.Quaternion().setFromRotationMatrix(R.clone().invert());
+    for (let i = 0; i <= this.n; i++) { const c = this.curls[i], s = c.s, to = _a.copy(c.e).applyMatrix4(R).applyMatrix4(H); if (i < this.n) { const root = _b.copy(c.r).applyMatrix4(R).applyMatrix4(H); to.sub(root).multiplyScalar(.45); to.y -= .55 * c.L; to.add(root); }                         // half of the way it was combed, half straight down
+      const rest = _c.copy(c.e).applyMatrix4(R).applyMatrix4(H); if (s.new || jump) { s.x.copy(to); s.v.set(0, 0, 0); s.new = false; } const n = Math.max(1, Math.ceil(h / .009)); s.last ||= to.clone(); if (jump || !h) s.last.copy(to); const pv = _d.copy(to).sub(s.last).divideScalar(h || 1); for (let q = 0; q < n; q++) spring(s.x, s.v, _e.copy(s.last).lerp(to, q / n), pv, c.k, c.c, h / n); s.last.copy(to); const o = _d.copy(s.x).sub(rest), m = (i < this.n ? .8 : .22) * c.L, l = o.length(); if (l > m) { o.multiplyScalar(m / l); s.x.copy(rest).add(o); s.v.multiplyScalar(.9); }
+      o.applyQuaternion(inv).applyQuaternion(this.restHead); T[i * 4] = o.x; T[i * 4 + 1] = o.y; T[i * 4 + 2] = o.z; }
+    this.tiltAttr.needsUpdate = true;
+  }
+  hang(L, at, k, c, h, jump, most, out) { if (L.new || jump) { L.x.copy(at); L.v.set(0, 0, 0); L.new = false; } const n = Math.max(1, Math.ceil(h / .009)); L.at ||= at.clone(); if (jump) L.at.copy(at); const pv = _d.copy(at).sub(L.at).divideScalar(h || 1); for (let q = 1; q <= n; q++) { const to = _e.copy(L.at).lerp(at, (q - 1) / n), r = _f.copy(L.v).sub(pv); for (const a of ['x', 'y', 'z']) { L.v[a] += ((to[a] - L.x[a]) * k - r[a] * c) * h / n; L.x[a] += L.v[a] * h / n; } } L.at.copy(at); out.copy(L.x).sub(at); const l = out.length(); if (l > most) { out.multiplyScalar(most / l); L.x.copy(at).add(out); } }
+  // the folds, in the rest pose, along the outside of the cloth. p.w: how loose the cloth is there (0 in the wraps, under the straps and in the collar)
+  folds = (p, i, n) => {
+    const s = select(p.x.greaterThanEqual(0), float(1), float(-1)), x = p.x.abs().toVar(), y = p.y.toVar(), z = p.z.toVar(), side = c => select(s.greaterThan(0), c.x, c.y), knee = side(this.knee).toVar(), hip = side(this.hip).toVar(), arm = side(this.arm).toVar();
+    const lx = mix(.132, .093, saturate(y.sub(KNEE).div(HIP - KNEE))), lz = mix(.047, .017, saturate(y.sub(KNEE).div(HIP - KNEE))), dx = x.sub(lx), dz = z.sub(lz), r = max(dx.mul(dx).add(dz.mul(dz)).sqrt(), .01), back = dz.div(r).negate(), out = dx.div(r), hump = (c, w) => exp(y.sub(c).div(w).pow2().negate()), wob = mx_noise_float(p.xyz.mul(vec3(17, 11, 17)).add(s.mul(3))).toVar(), wob2 = mx_noise_float(p.xyz.mul(31).add(9)).toVar();
+    const crest = a => { const c = sin(a).mul(.5).add(.5); return pow(c, 1.8).mul(1.35).sub(.45); }, o = float(0).toVar(), K = 6.2832;
+    o.addAssign(crest(y.mul(K / .036).add(back.mul(back).mul(1.4)).add(wob.mul(2.6))).mul(hump(KNEE + .045, .085)).mul(smoothstep(-.35, .7, back)).mul(smoothstep(.12, 1.25, knee)).mul(.0125));                                           // back of the knee
+    o.addAssign(crest(y.sub(x.mul(.62)).mul(K / .040).add(wob.mul(2.4))).mul(exp(y.sub(x.mul(.62)).sub(HIP - .085).div(.060).pow2().negate())).mul(smoothstep(.15, -.5, back)).mul(smoothstep(.05, 1.0, hip)).mul(.0125));                     // the groin when the leg comes forward
+    o.addAssign(crest(y.add(x.mul(.45)).mul(K / .038).add(wob.mul(2.2))).mul(exp(y.add(x.mul(.45)).sub(HIP - .055).div(.055).pow2().negate())).mul(smoothstep(.0, .7, back)).mul(smoothstep(.02, -.50, hip)).mul(.0120));                     // under the seat when it goes back
+    o.addAssign(crest(y.mul(.55).sub(x.mul(back.sign()).mul(1.0)).mul(K / .070).add(wob.mul(2.8)).add(hip.mul(1.6))).mul(hump(HIP - .19, .12)).mul(smoothstep(.10, .75, hip.abs().add(knee.mul(.25)))).mul(.0080));                          // long pulls down the thigh
+    const W = this.waist, bend = W.y.mul(s), press = saturate(bend.mul(3.2)).add(saturate(W.x.mul(2.4)).mul(smoothstep(-.01, .06, z))).add(saturate(W.x.negate().mul(3)).mul(smoothstep(.02, -.06, z))).add(W.z.abs().mul(1.1)).add(.30);
+    o.addAssign(crest(y.add(p.x.mul(W.z.mul(1.6))).add(z.mul(.18)).mul(K / .037).add(wob.mul(3.0))).mul(hump(WAIST + .062, .042)).mul(min(press, 1.4)).mul(.0085));                                                                            // the blouse over the belt
+    o.addAssign(crest(y.sub(x.mul(1.15)).mul(K / .046).add(wob.mul(2.2))).mul(exp(y.sub(1.17).div(.065).pow2().negate())).mul(smoothstep(.03, .10, x)).mul(smoothstep(.55, 1.5, arm)).mul(.0070));                                             // from the armhole when the arm goes up
+    o.addAssign(wob2.mul(.0022).mul(smoothstep(WAIST + .30, WAIST, y))); const free = smoothstep(.018, .040, y.sub(WAIST).abs()).mul(p.w).mul(smoothstep(1.27, 1.21, y)); p.xyz.addAssign(n.mul(o.mul(free)));
+  };
+  // loose cloth lags behind. q: the place in the world (from the floor point), p: rest place
+  drag = (q, p) => { const y = p.y, leg = smoothstep(HIP - .02, HIP - .16, y).mul(p.w), top = smoothstep(WAIST + .015, WAIST + .08, y).mul(smoothstep(1.24, 1.12, y)); q.addAssign(select(p.x.greaterThanEqual(0), this.lag[0], this.lag[1]).mul(leg).mul(.85)); q.addAssign(this.belly.mul(top)); };
+}

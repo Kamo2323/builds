@@ -1,0 +1,63 @@
+// Tyre smoke and tyre marks of the film set, until the effects part brings its own. Smoke: soft balls of a thin cloud, each looked through in three random steps per sub-picture (64 of them make it smooth),
+// lit by the sun through its own thickness, cut softly by whatever stands in it. Marks: a dark ribbon from each rear wheel. All chance is counted, so a take always smokes the same.
+import * as THREE from 'three/webgpu'; import { Fn, If, Discard, Loop, attribute, uv, vec2, vec3, vec4, float, uniform, texture, texture3D, positionWorld, cameraPosition, cameraWorldMatrix, screenUV, normalize, dot, mix, smoothstep, exp, sqrt, length, fract, max, min, sin, step, abs, hash, screenCoordinate } from 'three/tsl';
+import { farOf, cam } from '../motion.js'; import { SUN_DIR } from '../../shared/world.js';
+const MAX = 900, SEG = 700, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const dice = n => { let t = Math.imul(n ^ n >>> 15, 0x2c1b3c6d) >>> 0; t = Math.imul(t ^ t >>> 12, 0x297a2d39) >>> 0; return ((t ^ t >>> 15) >>> 0) / 4294967296; };
+function cloud(N = 48) {                                             // soft lumps that repeat, 8 bit
+  const d = new Uint8Array(N ** 3), cell = (k, s) => { const p = new Float32Array(k ** 3 * 3); for (let i = 0; i < p.length; i++) p[i] = dice(i * 7 + s); return (x, y, z) => { let m = 9; const X = Math.floor(x * k), Y = Math.floor(y * k), Z = Math.floor(z * k); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let c = -1; c < 2; c++) { const u = (X + a + k) % k, v = (Y + b + k) % k, w = (Z + c + k) % k, i = (u + v * k + w * k * k) * 3, dx = X + a + p[i] - x * k, dy = Y + b + p[i + 1] - y * k, dz = Z + c + p[i + 2] - z * k; m = Math.min(m, dx * dx + dy * dy + dz * dz); } return 1 - Math.min(1, Math.sqrt(m)); }; };
+  const a = cell(4, 11), b = cell(8, 5003), c = cell(15, 90001); for (let z = 0, i = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N, w = z / N; d[i++] = 255 * clamp(a(u, v, w) * .55 + b(u, v, w) * .3 + c(u, v, w) * .15, 0, 1); }
+  const t = new THREE.Data3DTexture(d, N, N, N); t.format = THREE.RedFormat; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; t.name = 'smoke lumps'; return t;
+}
+export async function tyreSmoke(g) {
+  const { ctx, scene } = g, light = g.part.light, view = ctx.view, car = g.vehicle; view.need.behind = true; ctx.camera.layers.enable(1);
+  // ---- drawing ----
+  const P = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), Q = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); P.setUsage(THREE.DynamicDrawUsage); Q.setUsage(THREE.DynamicDrawUsage);
+  const quad = () => { const q = new THREE.PlaneGeometry(2, 2), G = new THREE.InstancedBufferGeometry(); G.index = q.index; G.attributes.position = q.attributes.position; G.attributes.uv = q.attributes.uv; G.setAttribute('iP', P); G.setAttribute('iQ', Q); G.instanceCount = 1; return G; };
+  const iP = attribute('iP', 'vec4'), iQ = attribute('iQ', 'vec4'), lumps = cloud(), L = vec3(...SUN_DIR), u = { sun: uniform(new THREE.Vector3(1.08, .97, .84).multiplyScalar(1.25)), sky: uniform(new THREE.Vector3(.26, .32, .43)), ground: uniform(new THREE.Vector3(.26, .21, .21)), thick: uniform(1.7) };
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }); m.sunBehind = true; m.name = 'tyre smoke'; m.toneMapped = false;
+  const X = cameraWorldMatrix.element(0).xyz, Y = cameraWorldMatrix.element(1).xyz, corner = attribute('position', 'vec3'); m.positionNode = iP.xyz.add(X.mul(corner.x).add(Y.mul(corner.y)).mul(iP.w));
+  const mid = iP.toVarying('smokeP'), own = iQ.toVarying('smokeQ'), at = corner.xy.toVarying('smokeAt'), shade = light.sunAt(m);
+  m.colorNode = Fn(() => {
+    const r = mid.w, q = at.toVar(), rr = dot(q, q).toVar(); If(rr.greaterThan(1), () => { Discard(); }); const V = normalize(positionWorld.sub(cameraPosition)).toVar(), away = length(positionWorld.sub(cameraPosition)).toVar(), fwd = cameraWorldMatrix.element(2).xyz.negate(), cos = dot(V, fwd);
+    const wall = farOf(texture(view.behind.depth, screenUV).r).div(cos).toVar(), half = sqrt(rr.oneMinus()).mul(r).toVar(), a = max(away.sub(half), .25).toVar(), b = min(away.add(half), wall).toVar(); If(b.lessThanEqual(a), () => { Discard(); });
+    const n = float(hash(screenCoordinate.x.floor().add(screenCoordinate.y.floor().mul(4099)).add(own.y.mul(65521).floor()))).add(float(cam.count.bitAnd(255)).mul(.61803399)).toVar(), step_ = b.sub(a).div(3).toVar(), T = float(1).toVar(), C = vec3(0).toVar(), sunny = shade.toVar();
+    Loop(3, ({ i }) => {
+      const p = cameraPosition.add(V.mul(a.add(step_.mul(float(i).add(fract(n.add(float(i).mul(.37)))))))).toVar(), k = p.sub(mid.xyz).div(r).toVar(), d2 = dot(k, k).toVar(), drift = vec3(own.y.mul(7.3), own.z.mul(-.22), own.y.mul(3.1)), big = texture3D(lumps, p.mul(.42).add(drift.mul(.15))).level(0).r, small = texture3D(lumps, p.mul(1.25).add(drift)).level(0).r;
+      const D = smoothstep(.12, .85, d2.oneMinus().max(0).mul(.95).add(big.sub(.5).mul(1.25)).add(small.sub(.5).mul(.85)).sub(.14)).mul(own.x).toVar();
+      If(D.greaterThan(.002), () => {
+        const kl = dot(k, L), out = sqrt(kl.mul(kl).add(d2.oneMinus().max(0))).sub(kl).mul(r).toVar(), next = texture3D(lumps, p.add(L.mul(r.mul(.32))).mul(.42).add(drift.mul(.15))).level(0).r, S = exp(out.mul(own.x).mul(u.thick).mul(next.mul(1.8).add(.4)).negate()).toVar(), soft = S.mul(.75).add(exp(out.mul(own.x).mul(u.thick).mul(-.22)).mul(.25)).toVar();
+        const up = k.y.mul(.5).add(.5), col = u.sun.mul(sunny).mul(soft).add(u.sky.mul(up.mul(.75).add(.25))).add(u.ground.mul(up.oneMinus()).mul(sunny.x.mul(.7).add(.3))).toVar(), A = exp(D.mul(step_).mul(u.thick).negate()).toVar(); C.addAssign(col.mul(T).mul(A.oneMinus())); T.mulAssign(A); });
+    });
+    const o = T.oneMinus().toVar(); If(o.lessThan(.002), () => { Discard(); }); return vec4(C.div(o), o.mul(smoothstep(.7, 5.2, away)).mul(.985));
+  })();
+  const G = quad(), puffs = new THREE.Mesh(G, m); puffs.frustumCulled = false; puffs.layers.set(1); puffs.renderOrder = 40; puffs.name = 'tyre smoke'; scene.add(puffs);
+  // the smoke's own shade on the road
+  const dm = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false }), foot = iP.xyz.sub(L.mul(iP.y.div(L.y))); dm.sunBehind = true; dm.positionNode = vec3(foot.x.add(corner.x.mul(iP.w).mul(1.15)), .014, foot.z.add(corner.y.mul(iP.w).mul(1.15))); dm.side = THREE.DoubleSide; const ds = light.sunAt(dm); dm.colorNode = Fn(() => vec4(vec3(.006, .006, .010), smoothstep(1, .1, dot(at, at)).mul(own.x).mul(.17).mul(ds.x)))(); dm.name = 'shade of smoke';
+  const under = new THREE.Mesh(G, dm); under.frustumCulled = false; under.layers.set(1); under.renderOrder = 5; under.name = 'shade of smoke'; scene.add(under);
+  // ---- marks ----
+  const marks = [2, 3].map(w => { const B = new THREE.BufferGeometry(), p = new THREE.BufferAttribute(new Float32Array(SEG * 6), 3), a = new THREE.BufferAttribute(new Float32Array(SEG * 6), 3), I = []; for (let i = 0; i + 1 < SEG; i++) { const e = i * 2; I.push(e, e + 1, e + 2, e + 1, e + 3, e + 2); } B.setIndex(I); B.setAttribute('position', p); B.setAttribute('mark', a); B.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(SEG * 6).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); return { w, B, p, a, n: 0, x: 0, z: 0, on: false, run: 0 }; });
+  const mm = new THREE.MeshStandardNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .5 }), mk = attribute('mark', 'vec3').toVarying('markV'); mm.polygonOffset = true; mm.polygonOffsetFactor = -2; mm.polygonOffsetUnits = -4;
+  mm.colorNode = Fn(() => { const c = mk.y, rib = smoothstep(.10, .16, abs(fract(c.mul(4)).sub(.5))).mul(.35).add(.65), edge = smoothstep(0, .10, c).mul(smoothstep(1, .90, c)), n = texture3D(lumps, vec3(mk.z.mul(.9), c.mul(.6), .3)).level(0).r.mul(.7).add(texture3D(lumps, vec3(mk.z.mul(7), c.mul(4), .7)).level(0).r.mul(.6)); return vec4(vec3(.012, .011, .012), mk.x.mul(edge).mul(rib).mul(smoothstep(.18, .75, n).mul(.6).add(.4)).mul(.86)); })(); mm.name = 'tyre marks';
+  for (const k of marks) { const o = new THREE.Mesh(k.B, mm); o.frustumCulled = false; o.receiveShadow = true; o.renderOrder = 3; o.name = 'tyre marks'; k.B.setDrawRange(0, 0); scene.add(o); k.o = o; }
+  g.part.set.road?.hidden.push(puffs, under);
+  // ---- behaviour ----
+  const list = [], free = [], tmp = []; let born = 0; const owed = [0, 0], S = { heat: 1, give: 0, puffs, marks, slip: [0, 0], u };
+  const rear = (k, out) => { const w = car.wheels[k.w], q = car.thing.quaternion, p = car.thing.position; return out.set(w.x, 0, w.z).applyQuaternion(q).add(p); }, A = new THREE.Vector3(), F = new THREE.Vector3(), R = new THREE.Vector3(), O = new THREE.Vector3();
+  S.update = dt => {
+    if (!(dt > 0)) return; const v = car.thing.velocity, body = car.thing.body, W = body.GetAngularVelocity(), wy = W.GetY(), vx = v.x, vy = v.y, vz = v.z; F.set(0, 0, 1).applyQuaternion(car.thing.quaternion); R.set(1, 0, 0).applyQuaternion(car.thing.quaternion);
+    marks.forEach((k, i) => {
+      rear(k, A); O.copy(A).sub(car.thing.position); const px = vx + wy * O.z, pz = vz - wy * O.x, side = px * R.x + pz * R.z, ahead = px * F.x + pz * F.z, w = car.wheels[k.w], spin = w.w.GetAngularVelocity() * w.radius - ahead, slip = w.touching ? Math.hypot(side, spin < -.8 ? spin : spin > 1.6 ? spin * .5 : 0) : 0, hot = S.slip[i] += (smooth((slip - 2.6) / 5.5) - S.slip[i]) * (1 - Math.exp(-dt / .05));
+      // mark
+      const y = .009, half = .155; if (hot > .06) { const go = Math.hypot(A.x - k.x, A.z - k.z); if (!k.on || go > .14) { if (k.n >= SEG) k.n = 0; if (!k.on) { put(k, 0); k.n++; } k.n++; k.run += k.on ? go : 0; k.x = A.x; k.z = A.z; k.on = true; } put(k, hot); } else if (k.on) { put(k, 0); k.on = false; }
+      function put(k, a) { if (k.n < 1) k.n = 1; const e = (k.n - 1) * 2; for (const s of [-1, 1]) { const o = (e + (s > 0 ? 1 : 0)) * 3; k.p.array[o] = A.x + R.x * half * s; k.p.array[o + 1] = y; k.p.array[o + 2] = A.z + R.z * half * s; k.a.array[o] = a; k.a.array[o + 1] = s > 0 ? 1 : 0; k.a.array[o + 2] = k.run; } k.p.needsUpdate = k.a.needsUpdate = true; k.B.setDrawRange(0, Math.max(0, k.n - 1) * 6); }
+      // smoke
+      owed[i] += hot * dt * 95 * S.heat; while (owed[i] >= 1) { owed[i]--; const s = born++ * 13 + 1, a = dice(s), b = dice(s + 1), c = dice(s + 2), d = dice(s + 3); let j = free.pop(); if (j === undefined) { if (list.length >= MAX) return; j = list.length; list.push({}); } const back = dice(s + 4) * dt;
+        Object.assign(list[j], { on: true, t: back, life: 2.4 + a * 2.2, x: A.x - px * back + (a - .5) * .25, y: .10 + b * .12, z: A.z - pz * back + (c - .5) * .25, vx: px * .20 - F.x * spin * .16 + R.x * side * .10 + (b - .5) * 1.5, vy: .5 + d * 1.1, vz: pz * .20 - F.z * spin * .16 + R.z * side * .10 + (d - .5) * 1.5, r0: .26 + c * .16, seed: d, a: .62 + .5 * hot * a }); }
+    });
+    // the wind of the car sucks fresh smoke along behind it, then it slows, swells and rises
+    const wind = .7, K = Math.exp(-dt * 1.55); tmp.length = 0; const cx = ctx.camera.position.x, cy = ctx.camera.position.y, cz = ctx.camera.position.z;
+    list.forEach((q, j) => { if (!q.on) return; q.t += dt; if (q.t > q.life) { q.on = false; free.push(j); return; } const f = 1 - K, turn = Math.sin(q.x * .9 + q.t * 1.3 + q.seed * 6) * .5, turn2 = Math.cos(q.z * .8 - q.t * 1.1 + q.seed * 9) * .5; q.vx += (wind * .8 + turn - q.vx) * f; q.vz += (wind * .3 + turn2 - q.vz) * f; q.vy += (.42 - q.vy) * f; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; q.r = q.r0 + 1.05 * Math.pow(q.t, .62); q.o = q.a * (.22 + .78 * smooth(q.t / .55)) * smooth(q.t / .05) * Math.pow(q.r0 / q.r, 1.35) * 1.05 * (1 - smooth((q.t / q.life - .45) / .55)); if (q.y < q.r * .55) q.y += (q.r * .55 - q.y) * (1 - Math.exp(-dt * 6)); q.d = (q.x - cx) ** 2 + (q.y - cy) ** 2 + (q.z - cz) ** 2; tmp.push(q); });
+    tmp.sort((a, b) => b.d - a.d); for (let i = 0; i < tmp.length; i++) { const q = tmp[i], o = i * 4; P.array[o] = q.x; P.array[o + 1] = q.y; P.array[o + 2] = q.z; P.array[o + 3] = q.r; Q.array[o] = q.o; Q.array[o + 1] = q.seed; Q.array[o + 2] = q.t; } G.instanceCount = Math.max(1, tmp.length); if (!tmp.length) { P.array[1] = -90; P.array[3] = .01; Q.array[0] = 0; } P.needsUpdate = Q.needsUpdate = true; S.count = tmp.length;
+  }; S.update(1e-5); void mix; void vec2; void sin; void step; return S;
+}

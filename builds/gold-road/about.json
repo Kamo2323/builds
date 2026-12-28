@@ -1,0 +1,18 @@
+{
+  "what":"Drift a cobalt blue hypercar down a spiral ramp and through the flooded streets of an abandoned business district.",
+  "made":"JavaScript, Three.js, WebGPU, Jolt Physics and Blender",
+  "needs":"Node.js 22 or newer and npm for the source. Play the complete game in a desktop browser with WebGPU.",
+  "run":["npm ci","npm test","npm run build"],
+  "left":["The source builds both browser bundles. Play the complete game at https://snooptyx.dev/gold-road.","The artwork, motion capture, fonts and recordings stay out of the source download because some licences limit redistribution.","The offline film tools, recorded drives and development server are omitted."],
+  "credits":[
+    ["How Exciting, shortened and recut","Revolution Void","CC BY 3.0","https://archive.org/details/RevolutionVoid-ThePoliticsOfDesire"],
+    ["CrackingDryWood, cut and mixed","HerbertBoland","CC BY 4.0","https://freesound.org/s/33206/"],
+    ["IR64-CAR, edited","Lopez-Ballester and colleagues","CC BY 4.0","https://zenodo.org/records/15168578"],
+    ["pigeons_wings, edited","Zabuhailo","CC BY 4.0","https://freesound.org/s/242405/"],
+    ["Respirator or Gas Mask Breathing, edited","DeqstersLab","CC BY 4.0","https://freesound.org/s/790828/"],
+    ["Spillway water, edited","nicStage","CC BY 4.0","https://freesound.org/s/458269/"],
+    ["Three.js","Three.js authors","MIT","https://threejs.org/"],
+    ["Jolt Physics","Jorrit Rouwe","MIT","https://github.com/jrouwe/JoltPhysics"],
+    ["FidelityFX Super Resolution 1.0, adapted for WGSL","Advanced Micro Devices, Inc.","MIT","https://github.com/GPUOpen-Effects/FidelityFX-FSR"]
+  ]
+}

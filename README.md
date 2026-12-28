@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/gold-road"><img src="builds/gold-road/still.jpg" width="320" alt="Gold Road"></a></td>
+<td>
+
+**[Gold Road](builds/gold-road)**
+
+Drift a cobalt blue hypercar down a spiral ramp and through the flooded streets of an abandoned business district.
+
+Opus 5.6, 28 December 2026
+
+[Code](builds/gold-road/code) · [Prompt](builds/gold-road/prompt.md) · [Watch](https://snooptyx.dev/builds#gold-road) · [Play it](https://snooptyx.dev/gold-road)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/one-year-head-to-head"><img src="builds/one-year-head-to-head/still.jpg" width="320" alt="A Year in One Take, head to head"></a></td>
 <td>
 

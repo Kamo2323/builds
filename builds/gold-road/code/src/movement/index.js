@@ -1,0 +1,14 @@
+// Part 13: how she moves. Add it after the core:   const move = await ctx.add(movement);   Needs ctx.core. docs/movement.md
+//   move.her   the loaded person (src/bodies/rig.js), or bring your own: { her }
+//   move.free()   from now on another part writes her bones.   move.back()   it is done, she goes on softly from the pose she is in
+import { loadPerson } from '../bodies/rig.js'; import { Library } from './library.js'; import { Body } from './body.js'; import { Seat, CarClip } from './car.js'; import { Life } from './life.js'; import { Hands } from './hands.js'; import { MAIN } from './names.js';
+const base = () => (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
+const FROM = { q: new Float64Array(100), p: new Float64Array(3) };
+export async function create(ctx, o = {}) {
+  const core = ctx.core; if (!core) throw new Error('movement: add the core first (docs/core.md)'); const at = base() + '/movement/', [walk, moves, her, clip] = await Promise.all([Library.load(at + 'walk3'), Library.load(at + 'moves2'), o.her || loadPerson('her'), CarClip.load(at + 'exit')]), body = new Body(core, { walk, moves }), bones = MAIN.map(n => her.bone[n]), G = her.group; if (bones.some(b => !b)) throw new Error('movement: her skeleton has no bone ' + MAIN[bones.findIndex(b => !b)]);
+  let step = 0, free = false, sat = false; const seat = new Seat(core, her, clip, body, !!ctx.film), life = new Life(core, her, body), hands = new Hands(her); let loose = true; core.on('frame', dt => step = dt); core.on('reset', () => body.reset());
+  const part = { name: 'movement', group: o.her ? null : G, her, body, seat, life, hands, switches: {}, free() { free = true; }, back(half) { free = false; const q = FROM.q, g = G; for (let i = 1; i < 25; i++) bones[i].quaternion.toArray(q, i * 4); bones[1].position.toArray(FROM.p); body.from(q, FROM.p, g.position.x, g.position.y, g.position.z, 2 * Math.atan2(g.quaternion.y, g.quaternion.w), half); },
+    write() { const p = body.pose, q = p.q; G.position.set(p.x, p.y, p.z); G.quaternion.set(0, Math.sin(p.yaw / 2), 0, Math.cos(p.yaw / 2)); bones[1].position.set(p.p[0], p.p[1], p.p[2]); for (let i = 1; i < 25; i++) { const k = i * 4; bones[i].quaternion.set(q[k], q[k + 1], q[k + 2], q[k + 3]); } her.solve(); },
+    update() { if (free || step <= 0) return; const dt = step; step = 0; seat.always(dt); if (seat.active() && seat.update(dt)) { sat = true; life.face(dt, seat.gaze); return; } if (sat) { sat = false; loose = true; if (!seat.leave()) part.back(.16); life.arrive(); } body.update(dt); part.write(); { const p = core.player, a = body.act, on = a?.name && a.fingers, e = p.speed > 4.6 ? 'run' : p.speed > 2.2 ? 'jog' : 'easy'; hands.step(dt, on ? on[0] : e, on ? on[1] : e, loose); loose = false; } life.face(dt); }, dispose() { her.dispose?.(); } };
+  body.update(1 / 60); part.write(); return part;
+}

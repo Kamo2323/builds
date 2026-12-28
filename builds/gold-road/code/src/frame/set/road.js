@@ -1,0 +1,19 @@
+// The road surface of the film set, until the world part brings its own: the finished asphalt of the concrete part (worn lines, patches, tar, cracks, tyre marks, damp hollows) laid onto the test road, with a true mirror in the wet spots.
+import * as THREE from 'three/webgpu'; import { Fn, vec2, vec3, vec4, float, texture, uniform, positionWorld, cameraPosition, normalize, dot, pow, smoothstep, mix, sin } from 'three/tsl';
+import { loadConcreteTextures } from '../../concrete/tex.js'; import { roadMaterial } from '../../concrete/road.js'; import { controls } from '../../concrete/material.js'; import { Mirror } from '../../water/mirror.js';
+const HALF = 4.85, D0 = -5.3, D1 = 5.05, ACROSS = 24, STEP = .5;
+const wave = (s, a, b) => Math.sin(s * a + b) * .5 + .5;
+export async function newRoad(g) {
+  const { scene, path, ctx } = g, old = scene.children.find(o => o.isMesh && !o.isInstancedMesh && o.geometry.attributes.uv && o.geometry.index?.count === 220 * 6); if (!old) throw new Error('the test road was not found'); const [A, B] = [-30, 190];
+  const tex = await loadConcreteTextures(), ctl = controls(), P = [], N = [], U = [], S = [], I = [], n = Math.round((B - A) / STEP), W = ACROSS + 1; ctl.wet.value = .36; ctl.age.value = 1.25; ctl.dust.value = .7; ctl.moss.value = .55;
+  for (let i = 0; i <= n; i++) { const s = A + i * STEP, f = path.at(s); for (let j = 0; j < W; j++) { const d = D0 + (D1 - D0) * j / ACROSS, rut = Math.exp(-(((Math.abs(Math.abs(d) - 2.0) - .86) / .4) ** 2)), low = wave(s, .11, 1) * wave(s, .043, 2.2) * wave(d, .9, s * .03); P.push(f.p[0] + f.r[0] * d, f.p[1], f.p[2] + f.r[2] * d); N.push(0, 1, 0); U.push(s, HALF); S.push(d, rut * .006 * wave(s, .07, .4) + low * .017 + Math.max(0, Math.abs(d) - 4.1) * .006, 99, .15 + .35 * wave(s, .031, 4)); } if (i) for (let j = 0; j < W - 1; j++) { const e = i * W + j, k = e - W; I.push(k, k + 1, e, k + 1, e + 1, e); } }
+  const G = new THREE.BufferGeometry(), at = (k, a, c) => G.setAttribute(k, new THREE.Float32BufferAttribute(a, c)), V = P.length / 3; at('position', P, 3); at('normal', N, 3); at('uv', U, 2); at('sp', S, 4); at('iA', Array.from({ length: V }, () => [400, 1, .37, 0]).flat(), 4); G.setIndex(I);
+  { const [a, b, c] = I, v = k => new THREE.Vector3(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]); if (v(b).sub(v(a)).cross(v(c).sub(v(a))).y < 0) for (let i = 0; i < I.length; i += 3) [I[i + 1], I[i + 2]] = [I[i + 2], I[i + 1]]; G.setIndex(I); }
+  const m = roadMaterial(tex, { ctl }); m.colorNode = m.colorNode.mul(vec3(.74, .71, .69)); const mirror = new Mirror(.75), on = uniform(1), r0 = m.roughnessNode, wet = smoothstep(.34, .09, r0).mul(on).toVar('roadWet');
+  // what stands over the wet spots, drawn from below the road. A thin film over rough stone trembles a little
+  const seen = Fn(() => { const p = positionWorld, t = vec2(sin(p.x.mul(7.1).add(sin(p.z.mul(3.3)).mul(2))), sin(p.z.mul(8.3).add(sin(p.x.mul(2.9)).mul(2)))).mul(.010), q = mirror.vp.mul(vec4(p.x.add(t.x), p.y, p.z.add(t.y), 1)).toVar(), at = vec2(q.x.div(q.w).mul(.5).add(.5), float(.5).sub(q.y.div(q.w).mul(.5))); return texture(mirror.rt.texture, at.clamp(.002, .998)).level(0).rgb; })();
+  const V1 = normalize(cameraPosition.sub(positionWorld)), F = pow(dot(V1, vec3(0, 1, 0)).clamp(0, 1).oneMinus(), 5).mul(.93).add(.03); m.emissiveNode = seen.min(vec3(14)).mul(F).mul(wet); m.roughnessNode = mix(r0, .7, wet);
+  const o = new THREE.Mesh(G, m); o.name = 'road of the set'; o.receiveShadow = true; o.castShadow = false; o.matrixAutoUpdate = false; scene.add(o); old.removeFromParent(); const hidden = [o];
+  mirror.every = 4;      // the mirrored picture keeps the eye it was drawn for, so it may serve four sub-pictures
+  ctx.view.pre.push(v => { if (mirror.on && !(v.sub && v.sub.i % mirror.every)) v._timed('road mirror', () => mirror.render(ctx.renderer, scene, ctx.camera, 0, hidden)); }); return { mesh: o, ctl, mirror, on, hidden };
+}

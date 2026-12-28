@@ -1,0 +1,4 @@
+// Every place in the game. Nobody has to change this file: each part changes only its own.
+import light from './light.js'; import world from './world.js'; import road from './road.js'; import buildings from './buildings.js'; import water from './water.js'; import plants from './plants.js'; import props from './props.js'; import driving from './driving.js'; import car from './car.js';
+import paint from './paint.js'; import cabin from './cabin.js'; import her from './her.js'; import men from './men.js'; import fight from './fight.js'; import effects from './effects.js'; import sound from './sound.js'; import trace from './trace.js'; import race from './race.js'; import menu from './menu.js';
+export const LIST = [light, world, road, buildings, water, plants, props, driving, car, paint, cabin, her, men, fight, effects, sound, trace, race, menu].sort((a, b) => a.order - b.order);

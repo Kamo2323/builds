@@ -1,0 +1,18 @@
+// Tyre marks: a dark ribbon under each wheel that slides, lying on the road also where it climbs or leans. One drawing for all four, the oldest metres are overwritten.
+import * as THREE from 'three/webgpu'; import { Fn, attribute, vec3, vec4, smoothstep, abs, fract, texture3D } from 'three/tsl';
+export class Marks {
+  constructor(g, lumps, { seg = 620 } = {}) {
+    this.g = g; this.seg = seg; const N = seg * 4, B = this.B = new THREE.BufferGeometry(), I = []; for (let w = 0; w < 4; w++) for (let i = 0; i + 1 < seg; i++) { const e = (w * seg + i) * 2; I.push(e, e + 1, e + 2, e + 1, e + 3, e + 2); } this.p = new THREE.BufferAttribute(new Float32Array(N * 6), 3); this.a = new THREE.BufferAttribute(new Float32Array(N * 6), 3); B.setIndex(I); B.setAttribute('position', this.p); B.setAttribute('mark', this.a); B.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N * 6).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+    this.w = [0, 1, 2, 3].map(i => ({ from: i * seg, n: 0, on: false, x: 0, y: 0, z: 0, run: i * 40 })); const m = new THREE.MeshStandardNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .55 }), mk = attribute('mark', 'vec3').toVarying('markV'); m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4;
+    m.colorNode = Fn(() => { const c = mk.y, rib = smoothstep(.10, .16, abs(fract(c.mul(4)).sub(.5))).mul(.35).add(.65), edge = smoothstep(0, .12, c).mul(smoothstep(1, .88, c)), n = texture3D(lumps, vec3(mk.z.mul(.9), c.mul(.6), .3)).level(0).r.mul(.7).add(texture3D(lumps, vec3(mk.z.mul(7), c.mul(4), .7)).level(0).r.mul(.6)); return vec4(vec3(.012, .011, .012), mk.x.mul(edge).mul(rib).mul(smoothstep(.18, .75, n).mul(.6).add(.4)).mul(.84)); })(); m.name = 'tyre marks';
+    const o = this.mesh = new THREE.Mesh(B, m); o.frustumCulled = false; o.receiveShadow = true; o.renderOrder = 3; o.name = 'tyre marks'; o.userData.dry = true; g.scene.add(o); this.R = new THREE.Vector3(); this.U = new THREE.Vector3();
+  }
+  // the pair after the newest one always lies on it with no colour, and the next half of the ribbon is wiped before the ribbon gets there: so no piece ever reaches back to old places
+  put(k, w, i, hot) { this.lay(k, k.n - 1, w, i, hot); this.lay(k, k.n, w, i, 0); }
+  lay(k, n, w, i, hot) { const e = (k.from + n % this.seg) * 2, half = i < 2 ? .125 : .155, { p, a, R, U } = this; for (let s = -1; s < 2; s += 2) { const o = (e + (s > 0 ? 1 : 0)) * 3; p.array[o] = w.px + R.x * half * s + U.x * .014; p.array[o + 1] = w.py + R.y * half * s + U.y * .014; p.array[o + 2] = w.pz + R.z * half * s + U.z * .014; a.array[o] = hot; a.array[o + 1] = s > 0 ? 1 : 0; a.array[o + 2] = k.run; } p.addUpdateRange(e * 3, 6); a.addUpdateRange(e * 3, 6); p.needsUpdate = a.needsUpdate = true; }
+  next(k) { const h = this.seg / 2, n = k.n + 3; if (n % h === 0) { const from = (k.from + n % this.seg) * 6; for (let o = from; o < from + h * 6; o += 3) this.a.array[o] = 0; this.a.addUpdateRange(from, h * 6); } if (++k.n >= this.seg) { k.n = 1; k.on = false; } }
+  update(v) {
+    const q = v.thing.quaternion; this.R.set(1, 0, 0).applyQuaternion(q); this.U.set(0, 1, 0).applyQuaternion(q); this.p.clearUpdateRanges(); this.a.clearUpdateRanges(); v.wheels.forEach((w, i) => { const k = this.w[i], hot = w.touching && w.wet < .01 && w.px !== undefined ? Math.min(1, w.skid * 1.15) : 0;
+      if (hot > .05) { const go = Math.hypot(w.px - k.x, w.py - k.y, w.pz - k.z); if (go > 4 && k.on) { k.on = false; } if (!k.on || go > .16) { if (!k.on) { this.next(k); this.put(k, w, i, 0); } this.next(k); k.run += k.on ? go : 0; k.x = w.px; k.y = w.py; k.z = w.pz; k.on = true; } this.put(k, w, i, hot); } else if (k.on) { this.put(k, w, i, 0); k.on = false; } });
+  }
+}

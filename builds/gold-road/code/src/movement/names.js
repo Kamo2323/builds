@@ -1,0 +1,1 @@
+export const MAIN = ['root', 'pelvis', 'spine_01', 'spine_02', 'spine_03', 'spine_04', 'neck_01', 'neck_02', 'head', ...['l', 'r'].flatMap(s => ['clavicle', 'upperarm', 'lowerarm', 'hand'].map(n => `${n}_${s}`)), ...['l', 'r'].flatMap(s => ['thigh', 'calf', 'foot', 'ball'].map(n => `${n}_${s}`))];
