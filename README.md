@@ -17,7 +17,7 @@ Drift a cobalt blue hypercar down a spiral ramp and through the flooded streets 
 
 Opus 5.6, 28 December 2026
 
-[Code](builds/gold-road/code) · [Prompt](builds/gold-road/prompt.md) · [Watch](https://snooptyx.dev/builds#gold-road) · [Play it](https://snooptyx.dev/gold-road)
+[Code](builds/gold-road/code) · [Prompt](builds/gold-road/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2137563801692352672) · [Play it](https://snooptyx.dev/gold-road)
 
 </td>
 </tr>

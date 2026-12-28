@@ -2,16 +2,16 @@
 
 [![Star this repo](https://img.shields.io/github/stars/Kamo2323/builds?style=for-the-badge&logo=github&label=Star%20this%20repo&color=e3b341&labelColor=161b22)](https://github.com/Kamo2323/builds)
 
-[![A still from Gold Road](still.jpg)](https://snooptyx.dev/builds#gold-road)
+[![A still from Gold Road](still.jpg)](https://x.com/SnooptyX/status/2137563801692352672)
 
 Drift a cobalt blue hypercar down a spiral ramp and through the flooded streets of an abandoned business district.
 
 | | |
 | --- | --- |
 | Model | Opus 5.6 |
-| Published | 28 December 2026 |
+| Posted | 28 December 2026 |
 | Made with | JavaScript, Three.js, WebGPU, Jolt Physics and Blender |
-| Watch | [snooptyx.dev](https://snooptyx.dev/builds#gold-road) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2137563801692352672) · [snooptyx.dev](https://snooptyx.dev/builds#gold-road) |
 | Play it | https://snooptyx.dev/gold-road |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
