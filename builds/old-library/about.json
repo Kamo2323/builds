@@ -1,0 +1,384 @@
+{
+ "what": "A 24-second walk through an old library in one unbroken shot, where a book slides off its shelf, floats and opens.",
+ "made": "Blender, Python, FFmpeg",
+ "needs": "An NVIDIA card with OptiX, Blender 5.3.1, FFmpeg and Python 3.14 with the packages in `requirements.txt`. Set `BLENDER` to the Blender program if it is not on the path. The labels use four Windows fonts.",
+ "run": [
+  "pip install -r requirements.txt",
+  "python fetch_assets.py folders",
+  "python fetch_assets.py get",
+  "# save the 26 pictures from MANUAL_DOWNLOADS.md by hand, then run steps 2 to 8 in README.md",
+  "python -B film.py render",
+  "python -B film.py grade",
+  "python -B film.py film"
+ ],
+ "left": [
+  "The source photos, scans, textures and recordings, about 945 MB. `fetch_assets.py get` downloads them.",
+  "26 pictures of old books from the Wellcome Collection. `MANUAL_DOWNLOADS.md` has the link for each one, because the site refuses scripts.",
+  "The fonts Palatino, Times New Roman Bold, Georgia Bold and Garamond Bold. They come with Windows or Office.",
+  "The finished textures, the sound, the frames and the film. The scripts make them.",
+  "The script that sent the frames to three rented cards. `film.py` renders on one computer instead."
+ ],
+ "extra": "All the steps in order are in [code/README.md](code/README.md). The final render had 400 samples per pixel and took 65 minutes on three RTX 5090 cards.\n\nI have not tested a full rebuild from this folder. The checks without Blender pass, and the last step made a complete film from the original frames. A new render will differ a little, because most frames were rendered before one last change to a desk.\n\nGPT-6.3 Astra wrote the first version of eleven scripts, with the layout, the walk and the render, and later reviewed the film. Opus 5.6 took over and built the library.",
+ "credits": [
+  [
+   "Step timing contains information from the Gait Dynamics in Neuro-Degenerative Disease Data Base, which is made available under the ODC Attribution License 1.0",
+   "Jeffrey Hausdorff, PhysioNet",
+   "ODC Attribution License 1.0",
+   "https://physionet.org/content/gaitndd/1.0.0/"
+  ],
+  [
+   "Sound: R10-55 Slow Confident Footsteps",
+   "USC Cinema / Sunset Editorial Collection",
+   "CC0 1.0",
+   "https://archive.org/details/Red_Library_Footsteps_2"
+  ],
+  [
+   "Sound: R10-12 Heavy Leather and Wood Foley",
+   "USC Cinema / Sunset Editorial Collection",
+   "CC0 1.0",
+   "https://archive.org/details/Red_Library_Foley_Props_1"
+  ],
+  [
+   "Sound: R19-09 Putting Objects onto Wooden Table",
+   "USC Cinema / Sunset Editorial Collection",
+   "CC0 1.0",
+   "https://archive.org/details/Red_Library_Foley_Props_2"
+  ],
+  [
+   "Sound: Nightingale floor, former library in Potsdam",
+   "Peter Cusack",
+   "Public Domain Mark 1.0",
+   "https://archive.org/details/aporee_33914_39009"
+  ],
+  [
+   "Sound: reading room, National and University Library, Ljubljana",
+   "OR poiesis",
+   "Public Domain Mark 1.0",
+   "https://archive.org/details/aporee_17582_20460"
+  ],
+  [
+   "Sound: Blackbird song, Valley Traouiero, Tregastel",
+   "Yponomeutaneko !",
+   "Public Domain Mark 1.0",
+   "https://archive.org/details/aporee_45002_51132"
+  ],
+  [
+   "LeafSet028",
+   "ambientCG",
+   "CC0 1.0",
+   "https://ambientcg.com/view?id=LeafSet028"
+  ],
+  [
+   "LeafSet017",
+   "ambientCG",
+   "CC0 1.0",
+   "https://ambientcg.com/view?id=LeafSet017"
+  ],
+  [
+   "LeafSet007",
+   "ambientCG",
+   "CC0 1.0",
+   "https://ambientcg.com/view?id=LeafSet007"
+  ],
+  [
+   "SurfaceImperfections007",
+   "ambientCG",
+   "CC0 1.0",
+   "https://ambientcg.com/view?id=SurfaceImperfections007"
+  ],
+  [
+   "SurfaceImperfections013",
+   "ambientCG",
+   "CC0 1.0",
+   "https://ambientcg.com/view?id=SurfaceImperfections013"
+  ],
+  [
+   "Jacaranda Tree",
+   "Rico Cilliers, Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/jacaranda_tree"
+  ],
+  [
+   "Autumn Park",
+   "Sergej Majboroda, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/autumn_park"
+  ],
+  [
+   "Worn Rock Natural 01",
+   "Rob Tuytel, Dimitrios Savva, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/worn_rock_natural_01"
+  ],
+  [
+   "Sandstone Blocks 08",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/sandstone_blocks_08"
+  ],
+  [
+   "Sandstone Blocks 04",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/sandstone_blocks_04"
+  ],
+  [
+   "Old Stone Wall",
+   "Charlotte Baglioni, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/old_stone_wall"
+  ],
+  [
+   "Roof Slates 02",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/roof_slates_02"
+  ],
+  [
+   "Grass Path 3",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/grass_path_3"
+  ],
+  [
+   "Ceiling, Austrian, about 1500",
+   "The Met",
+   "CC0 1.0",
+   "https://www.metmuseum.org/art/collection/search/471063"
+  ],
+  [
+   "Ceiling, Spanish, 16th century",
+   "The Met",
+   "CC0 1.0",
+   "https://www.metmuseum.org/art/collection/search/451373"
+  ],
+  [
+   "Rough Wood",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/rough_wood"
+  ],
+  [
+   "Dark Wooden Planks",
+   "Amal Kumar, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/dark_wooden_planks"
+  ],
+  [
+   "Raw Wooden Floor 01",
+   "Charlotte Baglioni, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/raw_wooden_floor_01"
+  ],
+  [
+   "Wood Floor",
+   "Dimitrios Savva, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/wood_floor"
+  ],
+  [
+   "Wood Planks",
+   "Amal Kumar, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/wood_planks"
+  ],
+  [
+   "Painted Plaster Wall",
+   "Amal Kumar, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/painted_plaster_wall"
+  ],
+  [
+   "Plastered Wall 03",
+   "Rob Tuytel, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/plastered_wall_03"
+  ],
+  [
+   "Oak Veneer 03",
+   "Jenelle van Heerden, Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/oak_veneer_03"
+  ],
+  [
+   "Wicker surface (colour, gloss, relief)",
+   "Kuutti Siitonen",
+   "CC0 1.0",
+   "https://polyhaven.com/a/wicker_basket_01"
+  ],
+  [
+   "Plain gilt frame",
+   "Rob Tuytel, Rico Cilliers",
+   "CC0 1.0",
+   "https://polyhaven.com/a/fancy_picture_frame_01"
+  ],
+  [
+   "Carved gilt frame",
+   "Rob Tuytel, Rico Cilliers",
+   "CC0 1.0",
+   "https://polyhaven.com/a/fancy_picture_frame_02"
+  ],
+  [
+   "Spectacles",
+   "Sean Buckley",
+   "CC0 1.0",
+   "https://polyhaven.com/a/round_spectacles"
+  ],
+  [
+   "Three pages of the open book, page images 102 to 104: Curtis's Botanical Magazine, volume 24, London 1806",
+   "John Sims, editor. Scan by the Wellcome Library, hosted by archive.org, Public Domain Mark, as archive.org states it",
+   "Public Domain Mark",
+   "https://archive.org/details/s1id13292260"
+  ],
+  [
+   "Portrait of Mrs. Leneve, c. 1657",
+   "Peter Lely",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1942.247"
+  ],
+  [
+   "Charles Apthorp, 1748",
+   "Robert Feke",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1919.1006"
+  ],
+  [
+   "Rest on the Flight into Egypt, early 1640s",
+   "Claude Lorrain",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1962.151"
+  ],
+  [
+   "Saint Jerome, c. 1638-40",
+   "Jusepe de Ribera",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1961.219"
+  ],
+  [
+   "Interior of a Church, c. 1680",
+   "Emanuel de Witte",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1971.1"
+  ],
+  [
+   "Portrait of Francesca Gommi Maratti, c. 1701",
+   "Carlo Maratti",
+   "CC0 1.0",
+   "https://clevelandart.org/art/2018.1"
+  ],
+  [
+   "Portrait of Cardinal Guillaume Dubois, 1723",
+   "Hyacinthe Rigaud",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1967.17"
+  ],
+  [
+   "Jeremiah Belknap, c. 1758",
+   "Joseph Badger",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1919.1016"
+  ],
+  [
+   "Portrait of a Man, c. 1620",
+   "Tanzio da Varallo",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1985.143"
+  ],
+  [
+   "Portrait of Colonel Charles Heathcote, c. 1771-72",
+   "Joseph Wright of Derby",
+   "CC0 1.0",
+   "https://clevelandart.org/art/2017.100"
+  ],
+  [
+   "Portrait of Tieleman Roosterman, 1634",
+   "Frans Hals",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1999.173"
+  ],
+  [
+   "Silver Wine Jug, Ham, and Fruit, c. 1660-66",
+   "Abraham van Beyeren",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1960.80"
+  ],
+  [
+   "Portrait of Infante Don Luis de Borbon, c. 1776",
+   "Anton Raphael Mengs",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1966.14"
+  ],
+  [
+   "Portrait of a Woman, c. 1665",
+   "Gerard ter Borch",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1944.93"
+  ],
+  [
+   "Portrait of George Pitt, First Baron Rivers, 1769",
+   "Thomas Gainsborough",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1971.2"
+  ],
+  [
+   "A Bearded Man Wearing a Hat, c. 1655-60",
+   "Rembrandt van Rijn",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1950.252"
+  ],
+  [
+   "The Botanical Magazine or Flower Garden Displayed: Plate 929, Symphyum Asperrim. Prickley Comfrey. Symphytum asperum , 1806",
+   "Francis Sansom (British, 1815), Thomas Curtis (British, 1846–1920), Sydenham Edwards (British, 1768–1819). Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/2005.334"
+  ],
+  [
+   "The Botanical Magazine or Flower Garden Displayed: Plate 931, Phytolacca Decandra. Virginian Poke. Phytolaca Americana , 1806",
+   "Francis Sansom (British, 1815), Thomas Curtis (British, 1846–1920), Sydenham Edwards (British, 1768–1819). Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/2005.335"
+  ],
+  [
+   "Gospel Book with Commentaries, c. 1000-1100",
+   "Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1942.152"
+  ],
+  [
+   "Brown Leather",
+   "Poly Haven",
+   "CC0 1.0",
+   "https://polyhaven.com/a/brown_leather"
+  ],
+  [
+   "The Gotha Missal, c. 1375",
+   "Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1962.287"
+  ],
+  [
+   "Chest, c. 1490-1520, for the oak of the bookcases",
+   "Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1971.281"
+  ],
+  [
+   "Chest, 1600s, for the oak of the bookcases",
+   "Cleveland Museum of Art",
+   "CC0 1.0",
+   "https://clevelandart.org/art/1975.173"
+  ],
+  [
+   "41 photos of old bindings, each listed in code/CREDITS.md",
+   "Wikimedia Commons, most from the Bibliothèque municipale de Reims",
+   "CC0 or public domain",
+   "https://commons.wikimedia.org/"
+  ],
+  [
+   "Photos of 26 old books, each listed in code/CREDITS.md",
+   "Wellcome Collection",
+   "Public Domain Mark",
+   "https://wellcomecollection.org/"
+  ]
+ ]
+}

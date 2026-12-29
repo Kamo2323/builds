@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/old-library"><img src="builds/old-library/still.jpg" width="320" alt="The Old Library"></a></td>
+<td>
+
+**[The Old Library](builds/old-library)**
+
+A 24-second walk through an old library in one unbroken shot, where a book slides off its shelf, floats and opens.
+
+Opus 5.6 and GPT-6.3 Astra, 29 December 2026
+
+[Code](builds/old-library/code) · [Prompt](builds/old-library/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2137937211652026473)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/gold-road"><img src="builds/gold-road/still.jpg" width="320" alt="Gold Road"></a></td>
 <td>
 

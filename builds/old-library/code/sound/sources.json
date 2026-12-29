@@ -1,0 +1,287 @@
+{
+ "steps": {
+  "file": "R10-55-Slow Confident Footsteps.wav",
+  "title": "R10-55 Slow Confident Footsteps",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial Collection (Red Library)",
+  "licence": "CC0 1.0",
+  "use": "all footsteps",
+  "pause": [
+   0.34,
+   0.7
+  ],
+  "impacts": [
+   0.748,
+   1.53,
+   2.293,
+   3.086,
+   3.833,
+   4.608,
+   5.407,
+   6.223,
+   6.983,
+   7.791,
+   8.566,
+   9.342,
+   10.085,
+   10.85,
+   11.615,
+   12.369,
+   13.154,
+   13.904,
+   14.627,
+   15.409,
+   16.176,
+   16.938,
+   17.693,
+   18.453,
+   19.238,
+   19.979,
+   20.757,
+   21.527,
+   22.273,
+   23.013,
+   23.781,
+   24.564,
+   24.926,
+   25.341,
+   26.109,
+   26.858,
+   27.628,
+   28.38,
+   29.161,
+   29.889,
+   30.687,
+   31.445,
+   32.226
+  ],
+  "order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   33,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ]
+ },
+ "leather": {
+  "file": "R10-12-Heavy Leather and Wood Foley.wav",
+  "title": "R10-12 Heavy Leather and Wood Foley",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial Collection (Red Library)",
+  "licence": "CC0 1.0",
+  "use": "the book rubs on its neighbours, the cover bends",
+  "cut": [
+   5.2,
+   8.05
+  ],
+  "ticks": [
+   [
+    3.31,
+    3.46
+   ],
+   [
+    5.41,
+    5.56
+   ],
+   [
+    6.7,
+    6.85
+   ],
+   [
+    8.54,
+    8.7
+   ]
+  ]
+ },
+ "knock": {
+  "file": "R19-09-Putting Objects onto Wooden Table.wav",
+  "title": "R19-09 Putting Objects onto Wooden Table",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial Collection (Red Library)",
+  "licence": "CC0 1.0",
+  "use": "the neighbour tips over",
+  "hits": [
+   7.71,
+   11.1
+  ],
+  "pause": [
+   17.1,
+   17.8
+  ]
+ },
+ "paper": {
+  "file": "R17-54-Turning Magazine Pages.wav",
+  "title": "R17-54 Turning Magazine Pages",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial Collection (Red Library)",
+  "licence": "CC0 1.0",
+  "use": "leaves 1 to 11",
+  "pause": [
+   0.25,
+   0.78
+  ],
+  "cover": [
+   "paper",
+   0.92,
+   1.6
+  ],
+  "leaves": [
+   [
+    "paper",
+    2.5,
+    2.98
+   ],
+   [
+    "paper",
+    4.18,
+    4.6
+   ],
+   [
+    "paper",
+    6.3,
+    6.55
+   ],
+   [
+    "paper",
+    5.52,
+    5.98
+   ],
+   [
+    "paper",
+    3.15,
+    3.66
+   ],
+   [
+    "paper",
+    7.5,
+    7.74
+   ],
+   [
+    "paper",
+    9.22,
+    9.74
+   ],
+   [
+    "paper",
+    10.86,
+    11.32
+   ],
+   [
+    "paper",
+    1.62,
+    2.3
+   ],
+   [
+    "paper",
+    9.95,
+    10.35
+   ],
+   [
+    "paper",
+    11.38,
+    12.02
+   ]
+  ]
+ },
+ "birds": {
+  "file": "blackbird_tregastel_5s_to_45s.flac",
+  "title": "Blackbird song [Valley Traouiero], Tregastel, France",
+  "page": "https://archive.org/details/aporee_45002_51132",
+  "author": "Yponomeutaneko !",
+  "licence": "Public Domain Mark 1.0",
+  "use": "birds behind the glass",
+  "cut": [
+   1.6,
+   30.0
+  ],
+  "level": -46.0
+ },
+ "room": {
+  "file": "reading_room_ljubljana_parts.flac",
+  "title": "National and University Library, Ljubljana, reading room",
+  "page": "https://archive.org/details/aporee_17582_20460",
+  "author": "OR poiesis",
+  "licence": "Public Domain Mark 1.0",
+  "use": "the sound of the room itself",
+  "cuts": [
+   [
+    11.0,
+    19.0
+   ],
+   [
+    21.0,
+    29.0
+   ],
+   [
+    1.0,
+    9.0
+   ],
+   [
+    31.0,
+    39.0
+   ]
+  ],
+  "level": -48.5,
+  "notch": [
+   100,
+   60,
+   120
+  ],
+  "from_original": [
+   "23 to 33 s",
+   "132 to 142 s",
+   "263 to 273 s",
+   "52 to 62 s"
+  ]
+ },
+ "creak": {
+  "file": "creaky_floor_potsdam_20s_to_40s.flac",
+  "title": "Nightingale floor, a pressure of creaks, squeaks and groans, Potsdam",
+  "page": "https://archive.org/details/aporee_33914_39009",
+  "author": "Peter Cusack",
+  "licence": "Public Domain Mark 1.0",
+  "use": "one loose board",
+  "cut": [
+   7.57,
+   8.06
+  ],
+  "pause": [
+   7.08,
+   7.36
+  ]
+ }
+}
