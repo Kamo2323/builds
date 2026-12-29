@@ -13,7 +13,7 @@ export function geometryOf({ positions, index = null, colour, fill, kind = 0 }) 
 export const lit = (P, colour, { through = 0, fill = null, n = normalWorld } = {}) => Fn(() => {
   const l = P.light, N = n.toVar(), v = cameraPosition.sub(positionWorld), s = through ? N.mul(dot(N, v).sign()).toVar() : N, nl = dot(s, L).toVar(), sun = l.sunAt({ sunBehind: true }).mul(l.sunColour), back = through ? max(nl.negate(), 0).mul(through) : float(0);
   const out = colour.mul(max(nl, 0).add(back)).mul(sun).add(fill ? fill : l.points.at(positionWorld, s).mul(l.points.room ? l.points.room(positionWorld, s) : 1).mul(colour)).mul(1 / Math.PI).toVar();
-  If(P.lamps.level.greaterThan(0), () => { const b = P.lamps.at(positionWorld).xyz; out.addAssign(colour.mul(max(dot(b, s), 0).add(through ? max(dot(b, s).negate(), 0).mul(through) : float(0))).mul(P.lamps.colour).mul(1 / Math.PI)); }); return out;
+  if (P.lamps.used) If(P.lamps.level.greaterThan(0), () => { const b = P.lamps.at(positionWorld).xyz; out.addAssign(colour.mul(max(dot(b, s), 0).add(through ? max(dot(b, s).negate(), 0).mul(through) : float(0))).mul(P.lamps.colour).mul(1 / Math.PI)); }); return out;
 })();
 export function simpleMaterial(P) {
   const m = new THREE.MeshBasicNodeMaterial({ side: THREE.FrontSide }); m.name = 'simple world'; m.lights = false; m.fog = false;

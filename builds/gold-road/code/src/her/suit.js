@@ -24,6 +24,7 @@ export class Sewn {
 Sewn.prototype.dress = Points.prototype.dress; Sewn.prototype.shape = Points.prototype.shape;
 // Cloth: soft edge of the light, a little fuzz against the light, hardly any shine until it is wet. Brass parts mirror.
 class ClothLight extends THREE.LightingModel {
+  everyPoint = true;                                                          // calm4 asks the points next door, so the light may not be left out at some of them (src/light/skip.js)
   constructor(o) { super(); this.o = o; }
   direct({ lightDirection: L, lightColor: raw, reflectedLight }) {
     const lightColor = calm4(raw);

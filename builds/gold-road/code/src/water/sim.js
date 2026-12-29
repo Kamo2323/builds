@@ -1,5 +1,5 @@
 // Runs everything that moves water: calm waves, rings, the flood, the light nets. One command list per frame, no memory made per frame.
-import { Gpu } from './gpu.js';
+import { Gpu } from './gpu.js'; import { Stir } from './stir.js';
 import fftCode from './wgsl/fft.wgsl'; import ambCode from './wgsl/ambient.wgsl'; import ripCode from './wgsl/ripple.wgsl'; import floCode from './wgsl/flood.wgsl'; import carCode from './wgsl/carry.wgsl'; import netCode from './wgsl/nets.wgsl'; import blitCode from './wgsl/blit.wgsl'; import mipCode from './wgsl/mip.wgsl';
 import { L as LEVEL } from '../shared/level.js'; const U = GPUBufferUsage, X = GPUTextureUsage, NETS = new Map(); let turns = 0; // the lists of net corners are the same for every water (6 MB each)
 function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -23,7 +23,7 @@ export class Sim {
     this.rip = g.texture(this.N, this.N, { mips: 5, repeat: true, aniso: 4, label: 'water rings' }); this.bub = g.texture(this.N, this.N, { repeat: true, label: 'water bubbles' });
     this.fa = g.texture(o.nx, o.nz, { label: 'flood level' }); this.fb = g.texture(o.nx, o.nz, { label: 'flood slope' }); this.fc = g.texture(o.nx, o.nz, { label: 'flood wet' });
     this.turn = turns++; this.nets = o.nets.map((n, i) => ({ ...n, tex: g.texture(n.res, n.res, { format: 'r16float', mips: 5, repeat: n.up === 2, usage: X.RENDER_ATTACHMENT | X.TEXTURE_BINDING | X.COPY_SRC, aniso: 4, label: 'light net ' + n.name }), u: g.uniform(16, 'net ' + i), at: [0, 0] }));
-    this.splats = new Float32Array(64 * 8); this.nSplats = 0; this.touched = false; this.floodOn = false; this.gate = { q: 0, jet: 0, silt: 0 }; this.bodies = []; this.back = { busy: 0, data: new Float32Array((o.nx / 4) * (o.nz / 4) * 4), fresh: false }; this.wetTop = new Float32Array((o.nx / 4) * (o.nz / 4)).fill(-99);
+    this.splats = new Float32Array(64 * 8); this.nSplats = 0; this.touched = false; this.stir = new Stir(this.N * this.cell / 2); this.floodOn = false; this.gate = { q: 0, jet: 0, silt: 0 }; this.bodies = []; this.back = { busy: 0, data: new Float32Array((o.nx / 4) * (o.nz / 4) * 4), fresh: false }; this.wetTop = new Float32Array((o.nx / 4) * (o.nz / 4)).fill(-99);
   }
   async init(sunlit, moving) {
     const g = this.g, d = g.d, o = this.o, N = this.N, LOG = Math.log2(N), M = 256;
@@ -63,13 +63,15 @@ export class Sim {
     const uA = this.uA; uA.data[0] = this.time; uA.data[1] = f.depth; uA.data[2] = o.calm.l0; uA.data[3] = o.calm.l1; uA.push();
     const enc = d.createCommandEncoder(); let c;
     const go = (p, b, x, y = 1) => { c.setPipeline(p); c.setBindGroup(0, b); c.dispatchWorkgroups(x, y); };
-    c = enc.beginComputePass({ timestampWrites: g.stamp('calm') }); go(P.spectrum, G.spectrum, 32, 32); go(P.ar, G.ar, 256); go(P.ac, G.ac, 256); go(P.ambWrite, G.ambWrite, 32, 32); for (const t of [0, 1]) for (const m of this.downs[t]) go(P.down, m.g, m.n, m.n); c.end();
-    // Playing: rings are only made 13 m round the eye, and a net ends size / 2 + lead from it. What cannot reach the water from where the eye is waits (a water seen from the road cost .7 ms this way). Untouched water stays all zero, so skip the ring simulation once warmed up (time >= 1) until a splat enters
-    if (this.nSplats > 0) this.touched = true;
+    // Playing: from 30 m on the calm waves are worked out every second picture, the waters in turn. There they move less than a point of the picture in between
+    this.beat = (this.beat || 0) + 1; if (o.film || this.time < 1 || (f.far || 0) < 30 || this.floodOn || (this.beat + this.turn) % 2 === 0) { c = enc.beginComputePass({ timestampWrites: g.stamp('calm') }); go(P.spectrum, G.spectrum, 32, 32); go(P.ar, G.ar, 256); go(P.ac, G.ac, 256); go(P.ambWrite, G.ambWrite, 32, 32); for (const t of [0, 1]) for (const m of this.downs[t]) go(P.down, m.g, m.n, m.n); c.end(); }
+    // Playing: rings are only made 13 m round the eye, and a net ends size / 2 + lead from it. What cannot reach the water from where the eye is waits (a water seen from the road cost .7 ms this way). While nothing is in the square of the rings it stays all zero and is not worked out (stir.js)
+    if (o.film) { if (this.nSplats > 0) this.touched = true; } else this.touched = this.stir.look(this.splats, this.nSplats, f.x, f.z, this.time);
     const far = o.film || this.time < 1 ? 0 : f.far || 0; if (f.on.rings !== false && far < 14 && (this.touched || this.time < 1)) {
       const R = this.uR, ox = Math.round(f.x / this.cell) - N / 2, oz = Math.round(f.z / this.cell) - N / 2, I = new Int32Array(R.data.buffer, 0, 2); I[0] = ox; I[1] = oz; R.u[2] = N; R.u[3] = this.nSplats; R.data[4] = this.cell; R.data[5] = dt; R.data[6] = f.depth; R.data[7] = o.ringLoss; R.data[8] = o.x0; R.data[9] = o.z0; R.data[10] = o.w; R.data[11] = o.h; R.push(); if (this.nSplats) d.queue.writeBuffer(this.bS, 0, this.splats, 0, this.nSplats * 8); this.nSplats = 0;
       c = enc.beginComputePass({ timestampWrites: g.stamp('rings') }); go(P.inject, G.inject, N / 8, N / 8); go(P.fr, G.fr, N); go(P.fc, G.fc, N); go(P.evolve, G.evolve, N / 8, N / 8); go(P.ir, G.ir, N); go(P.ic, G.ic, N); go(P.ripWrite, G.ripWrite, N / 8, N / 8); for (const m of this.downs[2]) go(P.down, m.g, m.n, m.n); c.end();
-    }
+    } else if (!o.film) this.nSplats = 0;      // their moment is over, they must not all come at once later
+    if (this.stir.wipe) { this.stir.wipe = false; enc.clearBuffer(this.bR); enc.clearBuffer(this.bFo); c = enc.beginComputePass(); go(P.ripWrite, G.ripWrite, N / 8, N / 8); for (const m of this.downs[2]) go(P.down, m.g, m.n, m.n); c.end(); }
     // Playing: a water without a gate never floods. When its level stands, the six lists of the flood (70 MB for the hall) are let go
     if (!o.film && !o.gate && !this.floodOn && this.dirty === 0 && this.bF && !this.still) { this.still = true; for (const b of [...this.bF, ...this.bP, this.bE, this.bG]) { b.destroy(); g.made.splice(g.made.indexOf(b), 1); } }
     if (!this.still && (this.floodOn || this.dirty > 0)) {

@@ -50,7 +50,9 @@ class LampLightNode extends THREE.AnalyticLightNode {
 }
 LampLight.registerNode(LampLightNode);
 export class Lamps {
+  // used: nobody switches the lamps on in the game, it is always day. Without this no light of them stands in the scene (a light of strength 0 is in every shader all the same), no depth picture, no pipeline. Film as always, a test page with ?lamps. docs/speed.md
   constructor(paint) {
+    this.used = !!(paint.ctx.film || paint.ctx.query?.has('lamps'));
     const V4 = () => new THREE.Vector4(); this.P = paint; this.ctx = paint.ctx; this.a = uniform(V4()); this.b = uniform(V4()); this.f = uniform(V4()); this.up = uniform(V4()); this.level = uniform(0); this.redLevel = uniform(0); this.redA = uniform(new THREE.Vector3()); this.redB = uniform(new THREE.Vector3()); this.redBack = uniform(new THREE.Vector3(0, 0, -1)); this.colour = uniform(new THREE.Vector3(1, .985, .96)); this.power = 16; this.redPower = .5; this.goal = 0; this.highGoal = 0; this.now = 0; this.highNow = 0; this.air = .010; this.things = []; this.left = new THREE.Vector3(.78, .62, 2.1); this.right = new THREE.Vector3(-.78, .62, 2.1); this.tail = [new THREE.Vector3(.8, .85, -1.95), new THREE.Vector3(-.8, .85, -1.95)]; this.dip = .012; this.beams = true;
     const d = this.map = new THREE.DepthTexture(W, H, THREE.FloatType, undefined, undefined, undefined, undefined, undefined, undefined, undefined, 2); d.name = 'lamp depth'; d.compareFunction = null; d.minFilter = d.magFilter = THREE.NearestFilter; this.rt = new THREE.RenderTarget(W, H, { count: 0, depth: 2, useArrayDepthTexture: true, depthTexture: d }); d.isArrayTexture = true;
     this.cams = [0, 1].map(() => { const c = new THREE.PerspectiveCamera(Math.atan(TV) * 360 / Math.PI, W / H, NEAR, FAR); c.matrixAutoUpdate = false; return c; }); const T = texture(d), fn = wgslFn(carBeams, [wgsl(BEAM)]), noise = () => fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec3(.06711056, .00583715, 0).xy))).add(float(cam.count.bitAnd(63)).mul(.61803399)));
@@ -58,10 +60,11 @@ export class Lamps {
     this.light = new LampLight(this); this.depthMaterial = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); this.depthMaterial.lights = false; this.depthMaterial.name = 'lamp depth';
   }
   async init() {
+    if (!this.used) return this;
     const v = this.ctx.view, d = this.d = this.ctx.renderer.backend.device, r = this.ctx.renderer; r.initRenderTarget(this.rt); this.u = d.createBuffer({ size: 192, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.n = d.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.F = new Float32Array(48); this.p = await d.createComputePipelineAsync({ label: 'beams', layout: 'auto', compute: { module: d.createShaderModule({ label: 'beams', code: MARCH }), entryPoint: 'main' } });
     const m = d.createShaderModule({ label: 'beams join', code: JOIN }); this.j = await d.createRenderPipelineAsync({ label: 'beams join', layout: 'auto', vertex: { module: m, entryPoint: 'vs' }, fragment: { module: m, entryPoint: 'fs', targets: [{ format: 'rgba16float', writeMask: 7, blend: { color: { srcFactor: 'one', dstFactor: 'one' }, alpha: { srcFactor: 'zero', dstFactor: 'one' } } }] } }); v.air.push(view => this.draw(view)); this.ctx.scene.add(this.light); return this;
   }
-  on(x = 1) { this.goal = x; } high(x = 1) { this.highGoal = x; } casts(object) { this.things.push(object); return () => { this.things = this.things.filter(o => o !== object); }; }
+  on(x = 1) { if (x && !this.used) return console.warn('lamps: open the page with ?lamps'); this.goal = x; } high(x = 1) { this.highGoal = x; } casts(object) { this.things.push(object); return () => { this.things = this.things.filter(o => o !== object); }; }
   // Finds the lamps on a dressed car: the middle of what is called white lamp left and right, the red one end to end
   find(car, meshes, M) {
     const inv = car.matrixWorld.clone().invert(), p = new THREE.Vector3(), box = { l: new THREE.Box3(), r: new THREE.Box3(), t: new THREE.Box3() }; for (const o of meshes) { const w = o.material === M['white lamp'], t = o.material === M['red lamp']; if (!w && !t) continue; const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); (t ? box.t : p.x > 0 ? box.l : box.r).expandByPoint(p); } }

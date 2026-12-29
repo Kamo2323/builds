@@ -5,6 +5,7 @@ import { setReactive } from '../shared/material.js'; import { calm4, faint } fro
 // while playing the pale street sends no light back up (the film works that out), so the shade side gets it here
 const LIFT = 3.1;
 class SkinLight extends THREE.LightingModel {
+  everyPoint = true;                                                          // calm4 asks the points next door, so the light may not be left out at some of them (src/light/skip.js)
   constructor(o) { super(); this.o = o; }
   direct({ lightDirection: L, lightColor: raw, reflectedLight }) {
     const lightColor = calm4(raw);

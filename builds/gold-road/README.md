@@ -19,7 +19,7 @@ The prompt is in [prompt.md](prompt.md).
 
 ## Run it
 
-You need Node.js 22 or newer, npm and a desktop browser with WebGPU. First download [gold-road-assets.zip](https://github.com/Kamo2323/builds/releases/download/gold-road-assets/gold-road-assets.zip) (334 MB) and unzip it in the `code` folder. After the last command, open http://127.0.0.1:8250/.
+You need Node.js 22 or newer, npm and a desktop browser with WebGPU. First download [gold-road-assets.zip](https://github.com/Kamo2323/builds/releases/download/gold-road-assets/gold-road-assets.zip) (333 MB) and unzip it in the `code` folder. After the last command, open http://127.0.0.1:8250/.
 
 ```sh
 cd code

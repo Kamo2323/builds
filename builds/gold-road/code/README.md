@@ -4,7 +4,7 @@
 
 This folder contains the source and shaders of the live game. The models, textures, movement and sounds are a separate download, because they are too big for the repo.
 
-1. Download [gold-road-assets.zip](https://github.com/Kamo2323/builds/releases/download/gold-road-assets/gold-road-assets.zip) (334 MB) and unzip it in this folder, so that `assets` lies next to `src`.
+1. Download [gold-road-assets.zip](https://github.com/Kamo2323/builds/releases/download/gold-road-assets/gold-road-assets.zip) (333 MB) and unzip it in this folder, so that `assets` lies next to `src`.
 2. Run these commands here with Node.js 22 or newer and npm.
 
 ```sh
@@ -15,6 +15,8 @@ npm run play
 ```
 
 3. Open http://127.0.0.1:8250/ in a desktop browser with WebGPU.
+
+Did you download the assets before 30 December 2026? Then replace the three files in `assets/shaders` with those from the new zip. The game also runs with the old ones, but it takes longer to start.
 
 `npm test` checks the drift controls without a browser. `npm run build` writes the start program to `dist/game.js` and the game to `dist/main.js`. After a change in `src`, build again and reload the page.
 
