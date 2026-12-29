@@ -2,17 +2,25 @@
 
 [Play the complete game](https://snooptyx.dev/gold-road) on a desktop computer with WebGPU. A phone plays a recording.
 
-This folder contains the browser source and shaders. Run these commands in this folder with Node.js 22 or newer and npm.
+This folder contains the source and shaders of the live game. The models, textures, movement and sounds are a separate download, because they are too big for the repo.
+
+1. Download [gold-road-assets.zip](https://github.com/Kamo2323/builds/releases/download/gold-road-assets/gold-road-assets.zip) (334 MB) and unzip it in this folder, so that `assets` lies next to `src`.
+2. Run these commands here with Node.js 22 or newer and npm.
 
 ```sh
 npm ci
 npm test
 npm run build
+npm run play
 ```
 
-The tests exercise the drift controls without a browser. The build writes the startup bundle to `dist/game.js` and the game to `dist/main.js`. The bundles need the hosted asset library and page to play. This download excludes the asset library, which contains licensed models, animation, fonts, textures and sound.
+3. Open http://127.0.0.1:8250/ in a desktop browser with WebGPU.
 
-To follow a drift, start with `src/driving/slide.js`. It tracks the direction the car travels separately from the direction the nose points. The tyre forces and engine live in `src/driving/index.js`. The game lists its asset credits in `src/menu/credits.js`.
+`npm test` checks the drift controls without a browser. `npm run build` writes the start program to `dist/game.js` and the game to `dist/main.js`. After a change in `src`, build again and reload the page.
+
+20 files are not in the download, because their licences don't let me hand them out as files. They are 14 sound packs made with [Sonniss GDC recordings](https://sonniss.com/gdc-bundle-license/), and 6 files for her body and her [MetaHuman](https://www.metahuman.com/license) head. `play.mjs` loads them from the live game and doesn't save them. Offline there is no sound, and she is a plain grey figure. `ASSETS.md` in the download lists them. Your own file at the same path in `assets` is used instead.
+
+To follow a drift, start with `src/driving/slide.js`. It tracks the direction the car travels separately from the direction the nose points. The tyre forces and engine live in `src/driving/index.js`. The credits of the whole game are in `src/menu/credits.js`, and `CREDITS.md` in the download covers the files there.
 
 ## Film credits
 
