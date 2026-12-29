@@ -64,7 +64,7 @@ export async function play(hud) {
   if (halted) return; if (!G.at /* the public web version keeps no rides */ && !q.has('hold') && !ctx.film && !q.has('noride') && (!navigator.webdriver || q.has('rides'))) { G.game.rides = rides(g); if (G.eyes) import('./eyes.js').then(m => { m.eyes(g, G.game.rides.name, G.game.rides.at); m.health(g, G.game.rides.name, G.game.rides.at); }); } G.game.replay = (file, free) => replay(g, file, free);
   if (!ctx.film && ctx.view?.size && !q.has('hold') && !q.has('nopace') && (!navigator.webdriver || q.has('pace') || q.has('ratio'))) G.game.pace = PACE.pace(ctx.view, { fixed: +q.get('ratio') || 0, idle: () => g.core.paused }); if (G.game.pace && !document.hidden) await G.game.pace.first(); /* a tab in the background gets no pictures and one tick of the clock a second: on his Mac 6 s went by there for nothing */      // the inner picture follows the card (src/frame/pace.js)
   if (G.game.pace?.pick?.mac) G.game.rides?.trace(G.game.pace);
-  try { if (G.game.pace && localStorage.getItem('gr-quick') === '1') G.game.quick(true); } catch {}      // chosen in the pause the last time
+  if (G.game.pace && L.quick) G.game.quick(true);
   if (!q.has('hold') && !ctx.film) {
     core.on('pause', on => { if (!on) try { sessionStorage.removeItem('gr-place'); } catch {} }); setInterval(() => { if (!core.paused) place(true); }, 5000);
     if (!navigator.webdriver) addEventListener('beforeunload', e => { if (!core.paused && !halted) { e.preventDefault(); e.returnValue = true; } });      // Cmd+W, Ctrl+W, a swipe back while he drives: the browser asks first

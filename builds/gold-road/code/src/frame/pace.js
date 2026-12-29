@@ -5,7 +5,7 @@
 //   p.count         { begun, done, gap } since the start: pictures begun and finished, the longest time between two (src/game/ride.js reads it and sets gap back to 0)
 // &step=2 fixes the step, &ratio=1.2 the size alone, &nopace leaves everything as it is. L.dense (Retina) only makes the canvas finer, the inner picture stays page size / L.c.ratio.
 // A change of step costs one picture about 5 ms more (view.size(true)), nothing is built and nothing starts again.
-import { AutoScale, cardClock, COST, LESS, FLOOR, FLOOR_CPU } from './autoscale.js'; import { L, FORCED, setStep, setCpu, setSlow } from '../shared/level.js'; import { files } from '../shared/files.js'; import { rest } from './shaders.js'; import { bothWays } from './first.js';
+import { AutoScale, cardClock, COST, LESS, FLOOR, FLOOR_CPU } from './autoscale.js'; import { L, LAPTOP_STEP, FORCED, setStep, setCpu, setSlow } from '../shared/level.js'; import { files } from '../shared/files.js'; import { rest } from './shaders.js'; import { bothWays } from './first.js';
 const QUICK = 3; let here = null, wish = false; export const quick = on => { wish = !!on; here?.quick(wish); };
 // the inner picture is page size / L.c.ratio, whatever the canvas has
 const dense = view => Math.max(1, view.renderer.getPixelRatio()); export const follow = (view, fixed = 0) => view.fit ? null : L.on(view.fit = c => { const q = (fixed || (c || L.c).ratio) * dense(view); if (Math.abs(q - view.ratio) > 1e-4) { view.ratio = q; if (view.ready) view.size(true); } });
@@ -57,8 +57,9 @@ export function pace(view, { fixed = 0, idle = () => false } = {}) {
       pick.d.length = 0; before = 0; if (wish) P.quick(true); else use(); Object.assign(P.found, { took: L.step, cpu: L.cpu, every: pick.k, inner: +P.ratio.toFixed(3), dense: dense(view) }); if (m.own.length > 4) await nap(120);
     },
     quick(on) {
-      const C = pick.C, slow = on && mac && (C.ms ? C.at(C.last) * 1.35 > pick.base * .9 : L.mem >= 2);
-      pick.first(on ? slow ? [QUICK, 1] : null : [FLOOR, FLOOR_CPU], on ? [QUICK, 1] : [0, 0], performance.now()); use();
+      const top = L.laptop ? LAPTOP_STEP : QUICK, C = pick.C, slow = on && mac && (C.ms ? C.at(C.last) * 1.35 > pick.base * .9 : L.mem >= 2);
+      const floors = slow || L.laptop ? [top, 1] : null;
+      pick.first(on ? floors : [FLOOR, FLOOR_CPU], on ? [top, 1] : [0, 0], performance.now()); use();
     } };
   // main.js skips first() in a background tab. Even a foreground probe
   // can finish before Chrome gives enough regular ticks to measure Hz.

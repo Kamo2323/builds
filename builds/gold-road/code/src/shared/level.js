@@ -4,7 +4,7 @@
 //   L.step   0 best ... 6 cheapest: how much the graphics card does per picture. Changes during play, so a change must not build a shader, a texture or a big buffer, only numbers and what is switched on.
 //   L.fine   points of the middle picture for each point of the page (src/frame/grow.js): smoothing over time, blur, glow and colours are made at this size, from there it goes to the canvas in one step. &fine=1
 //   L.slow   1 while pictures come at an even 30 or 40.
-//   L.once   1 on Apple's chips: the sun is worked out once for every point before the main pass (src/light/once.js). &everytime turns it off
+//   L.once   1 on Apple GPUs and full-memory PCs: the sun is worked out once for every point before the main pass (src/light/once.js). &everytime turns it off
 //   L.cpu    0 to 3: how much the processor is spared, whatever the step. From 1 on the columns that cost mainly processor (HANDS) are taken from a later row. A weak processor beside a good card keeps its sharp picture this way.
 //   L.c      the row in use. Read it every picture (L.c.leaf), or L.on(f) to be called after a change.
 //   L.wild   what grows wild beside the lap and the hills at the horizon (src/world/wild-web.js): share of the list, the largest first, 0 nothing. Fixed before loading. &wild=0 to 1
@@ -46,7 +46,7 @@ const LESS = (Q.get('less') || '').split(',').filter(Boolean), simpler = c => ({
 // (below the floor the shadow rings and the leaf shade do not: they hold what stands still, nobody sees when they are drawn)
 const ROWS = [HANDS, SLOW, ONE].map(H => BY.map(b => CARD.map((c, i) => { const h = Math.max(OF[i], b); return simpler({ ...c, ...H[h], ...(i > 2 ? { rings: HANDS[h].rings, shade: HANDS[h].shade } : {}) }); })));
 const FILM = { ...STEPS[0], film: true }, heard = new Set();
-export const L = { film: Q.has('film'), mem: 0, step: 0, cpu: 0, slow: 0, one: 0, once: 0, dense: 1, fine: 1.25, own: !Q.has('film') && !Q.has('lib') && (Q.get('up') === 'own' || Q.get('as') === 'mac' || (globalThis.devicePixelRatio || 1) > 1), most: 2560 * 1440, fixed: false, wild: 1, less: LESS, who: {}, get c() { return L.film ? FILM : ROWS[L.slow && L.one ? 2 : L.slow][L.cpu][L.step]; }, on(f) { heard.add(f); f(L.c); return () => heard.delete(f); } };
+export const L = { film: Q.has('film'), laptop: false, light: false, quick: false, mem: 0, step: 0, cpu: 0, slow: 0, one: 0, once: 0, dense: 1, fine: 1.25, own: !Q.has('film') && !Q.has('lib') && (Q.get('up') === 'own' || Q.get('as') === 'mac' || (globalThis.devicePixelRatio || 1) > 1), most: 2560 * 1440, fixed: false, wild: 1, less: LESS, who: {}, get c() { return L.film ? FILM : ROWS[L.slow && L.one ? 2 : L.slow][L.cpu][L.step]; }, on(f) { heard.add(f); f(L.c); return () => heard.delete(f); } };
 export const FORCED = { mem: num('mem', 2) ?? (Q.get('as') === 'mac' ? 2 : null), step: num('step', STEPS.length - 1) ?? (Q.get('as') === 'mac' ? 1 : null), cpu: num('cpu', BY.length - 1), dense: num('dense', 2), fine: num('fine', 2) };
 export const setStep = n => { n = Math.max(0, Math.min(STEPS.length - 1, n)); if (L.film || n === L.step) return; L.step = n; for (const f of heard) f(L.c); };
 export const setSlow = on => { on = on ? 1 : 0; if (L.film || on === L.slow) return; L.slow = on; for (const f of heard) f(L.c); };
@@ -55,10 +55,45 @@ export const setCpu = n => { n = Math.max(0, Math.min(BY.length - 1, n)); if (L.
 export const memFor = ({ gb = 0, chrome = 0, vendor = '', fell = 0 } = {}) => { if (gb === 8 && chrome && chrome < 146) gb = 0; const own = /nvidia/i.test(vendor), apple = /apple/i.test(vendor), n = gb ? gb <= 4 ? 2 : gb <= 8 ? own ? 1 : 2 : gb <= 16 && !own ? 1 : 0 : own ? 0 : apple ? 2 : 1; return Math.min(2, Math.max(n, fell)); };
 // Retina: more points on the canvas, the inner picture stays. Edges and lines get cleaner, 1.25 costs .5 ms and 1.5 costs 1 ms on this PC (M, shots/lightb-dense-60.jpg)
 const DENSE = [1.5, 1.25, 1.25], OWN = 2; // the first three: with &lib
-export function decide(info) {
+// A full, plugged-in battery looks just like a desktop in some browsers.
+// Use the screen, never the game window, so resizing a desktop tab cannot opt it in.
+export function laptopScreen(info, screen, dpr) {
+  const name = [info?.vendor, info?.architecture, info?.description].join(' ');
+  if (/\b(laptop|notebook|mobile|macbook)\b/i.test(name)) return true;
+  if (!screen?.width || !screen?.height || dpr <= 1) return false;
+  const w = Math.max(screen.width, screen.height), h = Math.min(screen.width, screen.height);
+  return w <= 1800 && h <= 1200 && (/apple|intel|iris|radeon.*graphics/i.test(name) || w <= 1600);
+}
+export async function batteryPresent(nav) {
+  if (!nav?.getBattery) return false;
+  try {
+    const b = await Promise.race([nav.getBattery(), new Promise(ok => setTimeout(ok, 120))]);
+    return !!b && (!b.charging || b.level < 1);
+  } catch { return false; }
+}
+export const LAPTOP_STEP = 4;
+export function decide(info, battery = false) {
   let fell = 0; try { fell = +sessionStorage.getItem('gr-fell') || 0; } catch {}
   L.who = { gb: globalThis.navigator?.deviceMemory, chrome: +(/Chrom(?:e|ium)\/(\d+)/.exec(globalThis.navigator?.userAgent || '')?.[1] || 0), vendor: info?.vendor || '', chip: info?.architecture || '', fell };
   L.one = !L.film && (Q.get('as') === 'mac' || (/apple/i.test(L.who.vendor) && /^Mac/.test(globalThis.navigator?.platform || ''))) ? 1 : 0;
-  L.once = L.one && !Q.has('everytime') ? 1 : 0;
-  if (L.film) return L; if (Q.has('slow')) L.slow = 1; L.mem = FORCED.mem ?? memFor(L.who); L.fixed = FORCED.step !== null && !(Q.has('pace') && !Q.has('step')); /* &as=mac&pace: his level with the chooser on */ L.step = FORCED.step ?? [0, 1, 1][L.mem]; /* a good picture from the first moment, the chooser measures at this step and goes on from there */ L.cpu = FORCED.cpu ?? 0; L.wild = num('wild', 1) ?? [1, .8, .6][L.mem]; L.dense = FORCED.dense !== null ? Math.max(1, FORCED.dense) : Math.min(L.own ? OWN : DENSE[L.mem], Math.max(1, globalThis.devicePixelRatio || 1)); if (L.own) L.most = 3840 * 2160; L.fine = FORCED.fine ?? 1.25; return L;
+  if (L.film) return L;
+  if (Q.has('slow')) L.slow = 1;
+  let choice;
+  try { choice = localStorage.getItem('gr-quick'); } catch {}
+  const auto = !Q.has('as') && !Q.has('hold') && FORCED.mem === null && FORCED.step === null;
+  L.laptop = Q.has('laptop') ? Q.get('laptop') !== '0' : auto && (battery || laptopScreen(info, globalThis.screen, globalThis.devicePixelRatio || 1));
+  L.quick = choice == null ? L.laptop : choice === '1';
+  L.light = L.laptop && L.quick;
+  L.mem = FORCED.mem ?? (L.light ? 2 : memFor(L.who));
+  // The extra normal channels and sunlight texture cost 12 bytes per inner pixel.
+  L.once = (L.one || L.mem === 0) && !Q.has('everytime') ? 1 : 0;
+  L.fixed = FORCED.step !== null && !(Q.has('pace') && !Q.has('step')); /* &as=mac&pace: his level with the chooser on */ L.step = FORCED.step ?? [0, 1, 1][L.mem]; /* a good picture from the first moment, the chooser measures at this step and goes on from there */ L.cpu = FORCED.cpu ?? 0; L.wild = num('wild', 1) ?? [1, .8, .6][L.mem]; L.dense = FORCED.dense !== null ? Math.max(1, FORCED.dense) : Math.min(L.own ? OWN : DENSE[L.mem], Math.max(1, globalThis.devicePixelRatio || 1)); if (L.own) L.most = 3840 * 2160;
+  L.fine = FORCED.fine ?? (L.light ? 1 : 1.25);
+  if (L.light) {
+    L.step = FORCED.step ?? LAPTOP_STEP;
+    L.cpu = FORCED.cpu ?? 1;
+    if (FORCED.dense === null) L.dense = Math.min(L.dense, 1.25);
+    L.most = 1920 * 1080;
+  }
+  return L;
 }
