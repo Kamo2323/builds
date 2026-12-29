@@ -11,7 +11,7 @@ const JX = .5, JY = -.5;                                       // clip space to 
 const BEHIND = i => (i.object.userData.water || i.object.name === 'smoke') && i.object.geometry.instanceCount !== 0;      // who reads view.behind. A new one must be named here
 export class View {
   constructor(ctx, { ratio = 1, sharp = .25, keep = 4 } = {}) {
-    const { renderer } = ctx; Object.assign(this, { ctx, renderer, scene: ctx.scene, camera: ctx.camera, ratio, ready: false, count: 0, off: { first: !ctx.film && !!ctx.query?.has('nofirst') }, first: true /* does this picture have a pass of its own for depth and normals */, late: [], hold3: false, hold3Supported: null, holdTex: null, holdView: null, heldReady: false });
+    const { renderer } = ctx; Object.assign(this, { ctx, renderer, scene: ctx.scene, camera: ctx.camera, ratio, ready: false, count: 0, off: { first: !ctx.film && !!ctx.query?.has('nofirst'), blur: !ctx.film && LEVEL.less.includes('blur') }, first: true /* does this picture have a pass of its own for depth and normals */, late: [], hold3: false, hold3Supported: null, holdTex: null, holdView: null, heldReady: false });
     this.level = { L: LEVEL, setStep, setCpu, cardClock, tidied }; /* for tools */ this.states = new States(); this.now = this.states.now; this.gpu = t => renderer.backend.get(t).texture;
     // How the picture is made. All of it may be changed at any time.
     this.look = { adapt: .65, darkest: -.5, brightest: 3.5, toBright: 3, toDark: 1, fixed: null, trim: 0, speed: 0, bloom: .04, vignette: .1, fringe: .45, grain: .012, high: .75, low: 1, detail: 1.04, mid: -2.47, fade: 1, sharp, keep };
@@ -102,6 +102,9 @@ export class View {
     const L = this.camera.layers; L.early = true; const all = L.mask; if (few) { L.mask = 1 << 30; if (!this.few) { this.few = true; s.traverse(o => { if (o.isLight) o.layers.enable(30); }); } } /* the same lights as ever, else three.js would want other shaders */ this._draw(this.preRT, preMRT, true, true); L.mask = all; L.early = false; r.lighting = l; r.contextNode = c; s.background = bg; if (bn) s.backgroundNode = bn;
   }
   _solid() {
+    const o = this.sunPass; if (o) o.lit.value = o.ready ? 1 : 0; try { this._main(); } finally { if (o) o.lit.value = 0; }
+  }
+  _main() {
     const r = this.renderer, pre = this.need.pre, c = r.contextNode; if (!pre) return this._draw(this.rt, solidMRT, true, true);
     if (this.ao && this.aoFor !== this.ao) { this.aoFor = this.ao; this.aoContext = context({ invariant: true, ao: this.ao }); } r.contextNode = this.ao && !this.off.ao ? this.aoContext : EXACT; this._draw(this.rt, solidMRT, true, true, !this.first); r.contextNode = c;
   }

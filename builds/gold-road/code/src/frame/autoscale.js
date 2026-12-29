@@ -150,7 +150,8 @@ export class AutoScale {
     // a card with little to do runs slower to save power, so its time looks longer than it has to be. Now and then one step up is worth a try
     // All five tries above step 2 in his 325 s ride came back within 4 s.
     // Keep the full effects. Resize only after six seconds with room to spare.
-    if (this.mac30 && best === C && C.i === C.floor && (probing || calm < 6000 || now - this.tightAt < 6000)) return false;
+    // The bends of the lap cost a quarter more than its quiet stretches. A better step that has not about this quarter to spare is taken back in the next bend: 14 late pictures a lap instead of 5 (M, his M2 in Dia, 28 December). A faster Mac still climbs
+    if (this.mac30 && best === C && C.i <= C.floor && (probing || calm < 6000 || now - this.tightAt < 6000 || C.at(to) > T * .76)) return false;
     if (!best) return false; best.from = best.i; best.due = best.at(to); this.move(now, best, to, probing ? 'probe' : 'room'); best.up = now; if (best.i >= best.floor) best.deepAt = now; best.probing = probing; return true;
   }
 }

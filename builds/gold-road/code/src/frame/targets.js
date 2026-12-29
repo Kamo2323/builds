@@ -3,7 +3,7 @@
 //   velocity  position on screen now minus one picture ago, -1 to 1, without the jitter
 //   reactive  0 to 0.9, how much the smoothing trusts the new picture. material.js setReactive()
 import * as THREE from 'three/webgpu';
-import { mrt, output, velocity, float, vec2, vec3, vec4, property, diffuseColor, diffuseContribution, luminance, log2, max, screenUV, normalView, normalViewGeometry, negateOnBackSide, packNormalToOctahedral } from 'three/tsl';
+import { positionView, mrt, output, velocity, float, vec2, vec3, vec4, property, diffuseColor, diffuseContribution, luminance, log2, max, screenUV, normalView, normalViewGeometry, negateOnBackSide, packNormalToOctahedral } from 'three/tsl';
 import { skyTurn } from './motion.js'; import { L } from '../shared/level.js';
 
 const totalDiffuse = property('vec3', 'totalDiffuse');
@@ -33,7 +33,7 @@ export const clearMRT = mrt({ output, velocity: new ClearVelocity(), reactive: n
 clearMRT.setBlendMode('velocity', blend(THREE.SrcAlphaFactor, THREE.OneMinusSrcAlphaFactor, THREE.AddEquation));
 // First pass, only when a part asks for it (view.need.pre): depth and the direction of the surface, two numbers from -1 to 1
 // Playing: concrete, roads, steel and towers give the direction of the plain shape here, not that of every pore. This picture is only read for the shade in corners, and their full direction needs half the shader of the main pass again (M, 25 December: 1.1 MB of text in 20 shaders, and its time on the card)
-class FirstNormal extends THREE.Node { static get type() { return 'GRFirstNormal'; } constructor() { super('vec2'); } setup(b) { return packNormalToOctahedral(b.material.smoothFirst ? negateOnBackSide(normalViewGeometry) : normalView); } }
+class FirstNormal extends THREE.Node { static get type() { return 'GRFirstNormal'; } get nodeType() { return L.once ? 'vec4' : 'vec2'; } set nodeType(t) {} setup(b) { const n = packNormalToOctahedral(b.material.smoothFirst ? negateOnBackSide(normalViewGeometry) : normalView); return L.once ? vec4(n, packNormalToOctahedral(positionView.dFdx().cross(positionView.dFdy()).normalize())) : n; } }
 export const preMRT = mrt({ normal: new FirstNormal() });
 // three.js leaves out what a pass does not need, but not a colour that comes out of a function (Fn). So these materials say it themselves. Only for solid ones without holes
 export const smoothFirst = m => { if (L.film) return m; for (const [k, no] of Object.entries({ setupDiffuseColor: () => { diffuseColor.assign(vec4(1)); }, setupAmbientOcclusion: () => {}, setupVariants: () => {}, setupLighting: () => vec3(0) })) { const own = m[k]; Object.defineProperty(m, k, { configurable: true, writable: true, enumerable: false, value(b) { return b.renderer.getMRT() === preMRT ? no() : own.call(this, b); } }); } m.smoothFirst = true; return m; };
@@ -47,7 +47,7 @@ export function sceneTarget(w, h) {
   return rt;
 }
 // A second target onto the same depth picture, holding the normals
-export function preTarget(rt) { const p = new THREE.RenderTarget(1, 1, { type: THREE.HalfFloatType, format: THREE.RGFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true, depthTexture: rt.depthTexture }); p.texture.name = 'normal'; return p; }
+export function preTarget(rt) { const p = new THREE.RenderTarget(1, 1, { type: THREE.HalfFloatType, format: L.once ? THREE.RGBAFormat : THREE.RGFormat, /* Mac: with the direction of the flat triangle, for src/light/once.js */ minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true, depthTexture: rt.depthTexture }); p.texture.name = 'normal'; return p; }
 // Colour only, onto the picture of the main pass: haze and other layers over the whole screen
 export function airTarget(rt) { const a = new THREE.RenderTarget(1, 1, { type: THREE.HalfFloatType, generateMipmaps: false, depthBuffer: false }); a.textures[0] = a.texture = rt.textures[0]; return a; }
 // What water and glass see behind them

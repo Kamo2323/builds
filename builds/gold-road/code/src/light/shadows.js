@@ -1,11 +1,12 @@
 // Shadows of the sun: five rings around the camera, each a depth picture along the sun. The reading (wgsl.js, sunShade) is sharp where things touch and softens with the height of what blocks the sun.
 // Playing (play() below): the rings only hold what stands still, so they are drawn when the camera has left their middle, one a picture, and nobody can see when. The car and she have pictures of their own that travel with them (who, L.c.moving). Film: draw(), everything in every ring.
-import * as THREE from 'three/webgpu'; import { Fn, vec2, vec3, vec4, float, uniform, texture, positionWorld, positionView, normalWorld, cameraWorldMatrix, screenCoordinate, fract, dot, select, If } from 'three/tsl';
+import * as THREE from 'three/webgpu'; import { Fn, vec2, vec3, vec4, float, uniform, texture, positionWorld, positionView, normalWorld, cameraWorldMatrix, screenCoordinate, fract, dot, select, If, wgslFn } from 'three/tsl';
 import { AXIS, RINGS, SIZE, BACK, SPAN } from './wgsl.js'; import { sunShade } from './nodes.js'; import { cam } from '../frame/motion.js'; import { share } from '../frame/lean.js'; import { L as LEVEL } from '../shared/level.js';
 const R = new THREE.Vector3(...AXIS.R), U = new THREE.Vector3(...AXIS.U), L = new THREE.Vector3(...AXIS.L), _f = new THREE.Vector3(), _p = new THREE.Vector3();
 // Two numbers per pixel that change with every picture, spread evenly
 export const noise2 = Fn(() => { const p = screenCoordinate.xy, i = q => fract(fract(dot(q, vec2(.06711056, .00583715))).mul(52.9829189)), c = float(cam.count.bitAnd(63)); return vec2(fract(i(p).add(c.mul(.61803399))), fract(i(p.yx.add(vec2(37, 113))).add(c.mul(.75487767)))); });
 // The true plane of the triangle, from its position in front of the camera (exact also far from the middle of the world)
+const anyOfFour = wgslFn('fn anyOfFour(v: f32) -> f32 { let a = min(v + abs(dpdxFine(v)), 1.); return min(a + abs(dpdyFine(a)), 1.); }');
 export const flatNormal = Fn(() => cameraWorldMatrix.mul(vec4(positionView.dFdx().cross(positionView.dFdy()).normalize(), 0)).xyz);
 export const aimRing = (camera, ring, half, texel, ahead, eye) => {
   _p.copy(eye).addScaledVector(_f, ahead); const u = Math.round(_p.dot(R) / texel) * texel, v = Math.round(_p.dot(U) / texel) * texel, d = Math.round(_p.dot(L)); ring.value.set(u, v, d, half);
@@ -37,9 +38,22 @@ export class Shadows {
   _shade(material) {
     return Fn(() => {
       const n = noise2().toVar(), away = material.sunBehind ? float(1) : dot(normalWorld, vec3(...AXIS.L)), out = vec3(1).toVar(), flat = flatNormal().toVar();
+      if (this.pass) return this._once(material, n, away, out, flat);
       If(this.on.greaterThan(.5), () => { out.assign(vec3(select(away.greaterThan(0), sunShade(this.tex, positionWorld, flat, ...this.rings, ...(this.movers ? [...this.movers.map(m => m.box), ...this.movers.map(m => m.carry), positionView.length().mul(this.slack).min(.15), this.few] : []), n), float(0)))); });
       If(out.x.greaterThan(0), () => { for (const t of this.tints) out.mulAssign(t(positionWorld, n)); if (material.sunMask) out.mulAssign(material.sunMask); /* leaves that know their own shade, src/buildings/material.js */ }); return out;
     })();
+  }
+  // Mac (once.js): the answer for this point is there already. Only a point the first pass did not draw reads the rings itself
+  // A chip colours blocks of four points, also those of them that lie outside the triangle. One point of the block that finds itself is enough for all four, else the whole block waits for the long way (M, his M2: without this the pass gained nothing)
+  _once(material, n, away, out, flat) {
+    const o = this.pass.node.toVar(), far = positionView.z.negate(), lit = this.pass.lit, own = select(o.w.sub(far).abs().lessThan(far.mul(.002).add(.004)), 1, 0), mine = lit.greaterThan(.5).and(anyOfFour(own).greaterThan(.5)).toVar();
+    If(this.on.greaterThan(.5), () => {
+      
+      If(away.lessThanEqual(0), () => { out.assign(vec3(0)); }).ElseIf(mine, () => { out.assign(o.xyz); }).Else(() => {
+        out.assign(vec3(sunShade(this.tex, positionWorld, flat, ...this.rings, ...this.movers.map(m => m.box), ...this.movers.map(m => m.carry), positionView.length().mul(this.slack).min(.15), this.few, n)));
+        If(out.x.greaterThan(0), () => { for (const t of this.tints) out.mulAssign(t(positionWorld, n)); });
+      });
+    }); if (material.sunMask) out.mulAssign(material.sunMask); return out;
   }
   // Playing: which rings this picture draws and where they lie. Whoever fills a list for the sun asks first (src/buildings/crowd.js), the same answer for everybody in one picture
   plan(eye = this.ctx.camera) {

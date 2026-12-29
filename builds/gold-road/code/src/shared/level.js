@@ -4,10 +4,12 @@
 //   L.step   0 best ... 6 cheapest: how much the graphics card does per picture. Changes during play, so a change must not build a shader, a texture or a big buffer, only numbers and what is switched on.
 //   L.fine   points of the middle picture for each point of the page (src/frame/grow.js): smoothing over time, blur, glow and colours are made at this size, from there it goes to the canvas in one step. &fine=1
 //   L.slow   1 while pictures come at an even 30 or 40.
+//   L.once   1 on Apple's chips: the sun is worked out once for every point before the main pass (src/light/once.js). &everytime turns it off
 //   L.cpu    0 to 3: how much the processor is spared, whatever the step. From 1 on the columns that cost mainly processor (HANDS) are taken from a later row. A weak processor beside a good card keeps its sharp picture this way.
 //   L.c      the row in use. Read it every picture (L.c.leaf), or L.on(f) to be called after a change.
 //   L.wild   what grows wild beside the lap and the hills at the horizon (src/world/wild-web.js): share of the list, the largest first, 0 nothing. Fixed before loading. &wild=0 to 1
 //   L.own    playing with our own enlarger (src/frame/grow.js). &lib: with the one from the library, as until noon of 25 December.
+//   L.less   what may look a little simpler for more room, all off unless asked for: &less=ivy,towers,paint,water,blur (any of them, docs/speed.md has the gain of each on the M2).
 //   L.dense  points of the canvas for each point of the page: all the screen has (2 on a Retina screen). Fixed before the first picture. Neither the inner picture (page size / L.c.ratio) nor the middle one grow with it.
 //   L.most   points of the canvas at the most.
 // In the address: &mem=2, &step=4, &cpu=1 and &dense=1.5 fix them, &as=mac is mem and step as on his MacBook (for tests on the PC).
@@ -38,11 +40,13 @@ const OF = [0, 0, 1, 3, 3, 3, 3], BY = [0, 2, 4, 5]; export const STEPS = CARD.m
 // at an even 30 (L.slow) there are half as many pictures in a second, so what comes every so many pictures comes twice as often: mirror, shadows and nets stay as fresh as at 60
 const half = x => Array.isArray(x) ? x.map(half) : x && Math.max(1, Math.ceil(x / 2)), SLOW = HANDS.map(h => Object.fromEntries(Object.entries(h).map(([k, v]) => [k, half(v)])));
 const ONE = HANDS.map((h, i) => ({ ...SLOW[i], rings: h.rings, shade: [SLOW[i].shade[0], ...h.shade.slice(1)] }));
+// &less: visible, so never on by itself. ivy: leaves on towers half as fine · towers: far towers a form simpler · paint: no traced reflections on the car · water: only sky and far things in the water · blur: view.js
+const LESS = (Q.get('less') || '').split(',').filter(Boolean), simpler = c => ({ ...c, ...(LESS.includes('ivy') && { ivy: Math.max(1, c.ivy / 2) }), ...(LESS.includes('towers') && { towers: c.towers * 1.5 }), ...(LESS.includes('paint') && { rays: 0 }), ...(LESS.includes('water') && { mirror: 0 }) });
 // every row there can be, made once: L.c changes while somebody plays
 // (below the floor the shadow rings and the leaf shade do not: they hold what stands still, nobody sees when they are drawn)
-const ROWS = [HANDS, SLOW, ONE].map(H => BY.map(b => CARD.map((c, i) => { const h = Math.max(OF[i], b); return { ...c, ...H[h], ...(i > 2 ? { rings: HANDS[h].rings, shade: HANDS[h].shade } : {}) }; })));
+const ROWS = [HANDS, SLOW, ONE].map(H => BY.map(b => CARD.map((c, i) => { const h = Math.max(OF[i], b); return simpler({ ...c, ...H[h], ...(i > 2 ? { rings: HANDS[h].rings, shade: HANDS[h].shade } : {}) }); })));
 const FILM = { ...STEPS[0], film: true }, heard = new Set();
-export const L = { film: Q.has('film'), mem: 0, step: 0, cpu: 0, slow: 0, one: 0, dense: 1, fine: 1.25, own: !Q.has('film') && !Q.has('lib') && (Q.get('up') === 'own' || Q.get('as') === 'mac' || (globalThis.devicePixelRatio || 1) > 1), most: 2560 * 1440, fixed: false, wild: 1, who: {}, get c() { return L.film ? FILM : ROWS[L.slow && L.one ? 2 : L.slow][L.cpu][L.step]; }, on(f) { heard.add(f); f(L.c); return () => heard.delete(f); } };
+export const L = { film: Q.has('film'), mem: 0, step: 0, cpu: 0, slow: 0, one: 0, once: 0, dense: 1, fine: 1.25, own: !Q.has('film') && !Q.has('lib') && (Q.get('up') === 'own' || Q.get('as') === 'mac' || (globalThis.devicePixelRatio || 1) > 1), most: 2560 * 1440, fixed: false, wild: 1, less: LESS, who: {}, get c() { return L.film ? FILM : ROWS[L.slow && L.one ? 2 : L.slow][L.cpu][L.step]; }, on(f) { heard.add(f); f(L.c); return () => heard.delete(f); } };
 export const FORCED = { mem: num('mem', 2) ?? (Q.get('as') === 'mac' ? 2 : null), step: num('step', STEPS.length - 1) ?? (Q.get('as') === 'mac' ? 1 : null), cpu: num('cpu', BY.length - 1), dense: num('dense', 2), fine: num('fine', 2) };
 export const setStep = n => { n = Math.max(0, Math.min(STEPS.length - 1, n)); if (L.film || n === L.step) return; L.step = n; for (const f of heard) f(L.c); };
 export const setSlow = on => { on = on ? 1 : 0; if (L.film || on === L.slow) return; L.slow = on; for (const f of heard) f(L.c); };
@@ -55,5 +59,6 @@ export function decide(info) {
   let fell = 0; try { fell = +sessionStorage.getItem('gr-fell') || 0; } catch {}
   L.who = { gb: globalThis.navigator?.deviceMemory, chrome: +(/Chrom(?:e|ium)\/(\d+)/.exec(globalThis.navigator?.userAgent || '')?.[1] || 0), vendor: info?.vendor || '', chip: info?.architecture || '', fell };
   L.one = !L.film && (Q.get('as') === 'mac' || (/apple/i.test(L.who.vendor) && /^Mac/.test(globalThis.navigator?.platform || ''))) ? 1 : 0;
+  L.once = L.one && !Q.has('everytime') ? 1 : 0;
   if (L.film) return L; if (Q.has('slow')) L.slow = 1; L.mem = FORCED.mem ?? memFor(L.who); L.fixed = FORCED.step !== null && !(Q.has('pace') && !Q.has('step')); /* &as=mac&pace: his level with the chooser on */ L.step = FORCED.step ?? [0, 1, 1][L.mem]; /* a good picture from the first moment, the chooser measures at this step and goes on from there */ L.cpu = FORCED.cpu ?? 0; L.wild = num('wild', 1) ?? [1, .8, .6][L.mem]; L.dense = FORCED.dense !== null ? Math.max(1, FORCED.dense) : Math.min(L.own ? OWN : DENSE[L.mem], Math.max(1, globalThis.devicePixelRatio || 1)); if (L.own) L.most = 3840 * 2160; L.fine = FORCED.fine ?? 1.25; return L;
 }

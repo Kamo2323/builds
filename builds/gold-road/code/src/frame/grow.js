@@ -4,7 +4,8 @@
 // Pass 2 follows EASU of AMD FidelityFX Super Resolution 1.0, (c) 2021 Advanced Micro Devices, Inc., MIT licence (https://github.com/GPUOpen-Effects/FidelityFX-FSR, ffx_fsr1.h), written anew in WGSL.
 // The gathered picture is as large as the page, not as the inner picture, so a change of step keeps it.
 import { Matrix4 } from 'three/webgpu'; import * as W from './wgsl.js'; import { L } from '../shared/level.js';
-const makeGather = separable => /* wgsl */`
+// blocks (Mac, L.one): 64 points of the middle picture stand on about 6 x 6 inner ones, and each of them read, bent and turned into brightness and colour its nine by itself, 576 readings. Now the block does it once into its own memory, 100 readings, the arithmetic after it is the same (docs/speed.md)
+export const makeGather = blocks => /* wgsl */`
 struct U { size: vec2f, inv: vec2f, jitter: vec2f, inner: vec2f, scale: f32, fresh: f32, keep: f32, tight: f32, filt: f32, a: f32, b: f32, c: f32, near: f32, far: f32, step: f32, e: f32 };
 struct Expo { ev: f32, want: f32, seen: f32, have: f32, mul: f32, sun: f32, a: f32, b: f32 };
 @group(0) @binding(0) var<uniform> U_: U;
@@ -33,16 +34,19 @@ fn old5(u: vec2f) -> vec4f {
   s += textureSampleLevel(old_, smp, vec2f(d.x, b.y), 0.) * (w3.x * w12.y); w += w3.x * w12.y;
   s += textureSampleLevel(old_, smp, vec2f(b.x, d.y), 0.) * (w12.x * w3.y); w += w12.x * w3.y; return max(s / w, vec4f(0.));
 }
-@compute @workgroup_size(8, 8) fn main(@builtin(global_invocation_id) id: vec3u) {
-  let p = vec2i(id.xy); if (f32(p.x) >= U_.size.x || f32(p.y) >= U_.size.y) { return; }
+${blocks ? `var<workgroup> W_: array<vec4f, 100>;                                                       // brightness and colour, distance of the 10 x 10 inner points this block needs
+fn inner_(k: vec2i) -> vec4f { let q = clamp(k, vec2i(0), vec2i(U_.inner) - 1); return vec4f(toY(small(min(textureLoad(now_, q, 0).rgb, vec3f(6e4)), E.mul)), textureLoad(depth, q, 0)); }
+` : ''}@compute @workgroup_size(8, 8) fn main(@builtin(global_invocation_id) id: vec3u${blocks ? ', @builtin(workgroup_id) block: vec3u, @builtin(local_invocation_index) nr: u32' : ''}) {
+${blocks ? `  let W0 = vec2i(floor((vec2f(block.xy * 8u) + .5) * U_.inv * U_.inner - U_.jitter)) - 1; { let i = i32(nr); W_[i] = inner_(W0 + vec2i(i % 10, i / 10)); if (i < 36) { let k = i + 64; W_[k] = inner_(W0 + vec2i(k % 10, k / 10)); } } workgroupBarrier();
+` : ''}  let p = vec2i(id.xy); if (f32(p.x) >= U_.size.x || f32(p.y) >= U_.size.y) { return; }
   let mul = E.mul; let s = vec2i(U_.inner) - 1;
   let at = (vec2f(p) + .5) * U_.inv * U_.inner; let base = floor(at - U_.jitter);      // the inner point whose sample lies nearest to this one
   let b0 = vec2i(base);
   var m1 = vec3f(0.); var m2 = vec3f(0.); var lo = vec3f(1e9); var hi = vec3f(-1e9); var sum = vec3f(0.); var ws = 0.; var soft = vec3f(0.); var wt = 0.; var near = 2.; var own = 2.; var np = b0; var wm = 0.;
-${separable ? `  let d0 = base + .5 + U_.jitter - at; let dx = vec3f(d0.x - 1., d0.x, d0.x + 1.) * U_.scale; let dy = vec3f(d0.y - 1., d0.y, d0.y + 1.) * U_.scale;
+${blocks ? `  let d0 = base + .5 + U_.jitter - at; let dx = vec3f(d0.x - 1., d0.x, d0.x + 1.) * U_.scale; let dy = vec3f(d0.y - 1., d0.y, d0.y + 1.) * U_.scale;
   let k2 = 2.2 / (U_.scale * U_.scale); let wx = exp(-(dx * dx) * U_.filt); let wy = exp(-(dy * dy) * U_.filt); let wx2 = exp(-(dx * dx) * k2); let wy2 = exp(-(dy * dy) * k2);
   for (var y = -1; y <= 1; y++) { let wyy = wy[y + 1]; let wy2y = wy2[y + 1]; for (var x = -1; x <= 1; x++) { let q = clamp(b0 + vec2i(x, y), vec2i(0), s);
-    let c = toY(small(min(textureLoad(now_, q, 0).rgb, vec3f(6e4)), mul)); let d = textureLoad(depth, q, 0); if (d < near) { near = d; np = q; } if (x == 0 && y == 0) { own = d; }
+    let w0 = b0 + vec2i(x, y) - W0; let g = W_[w0.y * 10 + w0.x]; let c = g.xyz; let d = g.w; if (d < near) { near = d; np = q; } if (x == 0 && y == 0) { own = d; }
     m1 += c; m2 += c * c; lo = min(lo, c); hi = max(hi, c); let w = wx[x + 1] * wyy; sum += c * w; ws += w; wm = max(wm, w); let w2 = wx2[x + 1] * wy2y; soft += c * w2; wt += w2; } }` : `  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { let o = vec2f(f32(x), f32(y)); let q = clamp(b0 + vec2i(x, y), vec2i(0), s);
     let c = toY(small(min(textureLoad(now_, q, 0).rgb, vec3f(6e4)), mul)); let d = textureLoad(depth, q, 0); if (d < near) { near = d; np = q; } if (x == 0 && y == 0) { own = d; }
     m1 += c; m2 += c * c; lo = min(lo, c); hi = max(hi, c); let e = (base + o + .5 + U_.jitter - at) * U_.scale; let w = exp(-dot(e, e) * U_.filt); sum += c * w; ws += w; wm = max(wm, w); let w2 = exp(-dot(e, e) * 2.2 / (U_.scale * U_.scale)); soft += c * w2; wt += w2; } }`}
@@ -143,7 +147,7 @@ export class Grow {
   // view: src/frame/view.js, middle(): points of the middle picture for each point of the page
   constructor(view, middle) { this.view = view; this.middle = middle; this.settings = {}; this.unjitteredProjectionMatrix = new Matrix4(); this.set = { keep: 6, tight: 1.25, filt: 3.5, sharp: .5, a: 3, b: 1, c: .8 }; this.F = new Float32Array(20); this.S = new Float32Array(12); this.at = 0; this.i = 0; this.jx = this.jy = 0; this.renderWidth = this.renderHeight = 1; }
   async init() {
-    const d = this.d = this.view.device, B = GPUBufferUsage, P = this.view.post, m = d.createShaderModule({ label: 'gather', code: makeGather(!!L.one) }), s = d.createShaderModule({ label: 'show', code: SHOW }), f = d.createShaderModule({ label: 'flat', code: W.final }), b = d.createShaderModule({ label: 'smear', code: SMEAR() });
+    const d = this.d = this.view.device, B = GPUBufferUsage, P = this.view.post, m = d.createShaderModule({ label: 'gather', code: makeGather(!!L.one && L.fine >= 1) }), s = d.createShaderModule({ label: 'show', code: SHOW }), f = d.createShaderModule({ label: 'flat', code: W.final }), b = d.createShaderModule({ label: 'smear', code: SMEAR() });
     this.u = d.createBuffer({ label: 'gather', size: 80, usage: B.UNIFORM | B.COPY_DST }); this.v = d.createBuffer({ label: 'show', size: 48, usage: B.UNIFORM | B.COPY_DST }); this.smp = d.createSampler({ magFilter: 'linear', minFilter: 'linear' }); this.clampSmp = d.createSampler({ magFilter: 'nearest', minFilter: 'nearest', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' });
     const lay = this.lay = d.createBindGroupLayout({ entries: [{ binding: 0, visibility: GPUShaderStage.FRAGMENT, buffer: {} }, { binding: 1, visibility: GPUShaderStage.FRAGMENT, texture: {} }, { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: {} }, { binding: 3, visibility: GPUShaderStage.FRAGMENT, sampler: {} }] }), draw = (label, module, layouts, format, entryPoint) => d.createRenderPipelineAsync({ label, layout: d.createPipelineLayout({ bindGroupLayouts: layouts }), vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint, targets: [{ format }] } });
     [this.smear, this.p, this.flat, this.show8, this.read8] = await Promise.all([d.createComputePipelineAsync({ label: 'smear', layout: 'auto', compute: { module: b, entryPoint: 'smear' } }), d.createComputePipelineAsync({ label: 'gather', layout: 'auto', compute: { module: m, entryPoint: 'main' } }), draw('flat', f, [P.finalLayout], FLAT, 'plain'), draw('show', s, [lay], P.format, 'fs'), draw('show plain', s, [lay], 'rgba8unorm', 'plain')]); P.P.smear = this.smear; P.P.flat = this.flat;
