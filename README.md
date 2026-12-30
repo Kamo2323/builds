@@ -17,7 +17,7 @@ Two orange helicopters fly from cherry blossom to midnight fireworks through fou
 
 Opus 5.6 vs GPT-6.3 Astra, 30 December 2026
 
-[Code](builds/one-flight-head-to-head/code) · [Prompt](builds/one-flight-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#one-flight-head-to-head)
+[Code](builds/one-flight-head-to-head/code) · [Prompt](builds/one-flight-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2138301569699610937)
 
 </td>
 </tr>
