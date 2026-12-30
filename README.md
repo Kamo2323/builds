@@ -372,20 +372,6 @@ Gemini 4 Neon, Nano Banana 3 and Omni 1.2 Flash, 10 December 2026
 </td>
 </tr>
 <tr>
-<td width="340"><a href="builds/t3-christmas"><img src="builds/t3-christmas/still.jpg" width="320" alt="T3 Christmas"></a></td>
-<td>
-
-**[T3 Christmas](builds/t3-christmas)**
-
-A Christmas version of the T3 Code app, with snow, lights and a theme you can switch on.
-
-Gemini 4 Neon, 10 December 2026
-
-[Code](https://github.com/Kamo2323/t3-christmas) · [Prompt](builds/t3-christmas/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2130870650747420959) · [Try it](https://kamo2323.github.io/t3-christmas/)
-
-</td>
-</tr>
-<tr>
 <td width="340"><a href="builds/no-slop-heroes"><img src="builds/no-slop-heroes/still.jpg" width="320" alt="No AI slop this December"></a></td>
 <td>
 
