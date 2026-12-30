@@ -1,0 +1,14 @@
+{
+  "name": "one-flight-astra",
+  "version": "1.0.0",
+  "description": "A year in one flight, the film by GPT-6.3 Astra",
+  "scripts": {
+    "film": "node render-film.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "three": "^0.186.1"
+  },
+  "private": true
+}

@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/one-flight-head-to-head"><img src="builds/one-flight-head-to-head/still.jpg" width="320" alt="A Year in One Flight, head to head"></a></td>
+<td>
+
+**[A Year in One Flight, head to head](builds/one-flight-head-to-head)**
+
+Two orange helicopters fly from cherry blossom to midnight fireworks through four seasons in one continuous shot each.
+
+Opus 5.6 vs GPT-6.3 Astra, 30 December 2026
+
+[Code](builds/one-flight-head-to-head/code) · [Prompt](builds/one-flight-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#one-flight-head-to-head)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/old-library"><img src="builds/old-library/still.jpg" width="320" alt="The Old Library"></a></td>
 <td>
 

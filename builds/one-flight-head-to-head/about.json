@@ -1,0 +1,480 @@
+{
+  "what": "Two orange helicopters fly from cherry blossom to midnight fireworks through four seasons in one continuous shot each.",
+  "made": "Three.js, WebGL 2, Node.js and FFmpeg",
+  "needs": "Node.js 22.12 or newer, Google Chrome with WebGL 2, FFmpeg with libx264 and a GPU. First download [one-flight-assets.zip](https://github.com/Kamo2323/builds/releases/download/one-flight-assets/one-flight-assets.zip) and unzip it in the `code` folder. On an Apple M2 one frame takes 3 to 9 seconds, so each film renders for one to three hours.",
+  "run": [
+    "cd opus",
+    "npm ci",
+    "bash render-film.sh",
+    "cd ../astra",
+    "npm ci",
+    "node render-film.mjs",
+    "cd ..",
+    "ffmpeg -i opus/out/opus.mp4 -i sound/opus.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k opus-with-sound.mp4",
+    "ffmpeg -i astra/out/astra.mp4 -i sound/astra.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k astra-with-sound.mp4"
+  ],
+  "extra": "Opus 5.6 flies on top and GPT-6.3 Astra below. Both films follow the same route, which Astra laid out. Each model built its own helicopter, world and sound. You hear Opus for the first 10 seconds and Astra after that. The times in the film leave out rendering and the sound work.",
+  "left": [
+    "The skies, ground, rocks and leaves for the film by Opus are in [one-flight-assets.zip](https://github.com/Kamo2323/builds/releases/download/one-flight-assets/one-flight-assets.zip), because they are too big for this folder.",
+    "The code that mixed the two soundtracks. The finished sound of each film is in `code/sound`.",
+    "Reference photos, the final edit, the name tags, generated frames and installed dependencies."
+  ],
+  "credits": [
+    [
+      "Qwantani Sunset (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/qwantani_sunset_puresky"
+    ],
+    [
+      "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+    ],
+    [
+      "Table Mountain 2 (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/table_mountain_2_puresky"
+    ],
+    [
+      "Qwantani Dusk 2 (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/qwantani_dusk_2_puresky"
+    ],
+    [
+      "Qwantani Moonrise (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/qwantani_moonrise_puresky"
+    ],
+    [
+      "Wasteland Clouds (Pure Sky)",
+      "Jarod Guest, Sergej Majboroda",
+      "CC0",
+      "https://polyhaven.com/a/wasteland_clouds_puresky"
+    ],
+    [
+      "Evening Road 01 (Pure Sky)",
+      "Jarod Guest, Sergej Majboroda",
+      "CC0",
+      "https://polyhaven.com/a/evening_road_01_puresky"
+    ],
+    [
+      "Kloppenheim 02 (Pure Sky)",
+      "Greg Zaal, Jarod Guest",
+      "CC0",
+      "https://polyhaven.com/a/kloppenheim_02_puresky"
+    ],
+    [
+      "Leafy Grass",
+      "Charlotte Baglioni",
+      "CC0",
+      "https://polyhaven.com/a/leafy_grass"
+    ],
+    [
+      "Sparse Grass",
+      "Amal Kumar",
+      "CC0",
+      "https://polyhaven.com/a/sparse_grass"
+    ],
+    [
+      "Withered Grass",
+      "Charlotte Baglioni",
+      "CC0",
+      "https://polyhaven.com/a/withered_grass"
+    ],
+    [
+      "Aerial Grass Rock",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/aerial_grass_rock"
+    ],
+    [
+      "Gravelly Sand",
+      "Dario Barresi",
+      "CC0",
+      "https://polyhaven.com/a/gravelly_sand"
+    ],
+    [
+      "Leaves Forest Ground",
+      "Dario Barresi, Dimitrios Savva",
+      "CC0",
+      "https://polyhaven.com/a/leaves_forest_ground"
+    ],
+    [
+      "Forest Leaves 04",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/forest_leaves_04"
+    ],
+    [
+      "Rock Boulder Dry",
+      "Dimitrios Savva, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/rock_boulder_dry"
+    ],
+    [
+      "Marble Cliff 04",
+      "Amal Kumar",
+      "CC0",
+      "https://polyhaven.com/a/marble_cliff_04"
+    ],
+    [
+      "Rock Face 03",
+      "Dario Barresi, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/rock_face_03"
+    ],
+    [
+      "Rock Face 04",
+      "Dimitrios Savva",
+      "CC0",
+      "https://polyhaven.com/a/rock_face_04"
+    ],
+    [
+      "Mossy Rock",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/mossy_rock"
+    ],
+    [
+      "Snow 01",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/snow_01"
+    ],
+    [
+      "Snow 02",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/snow_02"
+    ],
+    [
+      "Sakura Bark",
+      "Charlotte Baglioni",
+      "CC0",
+      "https://polyhaven.com/a/sakura_bark"
+    ],
+    [
+      "Pine Bark",
+      "Dimitrios Savva",
+      "CC0",
+      "https://polyhaven.com/a/pine_bark"
+    ],
+    [
+      "Coastal Cliff 01",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/coastal_cliff_01"
+    ],
+    [
+      "Coastal Cliff 02",
+      "Rob Tuytel",
+      "CC0",
+      "https://polyhaven.com/a/coastal_cliff_02"
+    ],
+    [
+      "Coastal Cliff 04",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/coastal_cliff_04"
+    ],
+    [
+      "Mountainside",
+      "Dario Barresi, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/mountainside"
+    ],
+    [
+      "Namaqualand Cliff 01",
+      "Jenelle van Heerden, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/namaqualand_cliff_01"
+    ],
+    [
+      "Namaqualand Cliff 02",
+      "Dario Barresi, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/namaqualand_cliff_02"
+    ],
+    [
+      "Namaqualand Boulder 04",
+      "Jenelle van Heerden",
+      "CC0",
+      "https://polyhaven.com/a/namaqualand_boulder_04"
+    ],
+    [
+      "Rock Face 02",
+      "Dario Barresi, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/rock_face_02"
+    ],
+    [
+      "Rock Moss Set 01",
+      "Kless Gyzen",
+      "CC0",
+      "https://polyhaven.com/a/rock_moss_set_01"
+    ],
+    [
+      "Jacaranda Tree",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/jacaranda_tree"
+    ],
+    [
+      "Periwinkle Plant",
+      "Amal Kumar",
+      "CC0",
+      "https://polyhaven.com/a/periwinkle_plant"
+    ],
+    [
+      "Flower Heliophila",
+      "Jenelle van Heerden",
+      "CC0",
+      "https://polyhaven.com/a/flower_heliophila"
+    ],
+    [
+      "Island Tree 02",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/island_tree_02"
+    ],
+    [
+      "Fir Sapling Medium",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/fir_sapling_medium"
+    ],
+    [
+      "Coast Line 01",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/coast_line_01"
+    ],
+    [
+      "Coast Rocks 01",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/coast_rocks_01"
+    ],
+    [
+      "Coast Rocks 03",
+      "Rob Tuytel, Rico Cilliers",
+      "CC0",
+      "https://polyhaven.com/a/coast_rocks_03"
+    ],
+    [
+      "LeafSet 010",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet010"
+    ],
+    [
+      "LeafSet 014",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet014"
+    ],
+    [
+      "LeafSet 015",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet015"
+    ],
+    [
+      "LeafSet 019",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet019"
+    ],
+    [
+      "LeafSet 021",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet021"
+    ],
+    [
+      "LeafSet 027",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet027"
+    ],
+    [
+      "LeafSet 028",
+      "Lennart Demes, ambientCG",
+      "CC0",
+      "https://ambientcg.com/view?id=LeafSet028"
+    ],
+    [
+      "Terrain Tiles, Lofoten in Norway, for the mountains in the film by Opus",
+      "Mapzen. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Norway Digital. ArcticDEM by the Polar Geospatial Center. EU-DEM produced using Copernicus data and information funded by the European Union. ETOPO1 by NOAA. GMTED2010 and SRTM courtesy of the U.S. Geological Survey",
+      "Open data, attribution",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    [
+      "Terrain Tiles, North Cascades in the United States, for the mountains in the film by Astra",
+      "Mapzen. 3DEP, GMTED2010 and SRTM courtesy of the U.S. Geological Survey. ETOPO1 by NOAA",
+      "Open data, attribution",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    [
+      "Bell206.wav",
+      "schneidi67",
+      "CC0",
+      "https://freesound.org/people/schneidi67/sounds/425480/"
+    ],
+    [
+      "Helicopter Paasing and engine shut-down at Film Shoot.mp3",
+      "Cymeon",
+      "CC0",
+      "https://freesound.org/people/Cymeon/sounds/205897/"
+    ],
+    [
+      "RIVER gurgling small rapids.wav",
+      "nicoproson",
+      "CC0",
+      "https://freesound.org/people/nicoproson/sounds/642774/"
+    ],
+    [
+      "Leaves_Rustling_Edited.wav",
+      "AmberdeMeillon",
+      "CC0",
+      "https://freesound.org/people/AmberdeMeillon/sounds/443065/"
+    ],
+    [
+      "Rustling leaves",
+      "Kinoton",
+      "CC0",
+      "https://freesound.org/people/Kinoton/sounds/347557/"
+    ],
+    [
+      "Sea waves in a cave",
+      "Eelke",
+      "CC0",
+      "https://freesound.org/people/Eelke/sounds/279047/"
+    ],
+    [
+      "big_waterfall.wav",
+      "A.Deathy",
+      "CC0",
+      "https://freesound.org/people/A.Deathy/sounds/44880/"
+    ],
+    [
+      "Huge Waterfall",
+      "deleted_user_7146007",
+      "CC0",
+      "https://freesound.org/people/deleted_user_7146007/sounds/383732/"
+    ],
+    [
+      "Sea Cave",
+      "Andy_Gardner",
+      "CC0",
+      "https://freesound.org/people/Andy_Gardner/sounds/196713/"
+    ],
+    [
+      "Rapid Mountain River Close.wav",
+      "DanGasior",
+      "CC0",
+      "https://freesound.org/people/DanGasior/sounds/414906/"
+    ],
+    [
+      "train-bridge.flac",
+      "yurkobb",
+      "CC0",
+      "https://freesound.org/people/yurkobb/sounds/377869/"
+    ],
+    [
+      "Ice - Lake fractures",
+      "Vrymaa",
+      "CC0",
+      "https://freesound.org/people/Vrymaa/sounds/737896/"
+    ],
+    [
+      "Fireworks Crackle",
+      "16FThumaF",
+      "CC0",
+      "https://freesound.org/people/16FThumaF/sounds/505264/"
+    ],
+    [
+      "fireworks in badgastein.mp3",
+      "facemusic",
+      "CC0",
+      "https://freesound.org/people/facemusic/sounds/39971/"
+    ],
+    [
+      "helicopter hovering (close)",
+      "thegreatbelow",
+      "CC0",
+      "https://freesound.org/people/thegreatbelow/sounds/548340/"
+    ],
+    [
+      "water_forest_stream_00_l.wav",
+      "teadrinker",
+      "CC0",
+      "https://freesound.org/people/teadrinker/sounds/403049/"
+    ],
+    [
+      "Forest birds singing. Dawn chorus",
+      "SamsterBirdies",
+      "CC0",
+      "https://freesound.org/people/SamsterBirdies/sounds/639985/"
+    ],
+    [
+      "Rustling of dry leaves",
+      "SpinOpel",
+      "CC0",
+      "https://freesound.org/people/SpinOpel/sounds/771130/"
+    ],
+    [
+      "Ambiance_Waterfall_Big_Skogafoss_Loop_Stereo.wav",
+      "Nox_Sound",
+      "CC0",
+      "https://freesound.org/people/Nox_Sound/sounds/690224/"
+    ],
+    [
+      "waves ocean crash on beach nearby wide big metallic sound.flac",
+      "kyles",
+      "CC0",
+      "https://freesound.org/people/kyles/sounds/450634/"
+    ],
+    [
+      "Sea. Seagulls. Light surf.",
+      "ReflektWave",
+      "CC0",
+      "https://freesound.org/people/ReflektWave/sounds/843074/"
+    ],
+    [
+      "frozen lake",
+      "mentos987",
+      "CC0",
+      "https://freesound.org/people/mentos987/sounds/818918/"
+    ],
+    [
+      "single firework.wav",
+      "johnnyguitar01",
+      "CC0",
+      "https://freesound.org/people/johnnyguitar01/sounds/422079/"
+    ],
+    [
+      "Sharp Explosion 1 (of 5)",
+      "Rudmer_Rotteveel",
+      "CC0",
+      "https://freesound.org/people/Rudmer_Rotteveel/sounds/336006/"
+    ],
+    [
+      "Firework Single Rocket #1",
+      "Kinoton",
+      "CC0",
+      "https://freesound.org/people/Kinoton/sounds/347163/"
+    ],
+    [
+      "Firework Crackle",
+      "LukaCafuka",
+      "CC0",
+      "https://freesound.org/people/LukaCafuka/sounds/750682/"
+    ]
+  ]
+}
