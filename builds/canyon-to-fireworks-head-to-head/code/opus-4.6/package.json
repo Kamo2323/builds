@@ -1,0 +1,8 @@
+{
+  "name": "jet-opus-4.6",
+  "private": true,
+  "dependencies": {
+    "puppeteer": "^26.3.0",
+    "three": "^0.188.0"
+  }
+}

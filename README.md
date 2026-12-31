@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/canyon-to-fireworks-head-to-head"><img src="builds/canyon-to-fireworks-head-to-head/still.jpg" width="320" alt="Canyon to Fireworks, head to head"></a></td>
+<td>
+
+**[Canyon to Fireworks, head to head](builds/canyon-to-fireworks-head-to-head)**
+
+A fighter jet flies low from a red canyon through a storm into midnight fireworks, made by the first and the latest Opus of 2026.
+
+Opus 5.6 vs Opus 4.6, 31 December 2026
+
+[Code](builds/canyon-to-fireworks-head-to-head/code) · [Prompt](builds/canyon-to-fireworks-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#canyon-to-fireworks-head-to-head)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/one-flight-head-to-head"><img src="builds/one-flight-head-to-head/still.jpg" width="320" alt="A Year in One Flight, head to head"></a></td>
 <td>
 

@@ -1,0 +1,7 @@
+node_modules
+opus-5.6/assets
+opus-5.6/sound/rec
+opus-5.6/sound/work
+opus-5.6/sound/stems
+out
+!opus-5.6/sound/jet-sound-2.wav

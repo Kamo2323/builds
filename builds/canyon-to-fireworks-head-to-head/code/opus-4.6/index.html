@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Jet film, Opus 4.6</title>
+<style>*{margin:0;padding:0}body{background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { FilmScene2 } from './src/scene2.js';
+const film = new FilmScene2();
+window.film = film;
+window.renderFrame = (n) => { film.renderFrame(n); return film.renderer.domElement.toDataURL('image/png'); };
+window.__READY__ = true;
+if (!window.__HEADLESS__) { let f=0; (function a(){film.renderFrame(f);f=(f+1)%1200;requestAnimationFrame(a)})(); }
+</script>
+</body>
+</html>
