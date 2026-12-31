@@ -2,16 +2,16 @@
 
 [![Star this repo](https://img.shields.io/badge/Star%20this%20repo-%E2%98%85-e3b341?style=for-the-badge&logo=github&labelColor=161b22)](https://github.com/Kamo2323/builds)
 
-[![A still from Canyon to Fireworks, head to head](still.jpg)](https://snooptyx.dev/builds#canyon-to-fireworks-head-to-head)
+[![A still from Canyon to Fireworks, head to head](still.jpg)](https://x.com/SnooptyX/status/2138659408162984373)
 
 A fighter jet flies low from a red canyon through a storm into midnight fireworks, made by the first and the latest Opus of 2026.
 
 | | |
 | --- | --- |
 | Model | Opus 5.6 vs Opus 4.6 |
-| Published | 31 December 2026 |
+| Posted | 31 December 2026 |
 | Made with | Three.js, WebGL 2, Python, Node.js and FFmpeg |
-| Watch | [snooptyx.dev](https://snooptyx.dev/builds#canyon-to-fireworks-head-to-head) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2138659408162984373) · [snooptyx.dev](https://snooptyx.dev/builds#canyon-to-fireworks-head-to-head) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).

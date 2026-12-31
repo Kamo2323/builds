@@ -17,7 +17,7 @@ A fighter jet flies low from a red canyon through a storm into midnight firework
 
 Opus 5.6 vs Opus 4.6, 31 December 2026
 
-[Code](builds/canyon-to-fireworks-head-to-head/code) · [Prompt](builds/canyon-to-fireworks-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#canyon-to-fireworks-head-to-head)
+[Code](builds/canyon-to-fireworks-head-to-head/code) · [Prompt](builds/canyon-to-fireworks-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2138659408162984373)
 
 </td>
 </tr>
