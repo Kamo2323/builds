@@ -17,7 +17,7 @@ Ride a motocross bike through red gates and cherry blossom, over temple roofs an
 
 Opus 5.6, 1 January 2027
 
-[Code](builds/blossom-moto/code) · [Prompt](builds/blossom-moto/prompt.md) · [Watch](https://snooptyx.dev/builds#blossom-moto) · [Play it](https://snooptyx.dev/blossom-moto)
+[Code](builds/blossom-moto/code) · [Prompt](builds/blossom-moto/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2139075388332732684) · [Play it](https://snooptyx.dev/blossom-moto)
 
 </td>
 </tr>

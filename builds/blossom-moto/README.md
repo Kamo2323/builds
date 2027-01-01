@@ -2,16 +2,16 @@
 
 [![Star this repo](https://img.shields.io/badge/Star%20this%20repo-%E2%98%85-e3b341?style=for-the-badge&logo=github&labelColor=161b22)](https://github.com/Kamo2323/builds)
 
-[![A still from Blossom Moto](still.jpg)](https://snooptyx.dev/builds#blossom-moto)
+[![A still from Blossom Moto](still.jpg)](https://x.com/SnooptyX/status/2139075388332732684)
 
 Ride a motocross bike through red gates and cherry blossom, over temple roofs and round a loop that builds itself above the clouds.
 
 | | |
 | --- | --- |
 | Model | Opus 5.6 |
-| Published | 1 January 2027 |
+| Posted | 1 January 2027 |
 | Made with | JavaScript, Three.js, WebGL 2, Web Audio, Python and FFmpeg |
-| Watch | [snooptyx.dev](https://snooptyx.dev/builds#blossom-moto) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2139075388332732684) · [snooptyx.dev](https://snooptyx.dev/builds#blossom-moto) |
 | Play it | https://snooptyx.dev/blossom-moto |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
