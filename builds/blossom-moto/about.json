@@ -1,0 +1,166 @@
+{
+ "what": "Ride a motocross bike through red gates and cherry blossom, over temple roofs and round a loop that builds itself above the clouds.",
+ "made": "JavaScript, Three.js, WebGL 2, Web Audio, Python and FFmpeg",
+ "needs": "Node.js 18 or newer and Chrome or Edge on a computer with a real graphics card. First download [blossom-moto-assets.zip](https://github.com/Kamo2323/builds/releases/download/blossom-moto-assets/blossom-moto-assets.zip) (218 MB) and put it in the `code` folder. On Windows use `tar -xf` in place of `unzip`. After the last command, open http://127.0.0.1:5230.",
+ "run": [
+  "unzip blossom-moto-assets.zip",
+  "node start.mjs"
+ ],
+ "extra": "The film is the running game, recorded picture by picture while the autopilot rides. In the game you ride yourself and the camera stays behind the rider. You can play it at [snooptyx.dev/blossom-moto](https://snooptyx.dev/blossom-moto) on a computer with a real graphics card. The first visit loads about 220 MB. Keys and the recording command are in `code/README.md`.",
+ "left": [
+  "The shapes, pictures and sounds are in [blossom-moto-assets.zip](https://github.com/Kamo2323/builds/releases/download/blossom-moto-assets/blossom-moto-assets.zip), because they are too big for this folder.",
+  "The scripts that made the shapes and packed the pictures, the reference pictures and the test recordings."
+ ],
+ "credits": [
+  [
+   "Down the Wall. Parts of the picture code, the rider pose and the small server are adapted from it",
+   "anstap",
+   "MIT",
+   "https://anstap-ride.pages.dev"
+  ],
+  [
+   "Three.js, one word changed in three comments",
+   "Three.js authors",
+   "MIT",
+   "https://threejs.org/"
+  ],
+  [
+   "Basis Universal transcoder",
+   "Binomial LLC",
+   "Apache 2.0",
+   "https://github.com/BinomialLLC/basis_universal"
+  ],
+  [
+   "KTX-Parse and zstddec",
+   "Don McCurdy",
+   "MIT",
+   "https://github.com/donmccurdy/KTX-Parse"
+  ],
+  [
+   "Zstandard, inside zstddec",
+   "Meta",
+   "BSD",
+   "https://github.com/facebook/zstd"
+  ],
+  [
+   "meshoptimizer decoder",
+   "Arseny Kapoulkine",
+   "MIT",
+   "https://github.com/zeux/meshoptimizer"
+  ],
+  [
+   "Hash without Sine",
+   "Dave Hoskins",
+   "MIT",
+   "https://www.shadertoy.com/view/4djSRW"
+  ],
+  [
+   "Rock Boulder Dry",
+   "Dimitrios Savva, Rico Cilliers",
+   "CC0",
+   "https://polyhaven.com/a/rock_boulder_dry"
+  ],
+  [
+   "Seaside Rock",
+   "Dimitrios Savva",
+   "CC0",
+   "https://polyhaven.com/a/seaside_rock"
+  ],
+  [
+   "Marble Cliff 01",
+   "Amal Kumar",
+   "CC0",
+   "https://polyhaven.com/a/marble_cliff_01"
+  ],
+  [
+   "Marble Cliff 04",
+   "Amal Kumar",
+   "CC0",
+   "https://polyhaven.com/a/marble_cliff_04"
+  ],
+  [
+   "Dark Rock",
+   "Amal Kumar",
+   "CC0",
+   "https://polyhaven.com/a/dark_rock"
+  ],
+  [
+   "Forrest Ground 01",
+   "Rob Tuytel",
+   "CC0",
+   "https://polyhaven.com/a/forrest_ground_01"
+  ],
+  [
+   "Wood Peeling Paint Weathered",
+   "Dimitrios Savva, Rob Tuytel",
+   "CC0",
+   "https://polyhaven.com/a/wood_peeling_paint_weathered"
+  ],
+  [
+   "Rough Wood",
+   "Rob Tuytel",
+   "CC0",
+   "https://polyhaven.com/a/rough_wood"
+  ],
+  [
+   "Concrete Floor Painted",
+   "Rob Tuytel",
+   "CC0",
+   "https://polyhaven.com/a/concrete_floor_painted"
+  ],
+  [
+   "Bark Brown 02",
+   "Rob Tuytel",
+   "CC0",
+   "https://polyhaven.com/a/bark_brown_02"
+  ],
+  [
+   "Sakura Bark",
+   "Charlotte Baglioni",
+   "CC0",
+   "https://polyhaven.com/a/sakura_bark"
+  ],
+  [
+   "Bark Willow 02",
+   "Charlotte Baglioni",
+   "CC0",
+   "https://polyhaven.com/a/bark_willow_02"
+  ],
+  [
+   "Pine Bark",
+   "Poly Haven",
+   "CC0",
+   "https://polyhaven.com/a/pine_bark"
+  ],
+  [
+   "Bark001",
+   "ambientCG",
+   "CC0",
+   "https://ambientcg.com/view?id=Bark001"
+  ],
+  [
+   "MakeHuman base mesh, under the rider's clothes",
+   "Data Collection AB, Joel Palmius, Jonas Hauquier, Manuel Bastioni",
+   "CC0",
+   "https://github.com/makehumancommunity/makehuman"
+  ],
+  [
+   "23 recordings from BigSoundBank, listed in CREDITS.md",
+   "Joseph Sardin",
+   "CC0",
+   "https://bigsoundbank.com"
+  ],
+  [
+   "SSE Library: ceramics, rocks, wood, destruction, water and wind",
+   "USC Cinema, Sunset Editorial",
+   "CC0",
+   "https://archive.org/details/SSE_Library_ROCKS"
+  ],
+  [
+   "Seshat",
+   "Sora Sagano",
+   "CC0",
+   "https://dotcolon.net/fonts/seshat/"
+  ]
+ ]
+}

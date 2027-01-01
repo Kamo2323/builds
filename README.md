@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/blossom-moto"><img src="builds/blossom-moto/still.jpg" width="320" alt="Blossom Moto"></a></td>
+<td>
+
+**[Blossom Moto](builds/blossom-moto)**
+
+Ride a motocross bike through red gates and cherry blossom, over temple roofs and round a loop that builds itself above the clouds.
+
+Opus 5.6, 1 January 2027
+
+[Code](builds/blossom-moto/code) · [Prompt](builds/blossom-moto/prompt.md) · [Watch](https://snooptyx.dev/builds#blossom-moto) · [Play it](https://snooptyx.dev/blossom-moto)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/canyon-to-fireworks-head-to-head"><img src="builds/canyon-to-fireworks-head-to-head/still.jpg" width="320" alt="Canyon to Fireworks, head to head"></a></td>
 <td>
 

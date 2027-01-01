@@ -1,0 +1,19 @@
+{
+  "name": "blossom-moto",
+  "version": "1.0.0",
+  "description": "A motocross ride through blossom mountains, in the browser. Start it with: node start.mjs",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Maximilian Haskell",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "film": "node tools/film.mjs --out film/ride.mp4 --w 1920 --n 24 --sec 34.4 --sh .13 --crf 14 --q \"look=b&gear=3\""
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

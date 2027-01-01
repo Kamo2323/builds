@@ -1,0 +1,7 @@
+node_modules/
+.cache/
+film/
+shots/
+site/assets/
+*.zip
+.DS_Store

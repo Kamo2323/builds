@@ -1,0 +1,147 @@
+// EVERYTHING THE WHEELS AND THE HITS THROW UP, except petals: dust, smoke of the tyre, small stones, and wisps of mist that rush past.
+// Clouds: 16 simulated puffs (tools/water/puffs.py), lit from six sides, so the real sun and sky colour them. All motion is a formula of (time - birth, start place, start speed, seed).
+// It follows what the bike really does (numbers of ride.js, docs/FEEL.md): slide = a low fan outwards, slip = a short roost, lock = a line on the ground, a good landing = one round ring, a bad one = two uneven heaps. No slide, no fan.
+// Births happen on a fixed clock (240 per second) between the last and the present state of the bike, so film and live game make the same clouds.
+import * as T from 'three'
+import {fxmat,mat,val,V3} from './core.js'
+import * as K from './track.js'
+import {REAL} from './look.js'
+const rnd = s => () => { s = s+0x6D2B79F5|0; let t = Math.imul(s^s>>>15, 1|s); t = t+Math.imul(t^t>>>7, 61|t)^t; return ((t^t>>>14)>>>0)/4294967296 }
+// what the dust is made of: colour, how fast it grows (m/s), drag 1/s, rise m/s, life s, cover, forward glow
+export const KIND = {
+  stone:{c:[.50,.44,.375], grow:1.25, drag:4.6, rise:.28, life:1.35, a:.30}, smoke:{c:[.70,.67,.64], grow:.95, drag:3.2, rise:.45, life:1.8, a:.26}, roof:{c:[.40,.375,.35], grow:1.2, drag:4.6, rise:.22, life:1.1, a:.26},
+  wood:{c:[.40,.31,.23], grow:1.0, drag:4.6, rise:.2, life:.9, a:.18}, sky:{c:[.60,.61,.66], grow:1.4, drag:4.2, rise:.15, life:1.3, a:.30},
+  clay:{c:[.455,.345,.255], grow:1.1, drag:4.6, rise:.2, life:1.0, a:.26},
+  glow:{c:[.66,.52,.37], grow:1.0, drag:4.6, rise:.30, life:1.0, a:.30}       // the fan at the start: fine dust that holds the light even between the strips of sun
+}
+if (REAL) { KIND.stone.c = [.52,.49,.43]; KIND.smoke.c = [.66,.65,.62]; KIND.roof.c = [.42,.41,.385]; KIND.wood.c = [.27,.21,.155]; KIND.clay.c = [.46,.41,.34]; KIND.sky.c = [.50,.485,.455]; KIND.glow.c = [.61,.55,.465] }   // look b: pale grey tan, the dust of dry stone
+const LIT6 = `
+uniform sampler2D tA,tB;
+// one puff lit from six sides. l = direction to the sun in the frame of the picture (x right, y up, z to the viewer)
+vec4 puff(vec2 uv,float cell,float lod,vec3 l,vec3 w,vec3 rt,vec3 up,float s,float fwd,float pale,out vec3 L){vec2 c=vec2(mod(cell,4.),floor(cell*.25+.001)),q=(clamp(uv,.004,.996)+c)*.25;vec4 a=textureLod(tA,q,lod),b=textureLod(tB,q,lod);
+ vec3 k=l*l;float d=k.x*(l.x>0.?a.r:a.g)+k.y*(l.y>0.?a.b:b.r)+k.z*(l.z>0.?b.b:b.g);float hz=hg(-l.z,.62)*4.;
+ vec3 su=sunAt(w.y);su=${REAL ? 'dot(su,vec3(.3,.6,.1))*vec3(1.20,1.,.78)' : 'mix(su,dot(su,vec3(.3,.6,.1))*vec3(1.15,.97,.88),pale)'};L=su*s*d*(.75+fwd*hz)+(irr(vec3(0.,1.,0.))*a.b*.62+irr(vec3(0.,-1.,0.))*b.r*.38+(irr(rt)*a.r+irr(-rt)*a.g)*.18)*mix(vec3(1.),vec3(${REAL ? '1.08,1.,.90' : '.82,1.,1.12'}),sat(pale*1.6));return vec4(a.a,b.a,a.b,b.r);}
+`
+export async function build(ctx) {
+  const {tex} = ctx, [tA,tB] = await Promise.all([tex('water/puffA', {repeat:false}), tex('water/puffB', {repeat:false})]), uni = {tA:val(tA), tB:val(tB)}, fx = new T.Group, group = new T.Group
+  const quad = () => { const g = new T.InstancedBufferGeometry; g.setAttribute('position', new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute([0,0,1,0,0,1,0,0,1,0,0,1], 3)); g.setAttribute('uv', new T.Float32BufferAttribute([0,0,1,0,1,1,0,1], 2)); g.setIndex([0,1,2,0,2,3]); g.boundingSphere = new T.Sphere(V3(), 1e6); return g }
+  const ring = (g,n,names) => { const a = {}; for (const k of names) { a[k] = new T.InstancedBufferAttribute(new Float32Array(n*4), 4); a[k].setUsage(T.DynamicDrawUsage); g.setAttribute(k, a[k]) } g.instanceCount = n; let c = 0
+    return {a, n, put(...v) { const i = n-1-(c++%n); names.forEach((k,j) => { a[k].array.set(v[j], i*4); a[k].needsUpdate = true }) }} }
+  // ---- clouds of dust. aP: place, birth. aV: speed, life. aS: size at birth, growth, drag, rise. aD: seed, cover, sort of dust colour index, turn
+  const NC = 1400, gc = quad(), R = ring(gc, NC, ['aP','aV','aS','aD']); for (let i = 0;i < NC*4;i += 4) { R.a.aP.array[i+3] = -1e3; R.a.aV.array[i+3] = .1 }
+  const cols = Object.values(KIND).map(k => new T.Vector3(...k.c)), kid = Object.fromEntries(Object.keys(KIND).map((k,i) => [k, i]))
+  const cloud = new T.Mesh(gc, fxmat({name:'dust', uni:{...uni, uCol:val(cols)}, vdecl:'in vec4 aP,aV,aS,aD;flat out vec4 vA,vB;flat out vec3 vR,vT,vM;', vert:`
+float age=uT-aP.w,f=age/aV.w,lo=step(15.5,aD.z);if(f<0.||f>=1.){gl_Position=vec4(2.,2.,2.,1.);return;}
+float e=(1.-exp(-aS.z*age))/aS.z;vec3 c=aP.xyz+aV.xyz*e+vec3(0.,aS.w*age,0.);float sd=aD.x*61.;
+c+=vec3(sin(sd+age*1.9),sin(sd*1.7+age*2.3)*.5,cos(sd*2.3+age*1.7))*.16*age+vec3(uWind.x,0.,uWind.y)*uWind.z*.35*age*age;
+float r=aS.x+aS.y*(1.-exp(-1.6*age))*.62;vec3 V=normalize(c-uCam),X=normalize(cross(V,vec3(0.,1.,0.))),Y=cross(X,V);float a=aD.w+(aD.x-.5)*age*1.4;vec3 rt=X*cos(a)+Y*sin(a),up=Y*cos(a)-X*sin(a);
+p=c+(rt*position.x+up*position.y)*r;n=-V;vA=vec4(f,aD.x,aD.y,aD.z-16.*lo);vB=vec4(r,distance(c,uCam),lo,1.);vR=rt;vT=up;vM=c;
+if(lo>.5){vec3 b=uBike.xyz+vec3(0.,1.05,0.)-uCam,e=c-uCam;float D=length(b),l=dot(e,b)/D;if(l>0.&&l<D+.3)vB.w=smoothstep(.10,.75,length(e-b*(l/D))-r*.35);}`, decl:LIT6+'uniform vec3 uCol[7];flat in vec4 vA,vB;flat in vec3 vR,vT,vM;', frag:`
+float f=vA.x,sd=vA.y;vec3 V=normalize(vM-uCam),l=vec3(dot(uSun,vR),dot(uSun,vT),-dot(uSun,V)),L;float dist=distance(vP,uCam),cell=floor(fract(sd*7.13)*12.);
+float jz=ign(gl_FragCoord.xy+sd*61.);float s=.5*shad1(vP+V*(jz-.5)*vB.x*1.7)+.5*shad1(vP+V*(fract(jz+.5)-.5)*vB.x*1.7+vec3(0.,(fract(jz*5.3)-.5)*vB.x*.5,0.));if(vA.w>5.5)s=.34+.66*s;vec4 q=puff(vU,cell,0.,l,vP,vR,vT,s,1.1,.50,L);
+float er=mix(.0,.34,f),g=textureLod(tN3,vec3(vU*.55+sd*3.,sd+f*.22),0.).g;float al=smoothstep(er,er+.75,q.x*(.60+.55*g))*q.x;
+if(vB.z>.5)al*=mix(.25,1.35,textureLod(tN3,vec3(vU*1.7+sd*5.,sd*3.+f*.35),0.).g);al*=vA.z*(1.+2.4*vA.z)*smoothstep(0.,.05,f)*(1.-f)*(1.-f*.4);float th=max(vB.x,.45);al*=smoothstep(-.62*th,1.05*th,zd-dist)*vB.w*(vA.w>5.5?smoothstep(1.4,4.2,dist):vB.z>.5?smoothstep(.9,2.2,dist):smoothstep(3.,6.,dist));{float e_=min(min(vU.x,1.-vU.x),min(vU.y,1.-vU.y));al*=smoothstep(0.,.14,e_);}${REAL ? 'al*=vA.w>5.5?.52:.80;' : ''}   // near the lens every puff fades (the fan at the start and the low dust of slide and roost later), and no puff shows its edge. vB.w: low dust never stands between lens and rider
+if(vA.w>5.5){float e_=fract(sd*17.3);L*=mix(mix(1.55,1.1,f),mix(.62,.85,f),smoothstep(.25,.95,q.x*(.7+.6*g)))*mix(${REAL ? '.80,1.15' : '.55,1.30'},e_)*mix(vec3(${REAL ? '.88,.87,.85' : '.86,.80,.74'}),vec3(1.),e_);}col=vec4(uCol[int(vA.w+.5)]*L*1.15,1.)*sat(al);`}))
+  cloud.material.depthTest = false; cloud.frustumCulled = false; cloud.renderOrder = 6; fx.add(cloud)
+  // ---- small stones and grit: real bodies that fly, hit the ground once or twice and roll out
+  const NS = 700, go = new T.IcosahedronGeometry(1, 1), gs = new T.InstancedBufferGeometry; { const p = go.attributes.position, h = rnd(5), m = new Map; for (let i = 0;i < p.count;i++) { const k = [p.getX(i),p.getY(i),p.getZ(i)].map(x => x.toFixed(3)).join(); if (!m.has(k)) m.set(k, .62+.55*h()); const q = m.get(k); p.setXYZ(i, p.getX(i)*q, p.getY(i)*q*.7, p.getZ(i)*q*.9) } go.computeVertexNormals(); gs.setAttribute('position', p); gs.setAttribute('normal', go.attributes.normal); gs.setAttribute('uv', go.attributes.uv); gs.boundingSphere = new T.Sphere(V3(), 1e6) }
+  const S = ring(gs, NS, ['aP','aV','aS','aD']); for (let i = 0;i < NS*4;i += 4) { S.a.aP.array[i+3] = -1e3; S.a.aV.array[i+3] = .1 }
+  // aS: up direction of the ground, size.  aD: seed, height above the ground at the start, what, spin.  what: -1..1 stone, how dark. 2 = lit grain at the start, 3 splinter of wood, 4 bark, 5 moss, 6 petal (falls slowly), 7 chip of a tile
+  const stone = new T.Mesh(gs, mat({name:'grit', uni:{uCol:val(cols)}, vdecl:'in vec4 aP,aV,aS,aD;flat out float vD;', vert:`
+float age=uT-aP.w;if(age<0.||age>=aV.w){gl_Position=vec4(2.,2.,2.,1.);return;}
+vec3 up=aS.xyz,v=aV.xyz;float vn=dot(v,up),gg=9.81*max(up.y,.25),h=aD.y,tt=age,spin=aD.w*age;vec3 along=v-up*vn;float y=h,go=0.,tl=(vn+sqrt(max(vn*vn+2.*gg*h,0.)))/gg;
+if(tt<tl){y=h+vn*tt-.5*gg*tt*tt;go=tt;}else{float vb=.34*sqrt(max(vn*vn+2.*gg*h,0.)),t2=2.*vb/gg,u=tt-tl;go=tl;if(u<t2){y=vb*u-.5*gg*u*u;go+=u*.55;}else{float vc=vb*.3,t3=2.*vc/gg,w=u-t2;go+=t2*.55;y=w<t3?vc*w-.5*gg*w*w:0.;float k=w;go+=(1.-exp(-4.*k))/4.*.4;spin=aD.w*(tl+t2*.6+(1.-exp(-4.*k))/4.*.5);}}
+float w_=aD.z;if(w_>2.5){vec3 k=w_<3.5?vec3(.34,.36,2.3):w_<4.5?vec3(.70,.36,1.7):w_<5.5?vec3(1.25,.85,1.05):w_<6.5?vec3(1.5,.14,1.15):vec3(1.3,.28,.95);p*=k;n=normalize(n/k);if(w_>5.5&&w_<6.5){float e=(1.-exp(-3.*age))/3.;y=max(0.,h+(vn+1.3)*e-1.3*age);go=e;spin=aD.w*.3*min(age,e+.5);}}
+vec3 ax=normalize(vec3(sin(aD.x*40.),cos(aD.x*57.),sin(aD.x*91.+1.)));float c=cos(spin),s=sin(spin);p=p*c+cross(ax,p)*s+ax*dot(ax,p)*(1.-c);n=n*c+cross(ax,n)*s+ax*dot(ax,n)*(1.-c);
+float sh=smoothstep(aV.w,aV.w-.25,age);p=p*aS.w*sh+aP.xyz-up*h+along*go+up*(y+aS.w*.5);vD=aD.z;`, decl:'uniform vec3 uCol[7];flat in float vD;', frag:'float g=.7+.6*n3(vO*2.7);alb=mix(vec3(.30,.27,.24),vec3(.10,.095,.09),min(vD,1.))*g;ro=.85;if(vD>1.5){if(vD<2.5){alb=vec3(.52,.42,.30);tr=vec3(.95,.66,.34);ro=.4;emi=.30;}else if(vD<3.5){alb=vec3(.46,.33,.21)*g;ro=.7;}else if(vD<4.5)alb=vec3(.15,.11,.08)*g;else if(vD<5.5){alb=vec3(.060,.075,.026)*g;tr=vec3(.012,.016,.004);}else if(vD<6.5){alb=vec3(.82,.58,.64);tr=vec3(.62,.30,.38);ro=.5;}else alb=vec3(.12,.12,.125)*g;}'}))
+  stone.frustumCulled = false; stone.userData.casc = 1; group.add(stone)
+  // ---- wisps of mist that stand beside and across the way: they rush past
+  const W = [], rw = rnd(11), add = (a,b,n,f) => { for (let i = 0;i < n;i++) { const s = K.mix(a, b, (i+rw())/n), q = f(rw); const o = K.at(s, q.t, 0); W.push([o.x, o.y+q.u, o.z, q.r, rw(), q.a, rw()*6.283, 8+Math.floor(rw()*8)]) } }
+  const Z = K.zone, side = (h,a,b) => { const x = K.mix(a, b, h()); return h() < .5 ? -x : x }
+  add(Z('ridgeA').a+6, Z('kick1').a, 0, h => ({t:side(h, 5, 17), u:K.mix(-9, -1.5, h()), r:K.mix(3.5, 8, h()), a:K.mix(.10, .24, h())}))
+  add(Z('ridgeA').a, Z('kick1').a, 0, h => ({t:side(h, 1, 4), u:K.mix(-.5, 1.6, h()), r:K.mix(2, 4, h()), a:K.mix(.04, .08, h())}))
+  for (const [z,n] of [['jump1',4],['jump3',0],['jump4',2]]) { add(Z(z).a+4, Z(z).b-(z === 'jump2' ? 34 : z === 'jump1' ? 24 : 6), n, h => ({t:z === 'jump2' ? -K.mix(3, 24, h()) : side(h, 2.5, 20), u:K.mix(-16, -3, h()), r:K.mix(4, 10, h()), a:K.mix(.07, .17, h())})); add(Z(z).a+8, Z(z).b-(z === 'jump2' ? 34 : 14), 0, h => ({t:side(h, 0, 5), u:K.mix(-2, 3, h()), r:K.mix(2.5, 5, h()), a:K.mix(.03, .08, h())})) }
+  add(Z('sky1').a, Z('sky4').b, 0, h => ({t:side(h, 14, 30), u:K.mix(-16, -5, h()), r:K.mix(4, 10, h()), a:K.mix(.08, .2, h())}))
+  // a bank of glowing mist in front of the temple and its cliff: it swells while they come out of the veil (uVeil, rock.js) and sinks away, P2
+  { const n0 = W.length; add(364, 424, 44, h => ({t:K.mix(-13, 17, h()), u:K.mix(-18, 5, h()), r:K.mix(9, 16, h()), a:K.mix(.45, .8, h())})); add(372, 424, 22, h => ({t:K.mix(10, 30, h()), u:K.mix(28, 47, h()), r:K.mix(9, 15, h()), a:K.mix(.35, .6, h())})); add(376, 470, 60, h => ({t:K.mix(13, 32, h()), u:K.mix(-12, 34, h()), r:K.mix(11, 19, h()), a:K.mix(.45, .8, h())})); for (let i = n0;i < W.length;i++) W[i][7] += 100 }
+  // the feet of the towers in the clouds (pillars.json): soft heads of mist climb their walls, so that no foot is cut by the sea of clouds
+  { const PL = (await fetch('./assets/rock/pillars.json').then(r => r.json()).catch(() => ({pillars:[]}))).pillars, R0 = [10, 13, 7.5, 18]; for (const [v,x,z,top,k] of PL) if (x < -50) for (let i = 0;i < 11;i++) { const a = i/11*6.283+rw()*.6, d = R0[v]*k*K.mix(1.0, 1.9, rw()); W.push([x+Math.cos(a)*d, K.CLOUD_Y+K.mix(8, 26, rw()), z+Math.sin(a)*d, K.mix(15, 25, rw()), rw(), K.mix(.5, .85, rw()), rw()*6.283, 208+Math.floor(rw()*8)]) } }
+  const uBank = val(0), uFeet = val(1), gw = quad(), w1 = new Float32Array(W.length*4), w2 = new Float32Array(W.length*4); W.forEach((q,i) => { w1.set(q.slice(0, 4), i*4); w2.set(q.slice(4), i*4) }); gw.setAttribute('aP', new T.InstancedBufferAttribute(w1, 4)); gw.setAttribute('aD', new T.InstancedBufferAttribute(w2, 4)); gw.instanceCount = W.length
+  const wisp = new T.Mesh(gw, fxmat({name:'wisps', uni:{...uni, uBank, uFeet}, vdecl:'uniform float uBank,uVeil,uFeet;in vec4 aP,aD;flat out vec4 vA,vB;flat out vec3 vR,vT,vM;', vert:`
+float ft=step(199.,aD.w),bk=step(99.,aD.w)-ft;if(bk*(1.-uBank)+ft*(1.-uFeet)>.99){gl_Position=vec4(2.,2.,2.,1.);return;}float sd=aD.x*50.;vec3 c=aP.xyz-vec3(0.,bk*((1.-uVeil)*6.+(1.-uBank)*20.),0.)+vec3(sin(uT*.21+sd),.35*sin(uT*.17+sd*1.3),cos(uT*.19+sd*2.))*1.1;float r=aP.w;float dc=distance(c,uCam);if(dc>mix(150.,1100.,ft)||dc<.2){gl_Position=vec4(2.,2.,2.,1.);return;}
+vec3 V=normalize(c-uCam),X=normalize(cross(V,vec3(0.,1.,0.))),Y=cross(X,V);float a=(aD.z-3.14159)*.18+.12*sin(uT*.13+sd);vec3 rt=X*cos(a)+Y*sin(a),up=Y*cos(a)-X*sin(a);if(aD.x>.5)rt=-rt;
+p=c+(rt*position.x*1.45+up*position.y)*r;n=-V;vA=vec4(aD.w-100.*bk-200.*ft,aD.x,aD.y,smoothstep(mix(150.,1100.,ft),mix(95.,700.,ft),dc)*mix(mix(1.,uBank,bk),uFeet,ft));vB=vec4(r,dc,bk,ft);if(bk>.5){float b_=sat((c.y+20.)/46.)*.55+.5*fract(aD.x*7.31);vB.z=1.+b_;}vR=rt;vT=up;vM=c;`, decl:LIT6+'flat in vec4 vA,vB;flat in vec3 vR,vT,vM;', frag:`
+vec3 V=normalize(vP-uCam),l=vec3(dot(uSun,vR),dot(uSun,vT),-dot(uSun,V)),L;float dist=distance(vP,uCam);vec4 q=puff(vU,vA.x,0.,l,vP,vR,vT,shad1(vP+V*(ign(gl_FragCoord.xy+vA.y*37.)-.5)*vB.x*1.3),1.3,.6,L);L*=mix(vec3(1.),vec3(${REAL ? '.97,.98,.97' : '1.02,.90,.80'}),vA.w);float bk=step(.5,vB.z);L*=mix(vec3(1.),vec3(.44,.45,.50),vB.w);if(bk>.5)L*=mix(vec3(.40,.41,.47),vec3(.95,.93,.92),sat(vB.z-1.));   // the bank has light heads and a cool shaded body like the clouds behind it
+float g=textureLod(tN3,vec3(vU*vec2(.5,.35)+vA.y*5.+uT*.006,vA.y+uT*.01),0.).g;float al=q.x*mix(smoothstep(.0,.9,q.x*.55+g*.5),smoothstep(.0,.55,q.x*.8+g*.35),max(bk,vB.w))*vA.z*vA.w*mix(.9,1.1,bk)*smoothstep(-.3*vB.x,.7*vB.x,zd-dist)*smoothstep(.6,vB.x*1.1+1.,dist);col=vec4(L*1.05,1.)*sat(al);`}))
+  wisp.material.depthTest = false; wisp.frustumCulled = false; wisp.renderOrder = 4; fx.add(wisp)
+  // ---- births
+  const HZ = 240, MIN = 1.2, DEEP = .24; let last = null, tick = 0, hit = {t:-9, v:0, bad:0, p:0}, low = [false, false]   // MIN: from this slide on (m/s) the tyre throws dust. DEEP: the suspension is at its end. hit: the last landing, for a moment after it the tyres still press dust out to both sides. low: front, rear at the bottom now
+  const burst = (k,x,y,z,vx,vy,vz,t,h,o={}) => { const q = KIND[k]; R.put([x,y,z,t], [vx,vy,vz,q.life*(o.life || 1)*(.7+.6*h())], [(o.r || .10)*(.7+.6*h()), q.grow*(o.grow || 1)*(.7+.6*h()), q.drag*(o.drag || 1)*(.8+.4*h()), q.rise*(.3+1.4*h())], [h(), Math.min(.9, q.a*(k === 'sky' ? .40 : .62)*(o.a ?? 1)*(.6+.8*h())), kid[k]+(o.low ? 16 : 0), h()*6.283]) }
+  const grit = (x,y,z,vx,vy,vz,t,h,n,r,lift=.03,what,life=1) => S.put([x,y,z,t], [vx,vy,vz,(1.1+.9*h())*life], [...n, (what === 6 ? .012 : r)*(.5+1.2*h()*h())], [h(), lift, what ?? h(), (h()-.5)*70])
+  // what flies up besides dust: splinters on the flying road, chips of old tiles on the roofs, bark and moss on the tree, now and then a petal where petals lie
+  const piece = (k,h,s) => { const q = h(), p = h()*1.6-.95; return k === 'wood' ? q < .42 ? 4 : q < .70 ? 5 : q < .78 ? 6 : p : k === 'sky' ? q < .42 ? 3 : p : k === 'roof' ? q < .55 ? 7 : p : s > 24 && s < 283 && q < .12 ? 6 : p }
+  const FULL = {stone:1, roof:1.1, sky:1.5, wood:1.1}   // so that the fan covers the same on every ground
+  const basis = r => { const [x,y,z,w] = r.q; return {R:[1-2*(y*y+z*z), 2*(x*y+z*w), 2*(x*z-y*w)], U:[2*(x*y-z*w), 1-2*(x*x+z*z), 2*(y*z+x*w)], B:[2*(x*z+y*w), 2*(y*z-x*w), 1-2*(x*x+y*y)]} }   // right, up, back
+  const kindAt = s => { const k = K.zoneAt(s).kind; return k === 'gap' ? null : k }
+  function ring2(k,x,y,z,b,v,t,h,n,o={}) { const {R:r,U:u,B:q} = b, e = Math.min(2.2, v/7); for (let i = 0;i < n;i++) { const a = h()*6.283, c = Math.cos(a), s = Math.sin(a), sp = (1.6+4.2*h())*e*(o.sp || 1), up = .25+.9*h()*e; burst(k, x+(r[0]*c+q[0]*s)*.12, y+(r[1]*c+q[1]*s)*.12+.05, z+(r[2]*c+q[2]*s)*.12, (r[0]*c+q[0]*s)*sp+u[0]*up+(o.v?.[0] || 0), (r[1]*c+q[1]*s)*sp+u[1]*up+(o.v?.[1] || 0), (r[2]*c+q[2]*s)*sp+u[2]*up+(o.v?.[2] || 0), t, h, {r:.16*(1+.4*e), grow:1.15*(.7+.5*e), a:(o.a || 1)*(.7+.35*e), life:1.15, drag:.62, ...o}) } }
+  // ---- the road under the rear wheel: W = the way he goes, O = the side to which the tyre slides, N = up from the road
+  const ground = r => { const o = K.at(Math.min(K.LEN-1, r.s)), n = o.n, V = [r.vx || 0, r.vy || 0, r.vz || 0], d = V[0]*n[0]+V[1]*n[1]+V[2]*n[2], W = V.map((q,i) => q-n[i]*d), l = Math.hypot(...W), w = l > .5 ? W.map(q => q/l) : o.f, g = (r.drift || 0) > 0 ? -1 : 1; return {W:w, N:n, O:[(w[1]*n[2]-w[2]*n[1])*g, (w[2]*n[0]-w[0]*n[2])*g, (w[0]*n[1]-w[1]*n[0])*g]} }
+  const sum = (A,a,B,b,C,c) => [0, 1, 2].map(i => A[i]*a+B[i]*b+C[i]*c)
+  // THE REAR STEPS OUT, sd = m/s sideways. The tyre pushes the ground before it: a low fan from its contact point, outwards and back, wider and higher the faster it slides. ago = seconds the piece is under way already (the first ones, so that one sees them in the same picture)
+  function skid(k,X,te,h,sd,v,s,{W,N,O},ago=0) {
+    const g = K.sm(MIN-.6, 5.5, sd), q = Math.min(9, sd), P = X.map((x,i) => x-W[i]*v*ago)   // P: where the tyre was then
+    if (ago || h() < .30+.36*g) { const u = h(), V = sum(W, v*(.66+.24*u), O, (.8+.95*q)*(.08+1.0*u)*(.75+.5*h()), N, .12+(.25+1.25*g)*h()*h()); burst(k, ...P, ...V, te-ago, h, {low:1, a:FULL[k]*(1.15+.65*g)*(ago ? 1.4 : 1), r:.09+.05*g, grow:.85+.85*g, life:k === 'sky' ? .46 : .54, drag:.26, rise:.5}) }
+    if (ago || h() < .28+.67*g) { const u = h(), c = h(), V = sum(W, v*(.50+.38*u), O, (.9+1.05*q)*(.10+.95*u)*(.7+.6*h()), N, .7+(1.3+2.9*g)*h()*h()); grit(...P, ...V, te-ago, h, N, .0135+(c > .86 ? .010 : 0), .03, piece(k, h, s), .48) }
+  }
+  // the brake holds the rear wheel: it rubs the road, a narrow line of dust stays behind him
+  const rub = (k,X,te,h,a,v,s,{W,N,O}) => { if (h() < a*Math.min(1, v/12)) burst(k, ...sum(X, 1, N, .07, O, 0), ...sum(W, v*(.50+.06*h()), O, (h()-.5)*.35, N, .05+.16*h()), te, h, {low:1, a:FULL[k]*3, r:.10, grow:.55, life:.66, drag:.6}); if (h() < .16*a) grit(...X, ...sum(W, v*(.55+.5*h()), O, (h()-.5)*2.2, N, .3+1.1*h()), te, h, N, .0085, .03, piece(k, h, s), .6) }
+  // gas: the wheel turns faster than the ground goes by, m/s. Short and straight back
+  const roost = (k,X,te,h,sl,v,s,{W,N,O}) => { const g = K.sm(2, 8, sl); if (h() < .55*g) { const w = h(), lat = h()-.5; burst(k, ...X, ...sum(W, v*(.50+.20*h())-(1+.45*sl)*w, O, lat*(1.2+2.4*g), N, .3+(.5+.16*sl)*h()), te, h, {low:1, a:FULL[k]*(.65+.45*g), r:.085, grow:.9+.3*g, life:.50, drag:.5}) } if (h() < .55*g) grit(...X, ...sum(W, v*.45-(1.5+Math.min(9, sl*.8)*h()), O, (h()-.5)*3, N, .8+(1.6+.28*sl)*h()*h()), te, h, N, .0095, .03, piece(k, h, s), .6) }
+  // a breath of dust at one wheel: the suspension is at its end
+  const breath = (k,X,t,h,v,s,{W,N,O}) => { for (let i = 0;i < 8;i++) { const a = (i%2 ? 1 : -1)*(.5+1.6*h()); burst(k, ...X, ...sum(W, v*(.70+.16*h()), O, a, N, .10+.35*h()), t, h, {low:1, a:FULL[k]*.62, r:.09, grow:.8, life:.42, drag:.34}) } for (let i = 0;i < 3;i++) grit(...X, ...sum(W, v*(.5+.3*h()), O, (h()-.5)*4, N, .5+1.2*h()), t, h, N, .0085, .03, piece(k, h, s), .6) }
+  // A LANDING SAYS HOW IT WAS. q near 1: both tyres at the same moment, one low round ring around the whole bike, the same on all sides, little grit.
+  // Bad: two heaps, lopsided and full of gaps. The wheel that comes first (p < 0 the front one) throws the large one and most of the grit, the other one follows a moment later with a small one
+  function landed(k,X,b,G0,t,h,V,v,q,p,s) {
+    const {N} = G0, {R:r,B} = b, a0 = FULL[k]*2.5, pw = .75+.25*Math.min(1.6, v/7)
+    const ring = (n,c,rx,rb,sp,dt,even,a,side=0) => { for (let i = 0;i < n;i++) { const w = even ? (i+h())/n*6.283 : side+(h()+h()-1)*1.5, lump = even ? 1 : .6+1.2*h(), C = Math.cos(w), S_ = Math.sin(w), ld = .80+.16*h(), up = (even ? .10+.50*h()*h() : .3+2.6*h()*h())*pw, u = sp*(even ? .86+.28*h() : .35+.95*h())*pw
+      burst(k, ...[0, 1, 2].map(j => X[j]+V[j]*dt+B[j]*(c+rb*S_)+r[j]*rx*C+N[j]*.05), ...[0, 1, 2].map(j => (r[j]*C+B[j]*S_)*u+N[j]*up+V[j]*ld), t+dt, h, {low:1, r:.14*lump+.02, grow:1.1*lump, life:even ? .60 : .80, drag:even ? .90 : .62, a:a0*a*(even ? 1 : .8+.5*h())}) } }
+    const stones = (n,c,dt,w0) => { for (let i = 0;i < n;i++) { const a = h()*6.283, w = (1.2+3.6*h())*w0*pw; grit(...[0, 1, 2].map(j => X[j]+V[j]*dt+B[j]*c), ...[0, 1, 2].map(j => V[j]*(.35+.35*h())+(r[j]*Math.cos(a)+B[j]*Math.sin(a))*w+N[j]*(.6+2.4*w0*h()*h())), t+dt, h, N, .0095, .03, piece(k, h, s)) } }
+    if (q > .55) { ring(66, 0, .22, .78, 8.6, 0, true, 1); ring(14, .74, .05, .05, 4.2, 0, true, .9); ring(14, -.70, .05, .05, 4.2, 0, true, .9); stones(6, .74, 0, .7); stones(6, -.70, 0, .7); return }
+    const f = p < 0 ? -.70 : .74, o = p < 0 ? .74 : -.70, dt = K.clamp(Math.abs(p)*1.49/Math.max(2.5, v), .05, .15), m = K.sm(.55, .15, q), L = h() < .5 ? 1 : 0; ring(44+Math.round(16*m), f, .08, .10, 9.4, 0, false, 1.35, L ? 2.75 : .39); stones(26+Math.round(16*m), f, 0, 1.25); ring(16, o, .06, .08, 4.2, dt, false, .7, L ? .39 : 2.75); stones(7, o, dt, .8)
+  }
+  // the start: a rooster tail to the back left, 1.5 to 2 m long. Dense dust that holds the sun, its upper edge an arc, and single dark pieces of grit that fly ahead of it. v = speed of the bike: the air behind the wheel drags some of it along
+  function fan(te,h,st,x,y,z,{R:r,U:u,B:q},v=0) { if (st > .01) for (let i = 0;i < 9;i++) { const a = .78+.66*h(), c = Math.cos(a), s = Math.sin(a), d = [0,1,2].map(k => q[k]*c-r[k]*s), o = .05+.10*h()
+    if (h() < .46*st) { const w = .7+5.2*h(), up = (.45+3.1*h()**1.4)*(.30+.14*w), L = v*(.52+.36*h()); burst('glow', x+d[0]*o, y+.02, z+d[2]*o, d[0]*w-q[0]*L, d[1]*w+up, d[2]*w-q[2]*L, te, h, {a:(2.35-.24*w)*(1-.55*K.sm(7, 12, v))*(1-.68*K.sm(1.1, 3.0, up)), r:.031+.02*K.sm(1, 3, up), grow:.37+.20*K.sm(1, 3, up), life:.60, drag:.74}) }
+    if (h() < .30*st) { const b = .70+.80*h(), C = Math.cos(b), S_ = Math.sin(b), e = [0,1,2].map(k => q[k]*C-r[k]*S_), w = 1.6+5.4*h(), up = .9+3.4*h()**1.4, k = h(), L = v*(.45+.4*h()); S.put([x+e[0]*.06, y, z+e[2]*.06, te], [e[0]*w-q[0]*L, e[1]*w+up, e[2]*w-q[2]*L, .7+.7*h()], [...u, .0062+.0105*h()*h()+(k > .88 ? .016*h() : 0)], [h(), .03, k > .16 ? .55+.45*h() : 2, (h()-.5)*70]) } } }
+  return {group, fx, R, S, wisps:W.length, burst, grit, update(t,dt,r) {
+    uBank.value = 0; uFeet.value = 0   // the heads of mist at the towers are off: the sea of clouds closes their feet by itself (sky, 1 Jan)
+    const b = basis(r), now = {t, x:r.x, y:r.y, z:r.z, v:r.v, slip:r.slip, slide:r.air ? 0 : r.slide || 0, lock:r.air ? 0 : r.lock || 0, air:r.air, s:r.s, b, k:r.air ? null : kindAt(r.s)}
+    if (!last || t < last.t || Math.hypot(now.x-last.x, now.y-last.y, now.z-last.z) > 8) { if (now.s < 11.2 && (ctx.film || ctx.Q?.get?.('man')) && t < 1) { const B = b.B, x = now.x+B[0]*.74, y = now.y+B[1]*.74+.03, z = now.z+B[2]*.74; for (let k = -110;k < 0;k++) { const g = -k/HZ*now.v; fan(t+k/HZ, rnd(k*7919+13), K.sm(-110, -80, k), x+B[0]*g, y+B[1]*g, z+B[2]*g, b, now.v) } } last = now; tick = Math.ceil(t*HZ); hit = {t:-9, v:0, bad:0, p:0}; low[0] = r.susF > DEEP; low[1] = r.susR > DEEP; return }
+    const go = now.s > 21, G0 = now.k ? ground(r) : null, tyre = (q,c=.74) => [q.x+b.B[0]*c+b.U[0]*.03, q.y+b.B[1]*c+b.U[1]*.03, q.z+b.B[2]*c+b.U[2]*.03]   // no dust before 21 m, there the fan of the start is alone
+    if (G0 && go && now.slide > MIN && last.slide <= MIN && !(r.landT < .2)) { const h = rnd(tick*7919+71); for (let i = 0;i < 9;i++) skid(now.k, tyre(now), t, h, Math.max(3.6, now.slide), r.v, now.s, G0, .012+.005*i) }   // it starts in the same picture as the slide (a landing has its own dust)
+    for (;tick/HZ <= t;tick++) {
+      const te = tick/HZ, f = now.t > last.t ? Math.max(0, Math.min(1, (te-last.t)/(now.t-last.t))) : 1; if (te < last.t-1e-6 || !now.k) continue
+      const h = rnd(tick*7919+13), m = (a,c) => a+(c-a)*f, back = .74, B = b.B, U = b.U, RR = b.R, x = m(last.x, now.x)+B[0]*back+U[0]*.03, y = m(last.y, now.y)+B[1]*back+U[1]*.03, z = m(last.z, now.z)+B[2]*back+U[2]*.03, v = m(last.v, now.v), sl = Math.max(0, m(last.slip, now.slip)), sd = m(last.slide, now.slide), lk = m(last.lock, now.lock), k = now.k, F = [-B[0],-B[1],-B[2]], X = [x, y, z]
+      // while the tyre holds it throws back only a little: what one sees then is the difference to a slide
+      const amt = K.sm(21, 33, now.s)*Math.min(1, v/24)*(k === 'stone' ? .30 : k === 'roof' ? .26 : k === 'wood' ? .12 : .04), lat = h()-.5
+      if (h() < amt*.75) { const w = .35+.65*h(), lead = v*(.25+.3*h()), thr = .9+.55*Math.min(3, sl); burst(k, x+RR[0]*lat*.12, y+RR[1]*lat*.12, z+RR[2]*lat*.12, B[0]*thr*w+F[0]*lead+RR[0]*lat*1.7+U[0]*(.2+.55*h()), B[1]*thr*w+F[1]*lead+RR[1]*lat*1.7+U[1]*(.2+.55*h()), B[2]*thr*w+F[2]*lead+RR[2]*lat*1.7+U[2]*(.2+.55*h()), te, h, {a:.56, r:.09, grow:.75}) }
+      if (go) { if (sd > MIN) skid(k, X, te, h, sd, v, now.s, G0); if (lk > .15) rub(k, X, te, h, lk, v, now.s, G0); if (sl > 2) roost(k, X, te, h, sl, v, now.s, G0) }
+      // the start: the wheel spins on the dusty stone and throws a low flat fan of grit and dust back and to the left, beside the wheel, into the strips of sun (never between camera and bike)
+      if (now.s < 19) fan(te, h, K.sm(.6, 7, sl)*(1-K.sm(14.2, 18.6, now.s)), x, y, z, b, v)
+      // after a good landing both tyres press dust out evenly to both sides, a short moment. After a bad one it goes on longer, from side to side as the bike wobbles, and mostly from the wheel that came first
+      const since = te-hit.t, lg = hit.bad ? .60 : .34; if (since >= 0 && since < lg) { const e = 1-since/lg, sd = h() < (hit.bad ? .5+.42*Math.sin(since*23+.6) : .5) ? -1 : 1, wh = h() < (hit.bad ? hit.p < 0 ? .72 : .22 : .5) ? -1.44 : 0, sp = (1.3+5.4*h())*(.4+.6*e)*hit.v/9, ld = v*(.66+.27*h()), up = (hit.bad ? .3+1.7*h() : .2+.9*h())*e
+        if (h() < .25+.5*e) burst(k, x+B[0]*wh+RR[0]*sd*.1, y+B[1]*wh+U[1]*.03, z+B[2]*wh+RR[2]*sd*.1, F[0]*ld+RR[0]*sd*sp+U[0]*up, F[1]*ld+RR[1]*sd*sp+U[1]*up, F[2]*ld+RR[2]*sd*sp+U[2]*up, te, h, {low:1, a:FULL[k]*(.5+.6*e), r:.12, grow:1.0+.4*e, life:.62, drag:.46}) }
+      if (sl > 3 && v < 9 && now.s > 24 && h() < .38*Math.min(1, (sl-3)/6)) burst('smoke', x, y+.02, z, B[0]*sl*.17+RR[0]*lat*1.2, .3+.6*h(), B[2]*sl*.17+RR[2]*lat*1.2, te, h, {r:.08, a:.20})
+      if (h() < (.10*Math.min(1, v/20)+(go ? 0 : .55*Math.min(1, sl/9)))*(k === 'stone' ? 1 : .35)) { const w = 2+Math.min(9, sl*.7+v*.10)*h(), u = .8+3.4*h()*h()+sl*.10*h(); grit(x, y, z, B[0]*w+F[0]*v*.25+RR[0]*lat*3+U[0]*u, B[1]*w+F[1]*v*.25+RR[1]*lat*3+U[1]*u, B[2]*w+F[2]*v*.25+RR[2]*lat*3+U[2]*u, te, h, G0.N, .0065) }
+    }
+    ;[r.susF, r.susR].forEach((x,i) => { const on = low[i] ? x > DEEP-.05 : x > DEEP; if (on && !low[i] && G0 && go && t-hit.t > .45) breath(now.k, tyre(now, i ? .74 : -.70), t, rnd(tick*7919+37+i), r.v, now.s, G0); low[i] = on && !r.air })
+    r.ev.forEach((e,i) => { const h = rnd((e.type.charCodeAt(0)*131+e.type.length*17+i*911+Math.round((e.x || 0)*10)*31+Math.round((e.z || 0)*10)*7)|0), k = kindAt(Math.min(K.LEN-1, r.s)) || 'stone', ex = e.x ?? r.x, ey = e.y ?? r.y, ez = e.z ?? r.z, V = [r.vx || 0, r.vy || 0, r.vz || 0], lead = V.map(q => q*(.5+.2*h()))
+      if (e.type === 'land') { const v = Math.max(3, Math.min(15, Math.abs(e.v || 8))), q = e.q ?? 1, p = e.p ?? 0; hit = {t, v:Math.max(6, v), bad:q > .55 ? 0 : 1, p}; landed(k, [ex, ey, ez], b, G0 || ground(r), t, h, V, v, q, p, r.s) }
+      else if (e.type === 'takeoff') { const kk = kindAt(Math.max(0, r.s-1.5)) || 'stone';
+        if (kk === 'roof') for (let q = 0;q < 30;q++) { const a = (h() < .6 ? -1 : 1)*(.04+1.1*h()*h()), f = .74+.20*Math.sqrt(h()), w = 2.2*h(), g = .6*h(); burst('smoke', ex+b.R[0]*a+b.B[0]*(.5+.9*g), ey+b.R[1]*a+b.B[1]*(.5+.9*g)-.1, ez+b.R[2]*a+b.B[2]*(.5+.9*g), V[0]*f+b.R[0]*a*.9, V[1]*.9+w*.40-1.1, V[2]*f+b.R[2]*a*.9, t+h()*.10, h, {r:.18, grow:1.6, life:.32, drag:.19, a:2.2}) }   // the ridge breaks: a short pale plume stays behind and below his rear wheel
+        ring2(kk, ex+b.B[0]*.9, ey+b.B[1]*.9, ez+b.B[2]*.9, b, 5, t, h, 8, {v:lead, sp:.8, a:.6}); for (let q = 0;q < 18;q++) { const w = 1+4*h(); grit(ex+b.B[0]*.7, ey+b.B[1]*.7, ez+b.B[2]*.7, V[0]*.35+b.B[0]*w+(h()-.5)*2, V[1]*.35+1+2.5*h(), V[2]*.35+b.B[2]*w+(h()-.5)*2, t, h, b.U, .010, 9) } }
+      else if (e.type === 'start') ;                                                                                       // clean air at the start: nothing between the camera and the bike
+      else if (e.type === 'tile' || e.type === 'piece') { const v = Math.min(10, Math.abs(e.v || 5)); ring2(e.type === 'tile' ? 'roof' : 'sky', ex, ey, ez, b, v*.8, t, h, e.type === 'tile' ? 4 : 6, {a:.6, r:e.type === 'tile' ? .10 : .16, grow:e.type === 'tile' ? .8 : 1.0}); for (let q = 0;q < 8;q++) grit(ex, ey, ez, (h()-.5)*6, 1+3*h(), (h()-.5)*6, t, h, [0,1,0], .012, 20) } })
+    last = now
+  }}
+}
