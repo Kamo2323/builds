@@ -8,6 +8,20 @@ I'm Maximilian Haskell — [snooptyx.dev](https://snooptyx.dev/builds) · [@Snoo
 
 <table>
 <tr>
+<td width="340"><a href="builds/fox-at-first-light-head-to-head"><img src="builds/fox-at-first-light-head-to-head/still.jpg" width="320" alt="Fox at First Light, head to head"></a></td>
+<td>
+
+**[Fox at First Light, head to head](builds/fox-at-first-light-head-to-head)**
+
+A red fox hunts in deep snow at dawn, once by Grok 5 and once by GPT-6.3 Astra, with the same cuts.
+
+Grok 5 vs GPT-6.3 Astra, 2 January 2027
+
+[Code](builds/fox-at-first-light-head-to-head/code) · [Prompt](builds/fox-at-first-light-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#fox-at-first-light-head-to-head)
+
+</td>
+</tr>
+<tr>
 <td width="340"><a href="builds/blossom-moto"><img src="builds/blossom-moto/still.jpg" width="320" alt="Blossom Moto"></a></td>
 <td>
 
