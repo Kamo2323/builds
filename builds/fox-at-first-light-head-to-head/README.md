@@ -2,16 +2,16 @@
 
 [![Star this repo](https://img.shields.io/badge/Star%20this%20repo-%E2%98%85-e3b341?style=for-the-badge&logo=github&labelColor=161b22)](https://github.com/Kamo2323/builds)
 
-[![A still from Fox at First Light, head to head](still.jpg)](https://snooptyx.dev/builds#fox-at-first-light-head-to-head)
+[![A still from Fox at First Light, head to head](still.jpg)](https://x.com/SnooptyX/status/2139415375184007207)
 
 A red fox hunts in deep snow at dawn, once by Grok 5 and once by GPT-6.3 Astra, with the same cuts.
 
 | | |
 | --- | --- |
 | Model | Grok 5 vs GPT-6.3 Astra |
-| Published | 2 January 2027 |
+| Posted | 2 January 2027 |
 | Made with | WebGPU, JavaScript, Node.js and FFmpeg, with no 3D library |
-| Watch | [snooptyx.dev](https://snooptyx.dev/builds#fox-at-first-light-head-to-head) |
+| Watch | [Post on X](https://x.com/SnooptyX/status/2139415375184007207) · [snooptyx.dev](https://snooptyx.dev/builds#fox-at-first-light-head-to-head) |
 | Star | [★ Star Kamo2323/builds](https://github.com/Kamo2323/builds) |
 
 The prompt is in [prompt.md](prompt.md).

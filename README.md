@@ -17,7 +17,7 @@ A red fox hunts in deep snow at dawn, once by Grok 5 and once by GPT-6.3 Astra, 
 
 Grok 5 vs GPT-6.3 Astra, 2 January 2027
 
-[Code](builds/fox-at-first-light-head-to-head/code) · [Prompt](builds/fox-at-first-light-head-to-head/prompt.md) · [Watch](https://snooptyx.dev/builds#fox-at-first-light-head-to-head)
+[Code](builds/fox-at-first-light-head-to-head/code) · [Prompt](builds/fox-at-first-light-head-to-head/prompt.md) · [Post on X](https://x.com/SnooptyX/status/2139415375184007207)
 
 </td>
 </tr>
