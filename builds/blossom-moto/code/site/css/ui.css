@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;background:#1a1522;overflow:hidden;overscroll-beh
 #rope{position:absolute;left:50%;bottom:calc(var(--my) - .75em);width:10em;margin-left:-5em;height:max(1px,.06em);background:#fff;border-radius:1em;box-shadow:0 0 .5em rgba(28,10,22,.7);opacity:0;transition:opacity .4s var(--soft)}#rope.on{opacity:.95}
 
 /* ---- pause */
-#menu{position:absolute;left:var(--mx);bottom:calc(var(--my) + 4.4em);display:grid;justify-items:start;font-size:1.34em;visibility:hidden;opacity:0;transition:opacity .3s var(--soft),visibility 0s .3s}
+#menu{position:absolute;left:var(--mx);bottom:calc(var(--my) + 6.4em);display:grid;justify-items:start;font-size:1.34em;visibility:hidden;opacity:0;transition:opacity .3s var(--soft),visibility 0s .3s}
 #menu.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .5s var(--out)}
 #menu button{all:unset;position:relative;cursor:pointer;padding:.27em 1.2em .27em 0;display:flex;align-items:baseline;gap:.8em;color:rgba(255,255,255,.7);transition:color .25s,transform .45s var(--out);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 #menu button:before{content:'';position:absolute;left:0;top:50%;width:.42em;height:.42em;margin-top:-.19em;border-radius:85% 0 85% 12%;background:#f6b3c6;opacity:0;transform:rotate(-60deg) scale(.4);transition:opacity .25s,transform .5s var(--out)}
@@ -65,7 +65,12 @@ html,body{margin:0;height:100%;background:#1a1522;overflow:hidden;overscroll-beh
 #keys.on{opacity:1;transform:none;transition:opacity .6s var(--out) .08s,transform .8s var(--out) .08s}
 #keys>span{text-align:right;white-space:nowrap}#keys b{padding:0 .12em}
 
-.bare #menu,.bare #keys,.bare #foot,.bare #dim{opacity:0!important}
+/* the way back to all builds: the only filled thing on the screen. While it loads, before the ride, in the pause, on the last picture and on the notes */
+#ui #all{all:unset;box-sizing:border-box;position:absolute;left:var(--mx);bottom:calc(var(--my) + 3.5em);padding:.52em 1.25em .6em;border-radius:3em;background:#f6b3c6;color:#331023;font-size:1.34em;line-height:1.15;white-space:nowrap;text-shadow:none;cursor:pointer;box-shadow:0 .15em 1.3em rgba(28,10,22,.5);visibility:hidden;opacity:0;transition:opacity .3s var(--soft),visibility 0s .3s,background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.waits #ui #all,.paused #ui #all,.ended #ui #all,#ui #foot.note~#all{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .5s var(--out),background .25s,box-shadow .25s}
+#ui #all:hover,#ui #all.on,#ui #all:focus-visible{background:#fff;box-shadow:0 0 0 .16em rgba(246,179,198,.75),0 .15em 1.3em rgba(28,10,22,.5)}
+#ui #foot.note~#all{bottom:auto;top:var(--my)}
+.bare #all,.bare #menu,.bare #keys,.bare #foot,.bare #dim{opacity:0!important}
 
 #hold{all:unset;position:absolute;right:calc(var(--mx) - 14px);top:calc(var(--my) - 14px);width:44px;height:44px;opacity:0;transition:opacity .4s}
 .glass #hold{opacity:.8;pointer-events:auto}.paused #hold{opacity:0;pointer-events:none}

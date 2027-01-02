@@ -12,6 +12,7 @@ const b = t => `<b>${t}</b>`, WORDS = {
   keys:a => ({ride:`Press ${b(L.KeyW)} or ${arrow('up')} to ride`, hold:`Keep ${a ? arrow('up') : b(L.KeyW)} pressed`, lean:a ? `${arrow('left')} ${arrow('right')} to steer` : `${b(L.KeyA)} and ${b(L.KeyD)} to steer`, jump:`Hold ${b('space')}`, flip:`On the last jump press ${b('shift')} to flip`, now:`${b('shift')} flip`, again:`${b(L.KeyR)} ride again`, watch:`${b(L.KeyP)} watch the ride`, take:`${a ? arrow('up') : b(L.KeyW)} take over`}),
   pad:() => ({ride:'Right trigger to ride', hold:'Keep the right trigger pressed', lean:'Left stick to steer', jump:`Hold ${b('A')}`, flip:`On the last jump press ${b('B')} to flip`, now:`${b('B')} flip`, again:`${b('A')} ride again`, watch:`${b('Y')} watch the ride`, take:'Right trigger takes over'}),
   touch:() => ({ride:'Touch to ride', hold:'Touch to ride', lean:'Touch left or right to steer', jump:'Both thumbs down', flip:'On the last jump, both thumbs to flip', now:'Both thumbs', again:'Touch to ride again', watch:'', take:'Touch to take over'})}
+const BUILDS = 'https://snooptyx.dev/builds'
 const clock = t => `${t/60|0}:${String(Math.floor(t%60)).padStart(2, '0')}<span style="font-size:.62em">.${Math.floor(t*10%10)}</span>`
 export async function build(ctx) {
   if (ctx.film || !$('#foot')) return {}
@@ -30,10 +31,11 @@ export async function build(ctx) {
     if (m === 'start') { name.set(S.again ? '' : 'Blossom Moto'); say.set(w.ride, 'call'); side.set(S.again ? '' : w.watch, 'w') }
     else if (m === 'end') { if (S.end > 1) { name.set(S.clean ? clock(S.time)+(S.best ? `<span class="best">${S.best}</span>` : '') : 'Blossom Moto'); say.set(w.again, 'call'); side.set(S.clean && S.did ? S.did : w.watch, 'w') } }
     else { name.set(''); side.set('') } }
+  me.playing = () => { const on = S.mode === 'ride' && !S.paused && !ride.auto; if (on === !!me.on) return; me.on = on; dispatchEvent(new Event(on ? 'game-on' : 'game-off')) }   // for the counter of the site, nothing in here listens
   me.start = again => { put(); S.mode = 'start'; S.again = !!again; row() }
   me.again = () => { if (S.paused) me.pause(false); if (S.fade) return; S.fade = 1e-6; say.set(''); name.set(''); side.set('') }
   me.watch = () => { if (S.mode === 'start' || S.mode === 'end') { S.next = 'watch'; me.again() } else if (S.mode === 'ride') { ride.auto = !ride.auto; S.clean = false; S.film = 0 } }
-  me.pause = on => { if (on === S.paused || S.mode === 'load') return; S.paused = on; html.classList.toggle('paused', on); html.classList.remove('bare'); hush(on); $('#dim').style.opacity = on ? 1 : 0; menu.classList.toggle('on', on); me.shots = 0; $('#keys').classList.toggle('on', on); if (on) { item = 0; list(); draw() } else { P.fresh = true; menu.blur() } row() }
+  me.pause = on => { if (on === S.paused || S.mode === 'load') return; S.paused = on; html.classList.toggle('paused', on); html.classList.remove('bare'); hush(on); $('#dim').style.opacity = on ? 1 : 0; menu.classList.toggle('on', on); me.shots = 0; $('#keys').classList.toggle('on', on); if (on) { item = 0; list(); draw() } else { P.fresh = true; all.classList.remove('on'); menu.blur() } me.playing(); row() }
   // ---- pause: a list of words. Up, down, enter; left and right change a value. The mouse works too
   const full = () => !!(document.fullscreenElement || document.webkitFullscreenElement), LV = ['auto', 'low', 'medium', 'high', 'film']; let item = 0
   const ITEMS = [['Ride on', null, () => me.pause(false)], ['Start again', null, () => me.again()], ['Watch the ride', null, () => { me.pause(false); S.next = 'watch'; me.again() }],
@@ -41,25 +43,27 @@ export async function build(ctx) {
     ['Sound', () => set.sound ? 'on' : 'off', () => { set.sound = !set.sound; store.set('sound', set.sound) }],
     ['Quality', () => { const q = me.live?.quality; return !q ? 'high' : q.auto ? `${q.name}, chosen for you` : q.name }, (d=1) => { const q = me.live?.quality; if (!q) return; const i = (LV.indexOf(q.auto ? 'auto' : q.name)+d+LV.length)%LV.length; me.live.choose(LV[i]); me.shots = 0 }],
     ['Save this picture', null, () => me.live?.save?.()],
-    ['Full screen', () => full() ? 'on' : 'off', () => { me.own = performance.now(); if (full()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (html.requestFullscreen || html.webkitRequestFullscreen)?.call(html); Promise.resolve(p).then(() => navigator.keyboard?.lock?.(['Escape'])).catch(() => {}) } }]]
-  menu.innerHTML = ITEMS.map(([t,v]) => `<button type="button" tabindex="-1">${t}${v ? ' <i></i>' : ''}</button>`).join(''); const btn = [...menu.children]
+    ['Full screen', () => full() ? 'on' : 'off', () => { me.own = performance.now(); if (full()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (html.requestFullscreen || html.webkitRequestFullscreen)?.call(html); Promise.resolve(p).then(() => navigator.keyboard?.lock?.(['Escape'])).catch(() => {}) } }],
+    ['View all builds', null, () => { location.href = BUILDS }]], FULL = ITEMS[7], ALL = ITEMS.length-1
+  const all = $('#all'); menu.innerHTML = ITEMS.slice(0, ALL).map(([t,v]) => `<button type="button" tabindex="-1">${t}${v ? ' <i></i>' : ''}</button>`).join(''); const btn = [...menu.children, all]
   const draw = () => { btn.forEach((e,i) => { e.classList.toggle('on', i === item); const v = ITEMS[i][1]; if (v) { const t = v(), q = e.querySelector('i'); if (q.textContent !== t) q.textContent = t } }); if (S.paused) btn[item].focus({preventScroll:true}) }
   const list = () => { const k = $('#keys'), u = arrow, A = L; k.innerHTML = (S.dev === 'pad' ? [['Right trigger','gas, nose up in the air'],['Left trigger','brake, nose down in the air'],['Left stick','steer, turn in the air'],[b('A'),'hold, let go at the edge'],[b('B'),'wheelie, flip in the air'],[b('Y'),'watch the ride'],['Menu button','pause']] : S.dev === 'touch' ? [] : [[b(A.KeyW)+u('up'),'gas, nose up in the air'],[b(A.KeyS)+u('down'),'brake, nose down in the air'],[b(A.KeyA)+b(A.KeyD)+u('left')+' '+u('right'),'steer, turn in the air'],[b('space'),'hold, let go at the edge'],[b('shift'),'wheelie, flip in the air'],[b(A.KeyR),'start again'],[b(A.KeyP),'watch the ride'],[b('M'),'sound'],[b('F'),'full screen'],[b('esc'),'pause'],[b('H'),'only the picture']]).map(([x,y]) => `<span>${x}</span><i style="font-style:normal">${y}</i>`).join('') }
   const act = d => { ITEMS[item][2](d); draw() }
-  btn.forEach((e,i) => { e.onpointermove = () => { if (item !== i) { item = i; draw() } }; e.onclick = v => { v.stopPropagation(); item = i; act() } })
+  btn.forEach((e,i) => { e.onpointermove = () => { if (S.paused && item !== i) { item = i; draw() } }; e.onclick = v => { v.stopPropagation(); if (i === ALL) return; item = i; act() } })   // the last one is a link and goes by itself
   document.addEventListener('fullscreenchange', () => { draw(); if (!full() && !(performance.now()-me.own < 1500) && S.mode === 'ride') me.pause(true) })
   // ---- keys. This listener hears them before ride.js does and keeps those that are not for the bike
   const keep = e => { e.stopImmediatePropagation(); e.preventDefault() }, seen = d => { if (S.dev !== d) { S.dev = d; row() } }
   addEventListener('keydown', e => {
     if (e.thumb) return; const c = e.code; if (e.metaKey || e.ctrlKey || e.altKey) { e.stopImmediatePropagation(); return }
     if (/^(Key[WASD]|Arrow|Space|Enter|Escape|Shift)/.test(c)) seen('keys'); if (!S.paused) wake(); const ar = /^Arrow/.test(c); if (!S.paused && (ar || /^Key[WASD]$/.test(c)) && ar !== S.arrows) { S.arrows = ar }
-    if (S.paused) { if (/^F\d+$|^Tab$/.test(c) && c !== 'Tab') return; keep(e); if (c === 'Escape') { if (!e.repeat) me.pause(false) } else if (c === 'ArrowDown' || c === 'KeyS' || c === 'Tab' && !e.shiftKey) { item = (item+1)%btn.length; draw() } else if (c === 'ArrowUp' || c === 'KeyW' || c === 'Tab') { item = (item+btn.length-1)%btn.length; draw() } else if ((c === 'ArrowLeft' || c === 'ArrowRight' || c === 'KeyA' || c === 'KeyD') && ITEMS[item][1]) act(c === 'ArrowLeft' || c === 'KeyA' ? -1 : 1); else if ((c === 'Enter' || c === 'Space') && !e.repeat) act(); else if (c === 'KeyR' && !e.repeat) me.again(); else if (c === 'KeyP' && !e.repeat) ITEMS[2][2](); else if (c === 'KeyM' && !e.repeat) { ITEMS[4][2](); draw() } else if (c === 'KeyF' && !e.repeat) ITEMS.at(-1)[2](); else if (c === 'KeyH' && !e.repeat) html.classList.toggle('bare'); return }
+    if (S.paused) { if (/^F\d+$|^Tab$/.test(c) && c !== 'Tab') return; keep(e); if (c === 'Escape') { if (!e.repeat) me.pause(false) } else if (c === 'ArrowDown' || c === 'KeyS' || c === 'Tab' && !e.shiftKey) { item = (item+1)%btn.length; draw() } else if (c === 'ArrowUp' || c === 'KeyW' || c === 'Tab') { item = (item+btn.length-1)%btn.length; draw() } else if ((c === 'ArrowLeft' || c === 'ArrowRight' || c === 'KeyA' || c === 'KeyD') && ITEMS[item][1]) act(c === 'ArrowLeft' || c === 'KeyA' ? -1 : 1); else if ((c === 'Enter' || c === 'Space') && !e.repeat) act(); else if (c === 'KeyR' && !e.repeat) me.again(); else if (c === 'KeyP' && !e.repeat) ITEMS[2][2](); else if (c === 'KeyM' && !e.repeat) { ITEMS[4][2](); draw() } else if (c === 'KeyF' && !e.repeat) FULL[2](); else if (c === 'KeyH' && !e.repeat) html.classList.toggle('bare'); return }
+    if (c === 'Enter' && document.activeElement === all) { e.stopImmediatePropagation(); return }   // the browser follows the link
     if (S.mode === 'load') { if (/^Key[RP]$|Escape/.test(c)) keep(e); return }
     if (c === 'Escape') { keep(e); if (!e.repeat) me.pause(true); return }
     if (c === 'KeyR') { keep(e); if (!e.repeat) me.again(); return }
     if (c === 'KeyP') { keep(e); if (!e.repeat) me.watch(); return }
     if (c === 'KeyM') { keep(e); if (!e.repeat) { set.sound = !set.sound; store.set('sound', set.sound); mods.sound?.volume?.(set.sound ? 1 : 0) } return }
-    if (c === 'KeyF') { keep(e); if (!e.repeat) ITEMS.at(-1)[2](); return }
+    if (c === 'KeyF') { keep(e); if (!e.repeat) FULL[2](); return }
     if (S.mode === 'end') { if (/^(KeyW|ArrowUp|Enter|Space)$/.test(c)) { keep(e); if (!e.repeat && S.end > 1) me.again() } else if (/^(Key[ASD]|Arrow)/.test(c)) keep(e); return }
     if (S.mode === 'start' && /^(Space|Enter)$/.test(c)) { keep(e); if (!e.repeat) nudge() }
   }, true)
@@ -89,8 +93,8 @@ export async function build(ctx) {
   // ---- once per picture
   const rope = $('#rope'), tell = (html,cls) => say.set(html, cls); let ln = -1
   me.update = (t,dt,r,real) => {
-    if (S.paused) return
-    const w = words(), q = ride.S, now = performance.now(); pad(); if (D.ShiftLeft && !r.air) hands(); html.classList.toggle('glass', S.dev === 'touch' && S.mode === 'ride'); html.classList.toggle('idle', S.mode === 'ride' && now-(S.mouse || 0) > 1800)
+    me.playing(); if (S.paused) return
+    const w = words(), q = ride.S, now = performance.now(); html.classList.toggle('ended', S.mode === 'end' && S.end > 1); html.classList.toggle('waits', S.mode === 'start'); pad(); if (D.ShiftLeft && !r.air) hands(); html.classList.toggle('glass', S.dev === 'touch' && S.mode === 'ride'); html.classList.toggle('idle', S.mode === 'ride' && now-(S.mouse || 0) > 1800)
     // mist: after a fall, and between two rides
     let v = S.veil; if (r.mode === 'crash' && !S.fade) v = Math.max(v, sm(.55, 1.08, q.crash)); else if (S.fade) { S.fade += real/.24; v = Math.max(v, sm(0, 1, S.fade)); if (S.fade >= 1.15) { S.fade = 0; const nx = S.next; S.next = null; me.start(true); if (nx === 'watch') { ride.auto = true; S.mode = 'ride'; S.film = 0; S.clean = false; row() } S.veil = 1; veil.style.opacity = .97; return } } else if (S.back > 0) S.back -= real; else v = Math.max(0, v-real/.6)
     if (v !== S.veil) { S.veil = v; veil.style.opacity = v > 0 ? (v*v*(3-2*v)*.97).toFixed(3) : 0 }

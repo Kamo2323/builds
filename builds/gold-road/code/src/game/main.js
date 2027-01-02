@@ -66,6 +66,7 @@ export async function play(hud) {
   if (G.game.pace?.pick?.mac) G.game.rides?.trace(G.game.pace);
   if (G.game.pace && L.quick) G.game.quick(true);
   if (!q.has('hold') && !ctx.film) {
+    core.on('pause', on => dispatchEvent(new Event(on ? 'game-off' : 'game-on')));      // play.js on snooptyx.dev counts the time somebody drives
     core.on('pause', on => { if (!on) try { sessionStorage.removeItem('gr-place'); } catch {} }); setInterval(() => { if (!core.paused) place(true); }, 5000);
     if (!navigator.webdriver) addEventListener('beforeunload', e => { if (!core.paused && !halted) { e.preventDefault(); e.returnValue = true; } });      // Cmd+W, Ctrl+W, a swipe back while he drives: the browser asks first
   }
